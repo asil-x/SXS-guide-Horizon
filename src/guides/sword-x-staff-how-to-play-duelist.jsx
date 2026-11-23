@@ -77,6 +77,8 @@ export default function Page() {
       <Alert type="blue" title="Cập nhật build 11/2026">
         <p>Build gắn nhãn <strong>Meta (top server)</strong> là bộ skill mà người chơi top đang dùng thật, lấy từ bảng xếp hạng hai server Holy Radiance và Jade Tide (dữ liệu của Purrwikimania). Build <strong>PvP</strong> lấy từ các loadout PvP được cộng đồng bình chọn cao nhất. Các build còn lại là lựa chọn thay thế cho từng tình huống.</p>
         <p>Class từ tier 6 trở lên chưa có người chơi top để đối chiếu, nên build ở đó vẫn là gợi ý dựa trên mô tả skill.</p>
+        <p>Tier 1–3 (đang ở season 1) được đối chiếu với loadout cộng đồng và vài người chơi top còn ở tier 3.</p>
+        <p>Build gắn nhãn <strong>PvP (Horizon xếp)</strong> là bộ do Horizon tự xếp cho class chưa có loadout PvP được kiểm chứng, theo một công thức chung: <strong>1 technique mở đầu</strong> (không hồi chiêu đầu trận, buff trước trận hoặc áp sát), <strong>2 technique sát thương đơn mục tiêu mạnh nhất</strong>, <strong>1 technique khống chế hoặc giải buff</strong>; charm gồm <strong>1 charm cứu mạng</strong> (mạng thứ hai hoặc khiên khi thấp máu), <strong>2 charm tăng sát thương</strong> đúng hệ của technique và <strong>1 charm tốc độ hoặc phòng thủ</strong>. Hãy coi đây là điểm khởi đầu và chỉnh theo cấp skill của bạn.</p>
       </Alert>
       <Tabs big>
         <Tab label="Warrior" icon="skills/classes/warrior.png">
@@ -124,6 +126,14 @@ export default function Page() {
               <p>Với nội dung dễ hơn, có thể bỏ <Tip>Blade of Lament</Tip>, thay bằng lựa chọn tấn công hơn.</p>
               <p><em>Quan trọng: chỉ bỏ <Tip>Blade of Lament</Tip> nếu khả năng sống sót không thành vấn đề.</em></p>
               <p>Block Rate rất mạnh, nhưng nếu thiếu sát thương bạn có thể đổi <Tip>Block Awareness</Tip> sang <Tip>Counter Blade</Tip>, nhất là khi đánh cận chiến.</p>
+            </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Boiling Bloodlust', 'Leap Attack', 'Lion Combo', 'Heavy Impact']}
+                charms={['Insightful Eye', "Warrior's Essence", 'Blade of Lament', 'Pure Protection']}
+              />
+              <p>Mở đầu bằng <Tip>Boiling Bloodlust</Tip> (tăng Crit Rate và Crit DMG 4 lượt, không hồi chiêu đầu trận), <Tip>Leap Attack</Tip> để áp sát, <Tip>Lion Combo</Tip> đánh 3 hit, <Tip>Heavy Impact</Tip> hất tung đối thủ.</p>
+              <p><Tip>Insightful Eye</Tip> và <Tip>Warrior's Essence</Tip> tăng sát thương, <Tip>Blade of Lament</Tip> hút máu theo mỗi đòn, <Tip>Pure Protection</Tip> tạo khiên mỗi khi tụt dưới 50% HP.</p>
             </Tab>
           </Tabs>
         </Tab>
@@ -174,6 +184,14 @@ export default function Page() {
               <p>Trong vài tình huống, bạn có thể bỏ <Tip>Blade of Lament</Tip> để lấy <Tip>Block Awareness</Tip>, vì hút máu khá không đáng kể ở nội dung bạn đánh mạnh nhưng không đủ nhiều hit.</p>
               <p>Tuy nhiên, nếu đang vượt màn chênh lệch lực chiến lớn, lượng HP thêm từ <Tip>Blade of Lament</Tip> giúp bạn trụ lâu hơn.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Boiling Bloodlust', 'Darkness Descends', 'Lion Combo', 'Sunset Sword']}
+                charms={['Indomitable Will', 'Insightful Eye', 'Crit Mastery', 'Blade of Lament']}
+              />
+              <p><Tip>Boiling Bloodlust</Tip> mở đầu, <Tip>Darkness Descends</Tip> nhảy tới đối thủ và xoá 1 buff, rồi <Tip>Lion Combo</Tip> (3 hit) và <Tip>Sunset Sword</Tip> (5 hit) dồn sát thương.</p>
+              <p><Tip>Indomitable Will</Tip> cho mạng thứ hai, <Tip>Insightful Eye</Tip> và <Tip>Crit Mastery</Tip> đẩy chí mạng, <Tip>Blade of Lament</Tip> hút máu.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Berserker" icon="skills/classes/berserker.png">
@@ -190,6 +208,22 @@ export default function Page() {
           </Alert>
           <br />
           <Tabs>
+            <Tab label="Top server">
+              <Build
+                techniques={['Lion Combo', 'Sunset Sword', 'Whirlwind Slash', 'Eclipse Slash']}
+                charms={['Blade of Judgment', 'Crit Mastery', 'Insightful Eye', 'Blazing Clash']}
+              />
+              <p><strong>Bộ của Berserker cao nhất còn ở tier 3 trong top 100 Jade Tide</strong> (hạng 82). Chỉ có 1 người nên hãy xem đây là tham khảo, nhưng nó khớp với build cộng đồng: lõi vẫn là <Tip>Blade of Judgment</Tip> với các technique nhiều hit.</p>
+              <p><Tip>Lion Combo</Tip> không có hồi chiêu dài, <Tip>Sunset Sword</Tip> (5 hit), <Tip>Whirlwind Slash</Tip> (4 hit) và <Tip>Eclipse Slash</Tip> (6 hit) gắn Mark rất nhanh. <Tip>Blazing Clash</Tip> tăng sát thương sau mỗi 4 technique. <strong>Pet: <Tip>Nyxarchon</Tip></strong>.</p>
+            </Tab>
+            <Tab label="Dungeon (cộng đồng)">
+              <Build
+                techniques={['Flame Aura', 'Doom Blade', 'Eclipse Slash', 'Sunset Sword']}
+                charms={['Blade of Judgment', 'Indomitable Will', 'Insightful Eye', 'Blade of Lament']}
+              />
+              <p>Build dungeon của cộng đồng: <Tip>Flame Aura</Tip> buff bản thân và đồng minh, <Tip>Doom Blade</Tip> nhảy vào, hất tung và giảm DEF, <Tip>Sunset Sword</Tip> và <Tip>Eclipse Slash</Tip> đẩy Mark của <Tip>Blade of Judgment</Tip> lên 10 rất nhanh.</p>
+              <p><Tip>Indomitable Will</Tip> và <Tip>Blade of Lament</Tip> giúp trụ lâu ở dungeon khó.</p>
+            </Tab>
             <Tab label="Đơn mục tiêu nhiều hit">
               <Build
                 techniques={[
@@ -468,6 +502,14 @@ export default function Page() {
               <p><Tip>Air Break</Tip> gây Armor Break 2 và cũng là technique 1 hit, nên được <Tip>Ruinblight</Tip> tăng sát thương. <Tip>Ruinblight</Tip> còn mạnh hơn 10% cho mỗi loại Ailment/Debuff trên mục tiêu (Armor Break, Riven Heart…).</p>
               <p>Lưu ý <Tip>Sinseal</Tip> có hồi chiêu 3 lượt, hãy để nó đầu thứ tự skill.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Sinseal', 'Raining Blades', 'Shadowflash Dance', 'Air Break']}
+                charms={['Hellblood Frenzy', 'Razor Momentum', 'Grim Pursuit', 'Indomitable Will']}
+              />
+              <p><Tip>Sinseal</Tip> đánh dấu đối thủ để nhận thêm sát thương, <Tip>Air Break</Tip> giảm DEF, rồi <Tip>Raining Blades</Tip> (mạnh hơn khi SPD của bạn vượt đối thủ) và <Tip>Shadowflash Dance</Tip> (6 đòn) dồn sát thương.</p>
+              <p><Tip>Hellblood Frenzy</Tip> vào Overdrive 3 lượt ngay trước trận, đúng lúc PvP cần dồn sát thương. <Tip>Razor Momentum</Tip> và <Tip>Grim Pursuit</Tip> tăng sát thương vật lý, <Tip>Indomitable Will</Tip> cứu mạng. Cần SPD cao.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Doomreaver" icon="skills/classes/compass/class-24.webp">
@@ -498,6 +540,14 @@ export default function Page() {
               <p><strong>Nếu bạn đã xây trang bị Vật lý từ Marauder</strong>, build này giữ nguyên chỉ số mà vẫn mạnh ở nội dung nhiều quái: <Tip>Void Slash</Tip> (6 hit quanh bản thân) và <Tip>Whirling Blades</Tip> (4 hit vùng vuông) thay cho các technique đơn mục tiêu.</p>
               <p>Có thể đổi <Tip>Blade of Judgment</Tip> sang <Tip>Shadow Stealth</Tip> nếu cần thêm hồi máu và khả năng tránh bị nhắm vào.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Ignition Strike', 'Sinseal', 'Starfire Annihilation', 'Darkness Descends']}
+                charms={['Ironclad', 'Temporal Swiftness', 'Piercing Assault', 'Indomitable Will']}
+              />
+              <p><Tip>Ignition Strike</Tip> dịch chuyển tới đối thủ, <Tip>Sinseal</Tip> đánh dấu, <Tip>Starfire Annihilation</Tip> kết liễu (tới +200% sát thương khi đối thủ mất máu), <Tip>Darkness Descends</Tip> xoá buff.</p>
+              <p><Tip>Ironclad</Tip> giảm mạnh sát thương nhận vào tới hết lượt thứ 2, giúp sống qua đợt dồn đầu trận. <Tip>Temporal Swiftness</Tip> tăng SPD và giảm hồi chiêu, <Tip>Piercing Assault</Tip> xuyên DEF, <Tip>Indomitable Will</Tip> cứu mạng.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Infernifer" icon="skills/classes/compass/class-28.webp">
@@ -523,6 +573,14 @@ export default function Page() {
               />
               <p>Mọi technique sát thương đều là Bóng tối để tận dụng Reaper và <Tip>Abyssal Shadowmark</Tip> (đạt 2 tầng sẽ nổ lan ra vùng 1 ô).</p>
               <p><Tip>Shadow Stealth</Tip> đưa bạn vào Stealth cuối lượt, và <Tip>Shadowward</Tip> giảm sát thương nhận vào cùng xoá Debuff khi đang Stealth, giúp build trụ được dù lao vào giữa kẻ địch.</p>
+            </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Wraith Strike', 'Cinder Rend', 'Crimson Harvest', 'Sinseal']}
+                charms={['Nethercrown', 'Shadow Stealth', 'Shadowward', 'Indomitable Will']}
+              />
+              <p>Bản PvP của lối Reaper. <Tip>Nethercrown</Tip> vào Reaper ngay từ lượt đầu, <Tip>Wraith Strike</Tip> nhảy vào, <Tip>Crimson Harvest</Tip> hút 50% máu khi đang Reaper, <Tip>Sinseal</Tip> đánh dấu mục tiêu.</p>
+              <p><Tip>Shadow Stealth</Tip> hồi máu và tàng hình cuối lượt; khi tàng hình <Tip>Cinder Rend</Tip> dịch chuyển tới đối thủ có DEF thấp nhất, còn <Tip>Shadowward</Tip> giảm sát thương nhận vào và giải debuff.</p>
             </Tab>
           </Tabs>
         </Tab>

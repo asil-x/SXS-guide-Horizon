@@ -85,6 +85,8 @@ export default function Page() {
       <Alert type="blue" title="Cập nhật build 11/2026">
         <p>Build gắn nhãn <strong>Meta (top server)</strong> là bộ skill mà người chơi top đang dùng thật, lấy từ bảng xếp hạng hai server Holy Radiance và Jade Tide (dữ liệu của Purrwikimania). Build <strong>PvP</strong> lấy từ các loadout PvP được cộng đồng bình chọn cao nhất. Các build còn lại là lựa chọn thay thế cho từng tình huống.</p>
         <p>Class từ tier 6 trở lên chưa có người chơi top để đối chiếu, nên build ở đó vẫn là gợi ý dựa trên mô tả skill.</p>
+        <p>Tier 1–3 (đang ở season 1) được đối chiếu với loadout cộng đồng và vài người chơi top còn ở tier 3.</p>
+        <p>Build gắn nhãn <strong>PvP (Horizon xếp)</strong> là bộ do Horizon tự xếp cho class chưa có loadout PvP được kiểm chứng, theo một công thức chung: <strong>1 technique mở đầu</strong> (không hồi chiêu đầu trận, buff trước trận hoặc áp sát), <strong>2 technique sát thương đơn mục tiêu mạnh nhất</strong>, <strong>1 technique khống chế hoặc giải buff</strong>; charm gồm <strong>1 charm cứu mạng</strong> (mạng thứ hai hoặc khiên khi thấp máu), <strong>2 charm tăng sát thương</strong> đúng hệ của technique và <strong>1 charm tốc độ hoặc phòng thủ</strong>. Hãy coi đây là điểm khởi đầu và chỉnh theo cấp skill của bạn.</p>
       </Alert>
       <Tabs big>
         <Tab label="Mage" icon="skills/classes/mage.png">
@@ -148,6 +150,14 @@ export default function Page() {
               <p>Phép cuối tuỳ boss, lựa chọn tốt là <Tip>Flame Jet</Tip> hoặc bất kỳ phép gió bắn nhiều đạn nào như <Tip>Tempest Sphere</Tip>.</p>
               <p>Ta vẫn dùng <Tip>Unstable Aura</Tip> vì ở tier 1 đây là một trong những nội tại mạnh nhất, kết hợp với <Tip>Mana Surge</Tip> để bớt phụ thuộc may rủi chí mạng.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Tempest Sphere', 'Flame Jet', 'Ice Spike', 'Cyclone']}
+                charms={['Mana Surge', 'Elemental Mystery', 'Unstable Aura', 'Gale Shield']}
+              />
+              <p><Tip>Tempest Sphere</Tip> đánh 5 hit Gió từ xa 3–5 ô, <Tip>Flame Jet</Tip> 3 hit Lửa, <Tip>Ice Spike</Tip> có 40% gây Frozen, <Tip>Cyclone</Tip> hất tung đối thủ.</p>
+              <p><Tip>Gale Shield</Tip> cho khiên ngay trước trận (thay cho charm cứu mạng mà Mage chưa có), <Tip>Unstable Aura</Tip> thêm sát thương Gió và có thể đẩy lùi đối thủ cận chiến.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Sorcerer" icon="skills/classes/sorcerer.png">
@@ -175,6 +185,7 @@ export default function Page() {
               <p>Build mạnh nhất cho nội dung chung, tận dụng lượng elemental mastery khổng lồ mà <Tip>Elemental Harmony</Tip> mang lại.</p>
               <p>Vì có rất nhiều phép nguyên tố, các bạn có thể chỉnh build này, miễn có ít nhất 3 nguyên tố khác nhau để nhận buff ngon lành đó.</p>
               <p>Nếu muốn thêm sát thương đơn mục tiêu, đổi sang <Tip>Water Shot</Tip>, <Tip>Flame Jet</Tip>, và <Tip>Light of Dawn</Tip>.</p>
+              <p><strong>Biến thể được cộng đồng bình chọn nhiều nhất cho Sorcerer (15 phiếu):</strong> cùng 4 technique, nhưng charm là <Tip>Unstable Aura</Tip>, <Tip>Lightning Mystery</Tip>, <Tip>Water to Ice</Tip> và <Tip>Elemental Harmony</Tip>. Cả 4 hệ đều có mặt nên <Tip>Elemental Harmony</Tip> đạt đủ 4 tầng.</p>
             </Tab>
             <Tab label="Sét">
               <Build
@@ -249,6 +260,21 @@ export default function Page() {
               <p><Tip>Unstable Aura</Tip> vẫn là lựa chọn chắc chắn để gây sát thương với các phép bắn nhiều đạn, và còn tốt hơn ở Tier 2 sau khi mở <Tip>Wind's Shadow</Tip>.</p>
               <p>Cinder Ridge có nhiều kẻ địch yếu hệ Gió, nên mình dùng build này khá nhiều khi khám phá bản đồ.</p>
             </Tab>
+            <Tab label="Đơn mục tiêu (cộng đồng)">
+              <Build
+                techniques={['Flame Jet', 'Water Assault', 'Light of Dawn', "Wind's Delight"]}
+                charms={['Unstable Aura', 'Lightning Mystery', 'Water to Ice', 'Elemental Harmony']}
+              />
+              <p>Bản đánh boss của build cộng đồng: <Tip>Water Assault</Tip> trúng boss lớn nhiều lần, <Tip>Flame Jet</Tip> 3 hit, <Tip>Light of Dawn</Tip> 2 hit Doom, <Tip>Wind's Delight</Tip> 7 đợt. Vẫn đủ 4 hệ cho <Tip>Elemental Harmony</Tip>.</p>
+            </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Energy Burst', 'Tempest Sphere', 'Light of Dawn', 'Ice Spike']}
+                charms={['Void Bubble', 'Lightning Mystery', 'Mana Surge', 'Unstable Aura']}
+              />
+              <p><Tip>Energy Burst</Tip> làm technique gây sát thương kế tiếp mạnh thêm 50% và trúng chắc hơn, rồi <Tip>Tempest Sphere</Tip> (5 hit từ xa) hoặc <Tip>Light of Dawn</Tip> (2 hit Doom) dồn sát thương. <Tip>Ice Spike</Tip> có thể đóng băng đối thủ.</p>
+              <p><Tip>Void Bubble</Tip> cho khiên và Dodge khi lần đầu tụt dưới 50% HP, <Tip>Lightning Mystery</Tip> và <Tip>Mana Surge</Tip> tăng sát thương, <Tip>Unstable Aura</Tip> đẩy lùi đối thủ cận chiến.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Archmage" icon="skills/classes/archmage.png">
@@ -260,6 +286,23 @@ export default function Page() {
           <p>Nhìn chung với build đơn nguyên tố: <strong>Sét &gt; Lửa &gt; Băng = Gió</strong>.</p>
           <p>Dù vậy, build Harmony vẫn mạnh nhất nếu bạn có charm <Tip>Elemental Harmony</Tip> tốt.</p>
           <Tabs>
+            <Tab label="Meta (top server)">
+              <Build
+                techniques={['Divine Wrath', 'Meteoric Flames', "Wind's Delight", 'Aqua Vortex']}
+                charms={['Rapid Cast', 'Radiant Sear', 'Elemental Harmony', 'Mana Surge']}
+              />
+              <p><strong>Bộ của cả 2 Archmage còn ở tier 3 trong top 100 Jade Tide</strong>, và cũng là build "Purr's Recommendation" của cộng đồng (bản đó dùng <Tip>Water Assault</Tip> thay cho <Tip>Aqua Vortex</Tip>).</p>
+              <p>4 hệ khác nhau (Ánh sáng, Lửa, Gió, Nước) nên <Tip>Elemental Harmony</Tip> đạt đủ 4 tầng. <Tip>Rapid Cast</Tip> giảm hồi chiêu trước trận, <Tip>Radiant Sear</Tip> thêm hit Ánh sáng và có thể gây Blind. <strong>Pet: <Tip>Nyxarchon</Tip></strong>.</p>
+            </Tab>
+            <Tab label="Sát thương tối đa (64 phiếu)">
+              <Build
+                techniques={['Fire Blast', 'Meteoric Flames', "Wind's Delight", 'Divine Wrath']}
+                charms={['Rapid Cast', 'Radiant Sear', 'Lightning Mystery', 'Mana Surge']}
+              />
+              <p><strong>Loadout được bình chọn nhiều nhất trên Purrwikimania (64 phiếu).</strong> Dùng cho Crucible, Guild Conquest và nội dung cần sát thương tối đa.</p>
+              <p><Tip>Fire Blast</Tip> không có thời gian niệm và đánh mạnh, <Tip>Wind's Delight</Tip> và <Tip>Divine Wrath</Tip> đánh nhiều hit nên kích hoạt charm theo hit liên tục. <Tip>Lightning Mystery</Tip> là bản rẻ hơn của <Tip>Radiant Sear</Tip> nhưng vẫn ra sát thương tốt.</p>
+              <p>Nếu solo Guild Conquest, đổi <Tip>Mana Surge</Tip> sang <Tip>Void Bubble</Tip> để có thêm khiên.</p>
+            </Tab>
             <Tab label="Harmony">
               <Build
                 techniques={[
@@ -368,6 +411,14 @@ export default function Page() {
               <p><Tip>Iron Thorn</Tip> cũng bị loại, và ta có món đồ chơi mới, bóng loáng, mạnh nhất: <Tip>Howling Hurricane</Tip>. Dù hồi chiêu lâu, sát thương vẫn tuyệt vời.</p>
               <hr />
               <p>Còn <Tip>Repelling Wind</Tip> thì sao? Rất tốt cho PvP, rất tốt khi chơi một mình. <em>Mình sẽ không bao giờ dùng nó ở nội dung nhiều người</em> vì sát thương không cao.</p>
+            </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Fire Blast', 'Divine Wrath', 'Meteoric Flames', 'Howling Hurricane']}
+                charms={['Rapid Cast', 'Radiant Sear', 'Lightning Mystery', 'Void Bubble']}
+              />
+              <p>Bản PvP của build 64 phiếu: <Tip>Fire Blast</Tip> đánh ngay từ xa, <Tip>Divine Wrath</Tip> và <Tip>Meteoric Flames</Tip> dồn sát thương, <Tip>Howling Hurricane</Tip> (5 hit Gió) hất tung đối thủ để bạn giữ khoảng cách.</p>
+              <p><Tip>Void Bubble</Tip> thay <Tip>Mana Surge</Tip> để có khiên và Dodge khi tụt dưới 50% HP. <Tip>Radiant Sear</Tip> có thể gây Blind, làm đối thủ đánh trượt.</p>
             </Tab>
           </Tabs>
         </Tab>
@@ -554,6 +605,14 @@ export default function Page() {
               <p><Tip>Blackflame Scorch</Tip> đốt đất trước, rồi <Tip>Flare Eruption</Tip> hấp thụ Burn để gây Doom DMG. <Tip>Pyre of Souls</Tip> tăng sát thương Blast Spirit theo thời gian, còn <Tip>Ember Flare</Tip> có thể đặt thêm Blast Spirit mỗi khi hạ kẻ địch.</p>
               <p><Tip>Omnirune Sigil</Tip> tạo Rune theo hệ của technique, với Rune Lửa tăng Crit DMG.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Formation Breaker', 'Riftwind Wheel', 'Wind Blade Spiral', 'Storm Rhapsody']}
+                charms={['Rupture Storm', 'Cyclone Lament', 'Radiant Warp', 'Overload Protection']}
+              />
+              <p>Nối tiếp build PvP Gió của Destroyer và Magister. <Tip>Riftwind Wheel</Tip> đánh 4 hit Gió và hất tung; <Tip>Rupture Storm</Tip> kích hoạt Laceration mỗi khi đối thủ bị hất tung, cộng với Laceration từ <Tip>Cyclone Lament</Tip> và <Tip>Wind Blade Spiral</Tip>.</p>
+              <p><Tip>Radiant Warp</Tip> dịch chuyển đi khi bị đánh, <Tip>Overload Protection</Tip> cho khiên khi mất nhiều máu trong một lượt.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Thaumaturge" icon="skills/classes/compass/class-25.webp">
@@ -582,6 +641,14 @@ export default function Page() {
               <p>Giữ thật nhiều ô đang cháy quanh bạn để <Tip>Scorching Resonance</Tip> đạt tối đa, rồi dùng <Tip>Flare Eruption</Tip> làm đòn kết.</p>
               <p>Lưu ý <Tip>Flare Eruption</Tip> hấp thụ (xoá) Burn, nên dùng nó sau khi đã tận dụng Burn cho <Tip>Scorching Resonance</Tip>.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Formation Breaker', 'Backdraft Strike', 'Gale Plume', 'Riftwind Wheel']}
+                charms={['Phoenix Rise', 'Gale Scar', 'Void Gale', 'Cyclone Lament']}
+              />
+              <p><Tip>Backdraft Strike</Tip> đánh 3 hit Gió vào một mục tiêu và tự lùi 1 ô nếu đối thủ ở gần, rất hợp để thả diều. <Tip>Gale Plume</Tip> 6 hit với 80% gây Laceration, <Tip>Riftwind Wheel</Tip> hất tung.</p>
+              <p><Tip>Phoenix Rise</Tip> là mạng thứ hai, <Tip>Gale Scar</Tip> thêm hit Gió và có thể gây Cripple, <Tip>Void Gale</Tip> tăng Wind Affinity và có thể đẩy lùi (mỗi lần bị đẩy lại kích hoạt Laceration).</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Entropist" icon="skills/classes/compass/class-29.webp">
@@ -606,6 +673,14 @@ export default function Page() {
                 charms={['Cinder Dominion', 'Flameward', 'Scorching Resonance', 'Phoenix Rise']}
               />
               <p><Tip>Emberfall Inferno</Tip> gây thêm sát thương cho mỗi ô đang cháy trong tầm đánh, <Tip>Ashfall Inferno</Tip> mạnh hơn 5% cho mỗi ô cháy quanh mục tiêu. Hãy đốt đất bằng <Tip>Blackflame Scorch</Tip> trước.</p>
+            </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Formation Breaker', 'Wayward Gale', 'Backdraft Strike', 'Gale Plume']}
+                charms={['Phoenix Rise', 'Banishing Wind', 'Eclipse Pursuit', 'Gale Scar']}
+              />
+              <p>Build thả diều: <Tip>Wayward Gale</Tip> đánh từ 3–5 ô và gây Laceration, <Tip>Backdraft Strike</Tip> đánh rồi lùi, <Tip>Gale Plume</Tip> rải Laceration.</p>
+              <p>Charm phạt đối thủ áp sát: <Tip>Banishing Wind</Tip> đẩy lùi kẻ địch quanh bạn mỗi khi bạn mất hơn 10% HP, <Tip>Eclipse Pursuit</Tip> gây sát thương Ánh sáng mỗi khi đối thủ di chuyển. <Tip>Phoenix Rise</Tip> là mạng thứ hai.</p>
             </Tab>
           </Tabs>
         </Tab>

@@ -83,6 +83,8 @@ export default function Page() {
       <Alert type="blue" title="Cập nhật build 11/2026">
         <p>Build gắn nhãn <strong>Meta (top server)</strong> là bộ skill mà người chơi top đang dùng thật, lấy từ bảng xếp hạng hai server Holy Radiance và Jade Tide (dữ liệu của Purrwikimania). Build <strong>PvP</strong> lấy từ các loadout PvP được cộng đồng bình chọn cao nhất. Các build còn lại là lựa chọn thay thế cho từng tình huống.</p>
         <p>Class từ tier 6 trở lên chưa có người chơi top để đối chiếu, nên build ở đó vẫn là gợi ý dựa trên mô tả skill.</p>
+        <p>Tier 1–3 (đang ở season 1) được đối chiếu với loadout cộng đồng và vài người chơi top còn ở tier 3.</p>
+        <p>Build gắn nhãn <strong>PvP (Horizon xếp)</strong> là bộ do Horizon tự xếp cho class chưa có loadout PvP được kiểm chứng, theo một công thức chung: <strong>1 technique mở đầu</strong> (không hồi chiêu đầu trận, buff trước trận hoặc áp sát), <strong>2 technique sát thương đơn mục tiêu mạnh nhất</strong>, <strong>1 technique khống chế hoặc giải buff</strong>; charm gồm <strong>1 charm cứu mạng</strong> (mạng thứ hai hoặc khiên khi thấp máu), <strong>2 charm tăng sát thương</strong> đúng hệ của technique và <strong>1 charm tốc độ hoặc phòng thủ</strong>. Hãy coi đây là điểm khởi đầu và chỉnh theo cấp skill của bạn.</p>
       </Alert>
       <Tabs big>
         <Tab label="Warrior" icon="skills/classes/warrior.png">
@@ -131,6 +133,14 @@ export default function Page() {
               <p><em>Quan trọng: chỉ bỏ <Tip>Blade of Lament</Tip> nếu khả năng sống sót không thành vấn đề.</em></p>
               <p>Block Rate rất mạnh, nhưng nếu thiếu sát thương bạn có thể đổi <Tip>Block Awareness</Tip> sang <Tip>Counter Blade</Tip>, nhất là khi đánh cận chiến.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Boiling Bloodlust', 'Leap Attack', 'Lion Combo', 'Heavy Impact']}
+                charms={['Insightful Eye', "Warrior's Essence", 'Blade of Lament', 'Pure Protection']}
+              />
+              <p>Mở đầu bằng <Tip>Boiling Bloodlust</Tip> (tăng Crit Rate và Crit DMG 4 lượt, không hồi chiêu đầu trận), <Tip>Leap Attack</Tip> để áp sát, <Tip>Lion Combo</Tip> đánh 3 hit, <Tip>Heavy Impact</Tip> hất tung đối thủ.</p>
+              <p><Tip>Insightful Eye</Tip> và <Tip>Warrior's Essence</Tip> tăng sát thương, <Tip>Blade of Lament</Tip> hút máu theo mỗi đòn, <Tip>Pure Protection</Tip> tạo khiên mỗi khi tụt dưới 50% HP.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Knight" icon="skills/classes/knight.png">
@@ -170,6 +180,14 @@ export default function Page() {
                 <li><Tip>Boiling Bloodlust</Tip>: Tăng DPS, không bắt buộc</li>
               </ul>
             </Tab>
+            <Tab label="PvP (cộng đồng)">
+              <Build
+                techniques={['Luminous Shield', 'Heavy Impact', 'Stunning Strike', 'Lion Combo']}
+                charms={["Warrior's Essence", 'Strength Rules', 'Block Awareness', 'Rebound']}
+              />
+              <p>Build PvP của cộng đồng khi cấp skill còn thấp. <Tip>Luminous Shield</Tip> tăng Block ngay lượt đầu, <Tip>Stunning Strike</Tip> có 40% gây Stun, <Tip>Heavy Impact</Tip> hất tung, <Tip>Lion Combo</Tip> đánh 3 hit (có thể đổi sang <Tip>Edge Strike</Tip>).</p>
+              <p>Trong PvP khiên bị giảm hiệu quả nên build thiên về sát thương: <Tip>Warrior's Essence</Tip> và <Tip>Strength Rules</Tip> tăng ATK và Physical Mastery, <Tip>Block Awareness</Tip> và <Tip>Rebound</Tip> phản đòn khi chặn.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Paladin" icon="skills/classes/paladin.png">
@@ -208,6 +226,7 @@ export default function Page() {
                 <li><Tip>Boiling Bloodlust</Tip>: Tăng DPS, không bắt buộc</li>
                 <li><Tip>Counter Blade</Tip>: Thay thế sớm cho <Tip>Rebound</Tip>, tăng theo Attack. Vẫn có thể dùng cùng <Tip>Rebound</Tip> trong đội hình thiên tank</li>
               </ul>
+              <p><strong>Đã đối chiếu:</strong> Paladin còn ở tier 3 trong top 100 Jade Tide dùng đúng bộ này (cả technique lẫn charm), với pet <Tip>Aegiswing</Tip>.</p>
             </Tab>
             <Tab label="Glass Cannon">
               <Build
@@ -234,6 +253,23 @@ export default function Page() {
                 <li><Tip>Feline Dance</Tip>: Tăng Speed để có thêm lượt</li>
                 <li><Tip>Blade of Lament</Tip>: Hút máu nếu cần thêm chút an toàn</li>
               </ul>
+            </Tab>
+            <Tab label="Tank dungeon (Hellhold)">
+              <Build
+                techniques={['Valor Surge', 'Desperate Protection', 'Lunarwater Threads', 'Heart of Challenge']}
+                charms={['Block Mastery', 'Block Awareness', 'Stone Skin', 'Iron Fortress']}
+              />
+              <p><strong>Build tank dungeon được cộng đồng bình chọn</strong>, làm cho phần đầu Hellhold Nightmare. <Tip>Lunarwater Threads</Tip> gom quái được triệu hồi và quái lao tới, <Tip>Desperate Protection</Tip> tạo khiên cho đồng minh yếu nhất (dùng thay <Tip>Luminous Shield</Tip> vì quái trước boss có giải buff).</p>
+              <p><Tip>Stone Skin</Tip> giảm sát thương theo số lần bị đánh, rất hợp khi bị nhiều đòn nhỏ. <Tip>Iron Fortress</Tip> tăng DEF cho cả đội theo DEF của bạn.</p>
+              <p><strong>Khi vào boss:</strong> đổi <Tip>Desperate Protection</Tip> sang <Tip>Luminous Shield</Tip> và <Tip>Stone Skin</Tip> sang <Tip>Pure Protection</Tip> (hoặc <Tip>Rebound</Tip> nếu không cần trụ thêm).</p>
+            </Tab>
+            <Tab label="PvP Arena">
+              <Build
+                techniques={['Luminous Shield', 'Lion Combo', 'Heavy Impact', 'Star Shattering Slash']}
+                charms={['Block Awareness', 'Rebound', 'Strength Rules', 'Insightful Eye']}
+              />
+              <p>Build Arena của cộng đồng. Khiên bị giảm hiệu quả trong PvP nên tập trung vào sát thương: <Tip>Lion Combo</Tip> để áp sát, <Tip>Heavy Impact</Tip> hất tung, <Tip>Star Shattering Slash</Tip> dồn sát thương.</p>
+              <p><Tip>Strength Rules</Tip> rất tốt ở season 1. Nếu <Tip>Luminous Shield</Tip> và <Tip>Block Awareness</Tip> đã đưa Block Rate gần 100%, đổi <Tip>Insightful Eye</Tip> sang <Tip>Block Mastery</Tip>. Đừng cố quay thêm skill tier 3, tier 4 Knight có nhiều skill tốt hơn.</p>
             </Tab>
           </Tabs>
         </Tab>
@@ -363,6 +399,14 @@ export default function Page() {
               />
               <p><Tip>Frigid Glint</Tip> 100% gây 1 tầng Cold mỗi lần technique Nước trúng đích, nên Cold cộng dồn rất nhanh, và mỗi tầng lại tăng hiệu quả giảm sát thương của <Tip>Ice Shackles</Tip> cho cả đội.</p>
             </Tab>
+            <Tab label="PvP (cộng đồng)">
+              <Build
+                techniques={['Last Stand', 'Iron Slashes', 'Aether Rush', 'Phantom Assault']}
+                charms={['Power of Retribution', 'Iron Will', 'Fortified Shell', 'Soul Protection']}
+              />
+              <p>Build Arena của cộng đồng (chưa có phiếu bầu). <Tip>Last Stand</Tip> Taunt đối thủ để <Tip>Iron Will</Tip> có tác dụng, <Tip>Aether Rush</Tip> có 150% cơ hội gây Stun, <Tip>Phantom Assault</Tip> đánh rồi lùi 3 ô để né đối thủ chậm.</p>
+              <p><Tip>Power of Retribution</Tip> gây Cripple theo mỗi đòn vật lý, <Tip>Fortified Shell</Tip> tăng DEF khi mất máu. Có thể đổi <Tip>Iron Slashes</Tip> sang <Tip>Star Shattering Slash</Tip> để thêm sát thương.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Vindicator" icon="skills/classes/compass/class-23.webp">
@@ -391,6 +435,14 @@ export default function Page() {
               <p><Tip>Energy Flux</Tip> cho 14 tầng Charge ngay đầu trận, và mỗi lần tiêu 2 tầng sẽ tăng ATK. <Tip>Radiant Roar</Tip> tiêu 10 tầng để thi triển lại, <Tip>Radiant Spiritblade</Tip> tiêu 5 tầng để thêm 50% sát thương, còn <Tip>Charged Slash</Tip> và <Tip>Skyglow</Tip> nạp lại Charge.</p>
               <p>Có 3 technique Ánh sáng nên <Tip>Sacred Blessing</Tip> đạt tối đa.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Counter Stance', 'Aether Rush', 'Warforged Edge', 'Last Stand']}
+                charms={['Bulwark Will', 'Fortified Shell', 'Power of Retribution', 'Iron Will']}
+              />
+              <p>Vì khiên yếu trong PvP, build này thắng bằng phản đòn và khống chế: <Tip>Counter Stance</Tip> phản đòn theo DEF (không thể bị xoá), <Tip>Aether Rush</Tip> gây Stun, <Tip>Last Stand</Tip> Taunt đối thủ, <Tip>Warforged Edge</Tip> mạnh dần mỗi lần dùng.</p>
+              <p><Tip>Bulwark Will</Tip> tăng DEF mỗi lần bị đánh (nên đòn phản cũng mạnh hơn), <Tip>Fortified Shell</Tip> tăng DEF khi mất máu, <Tip>Iron Will</Tip> giảm sát thương từ đối thủ đang bị Taunt.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Caelifer" icon="skills/classes/compass/class-27.webp">
@@ -414,6 +466,14 @@ export default function Page() {
                 charms={['Skyrider Rimefield', 'Frost Domain', 'Ice Shackles', 'Stoneward Prayer']}
               />
               <p><Tip>Frost Domain</Tip> và <Tip>Skyrider Rimefield</Tip> liên tục cộng Cold cho kẻ địch quanh bạn, <Tip>Ice Shackles</Tip> biến số tầng Cold đó thành giảm sát thương cho cả đội.</p>
+            </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Starfall Sever', 'Aether Rush', 'Counter Stance', 'Fatal Verdict']}
+                charms={['Adamant Reprisal', 'Last Bastion', "Skyknight's Might", 'Bulwark Will']}
+              />
+              <p><Tip>Starfall Sever</Tip> nhảy tới đối thủ và chém 2 lần, <Tip>Aether Rush</Tip> gây Stun, <Tip>Counter Stance</Tip> phản đòn, <Tip>Fatal Verdict</Tip> kết liễu (thêm 50% sát thương khi đối thủ dưới 30% HP).</p>
+              <p><Tip>Adamant Reprisal</Tip> phản đòn mỗi lần bị technique đánh, <Tip>Last Bastion</Tip> tạo khiên khi tụt dưới 40% HP rồi nổ sát thương, <Tip>Skyknight's Might</Tip> giảm Physical RES của đối thủ, <Tip>Bulwark Will</Tip> tăng DEF theo số đòn nhận.</p>
             </Tab>
           </Tabs>
         </Tab>

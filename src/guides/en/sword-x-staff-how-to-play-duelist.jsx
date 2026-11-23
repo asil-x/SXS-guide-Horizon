@@ -67,6 +67,8 @@ export default function Page() {
       <Alert type="blue" title="Build update, November 2026">
         <p>Builds labelled <strong>Meta (top players)</strong> are the exact skills top-ranked players run right now, taken from the leaderboards of the Holy Radiance and Jade Tide servers (data from Purrwikimania). <strong>PvP</strong> builds come from the community’s highest-voted PvP loadouts. The other builds are alternatives for specific situations.</p>
         <p>Classes from tier 6 up have no top players to compare against yet, so their builds are still suggestions based on the skill descriptions.</p>
+        <p>Tiers 1–3 (live in season 1) are checked against community loadouts and the few top players still at tier 3.</p>
+        <p>Builds labelled <strong>PvP (Horizon pick)</strong> are put together by Horizon for classes with no proven PvP loadout yet, using one rule set: <strong>1 opening technique</strong> (zero initial CD, a pre-battle buff or a gap closer), <strong>the 2 strongest single-target damage techniques</strong>, <strong>1 control or dispel technique</strong>; for charms, <strong>1 life-saver</strong> (a second life or a low-HP shield), <strong>2 damage charms</strong> matching your techniques’ elements, and <strong>1 SPD or defensive charm</strong>. Treat them as a starting point and adjust to your skill levels.</p>
       </Alert>
       <Tabs big>
         <Tab label="Warrior" icon="skills/classes/warrior.png">
@@ -114,6 +116,14 @@ export default function Page() {
               <p>For easier content you can drop <Tip>Blade of Lament</Tip> for a more offensive option.</p>
               <p><em>Important: only drop <Tip>Blade of Lament</Tip> if survivability is not an issue.</em></p>
               <p>Block Rate is very strong, but if you lack damage you can swap <Tip>Block Awareness</Tip> for <Tip>Counter Blade</Tip>, especially in melee fights.</p>
+            </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Boiling Bloodlust', 'Leap Attack', 'Lion Combo', 'Heavy Impact']}
+                charms={['Insightful Eye', "Warrior's Essence", 'Blade of Lament', 'Pure Protection']}
+              />
+              <p>Open with <Tip>Boiling Bloodlust</Tip> (Crit Rate and Crit DMG for 4 turns, zero initial CD), close in with <Tip>Leap Attack</Tip>, hit 3 times with <Tip>Lion Combo</Tip> and knock the opponent airborne with <Tip>Heavy Impact</Tip>.</p>
+              <p><Tip>Insightful Eye</Tip> and <Tip>Warrior's Essence</Tip> add damage, <Tip>Blade of Lament</Tip> heals on every hit and <Tip>Pure Protection</Tip> shields you each time you drop below 50% HP.</p>
             </Tab>
           </Tabs>
         </Tab>
@@ -164,6 +174,14 @@ export default function Page() {
               <p>In some situations you can drop <Tip>Blade of Lament</Tip> for <Tip>Block Awareness</Tip>, since lifesteal is fairly negligible in content where you hit hard but not often enough.</p>
               <p>However, if you are clearing stages with a big power gap, the extra HP from <Tip>Blade of Lament</Tip> helps you last longer.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Boiling Bloodlust', 'Darkness Descends', 'Lion Combo', 'Sunset Sword']}
+                charms={['Indomitable Will', 'Insightful Eye', 'Crit Mastery', 'Blade of Lament']}
+              />
+              <p><Tip>Boiling Bloodlust</Tip> opens, <Tip>Darkness Descends</Tip> leaps onto the opponent and dispels 1 buff, then <Tip>Lion Combo</Tip> (3 hits) and <Tip>Sunset Sword</Tip> (5 hits) burst them down.</p>
+              <p><Tip>Indomitable Will</Tip> gives a second life, <Tip>Insightful Eye</Tip> and <Tip>Crit Mastery</Tip> push crits, and <Tip>Blade of Lament</Tip> heals you.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Berserker" icon="skills/classes/berserker.png">
@@ -180,6 +198,22 @@ export default function Page() {
           </Alert>
           <br />
           <Tabs>
+            <Tab label="Top players">
+              <Build
+                techniques={['Lion Combo', 'Sunset Sword', 'Whirlwind Slash', 'Eclipse Slash']}
+                charms={['Blade of Judgment', 'Crit Mastery', 'Insightful Eye', 'Blazing Clash']}
+              />
+              <p><strong>The highest tier 3 Berserker in the Jade Tide top 100</strong> (rank 82). It is only one player, so treat it as a reference, but it matches the community builds: the core is still <Tip>Blade of Judgment</Tip> with multi-hit techniques.</p>
+              <p><Tip>Lion Combo</Tip> has no long cooldown, and <Tip>Sunset Sword</Tip> (5 hits), <Tip>Whirlwind Slash</Tip> (4 hits) and <Tip>Eclipse Slash</Tip> (6 hits) stack Marks fast. <Tip>Blazing Clash</Tip> adds damage every 4 techniques. <strong>Pet: <Tip>Nyxarchon</Tip></strong>.</p>
+            </Tab>
+            <Tab label="Dungeon (community)">
+              <Build
+                techniques={['Flame Aura', 'Doom Blade', 'Eclipse Slash', 'Sunset Sword']}
+                charms={['Blade of Judgment', 'Indomitable Will', 'Insightful Eye', 'Blade of Lament']}
+              />
+              <p>The community’s dungeon build: <Tip>Flame Aura</Tip> buffs you and your allies, <Tip>Doom Blade</Tip> leaps in, knocks enemies airborne and breaks armor, and <Tip>Sunset Sword</Tip> and <Tip>Eclipse Slash</Tip> push <Tip>Blade of Judgment</Tip> Marks to 10 very quickly.</p>
+              <p><Tip>Indomitable Will</Tip> and <Tip>Blade of Lament</Tip> keep you alive in hard dungeons.</p>
+            </Tab>
             <Tab label="Multi-hit single target">
               <Build
                 techniques={[
@@ -458,6 +492,14 @@ export default function Page() {
               <p><Tip>Air Break</Tip> inflicts Armor Break 2 and is also a 1-hit technique, so it gets the <Tip>Ruinblight</Tip> damage bonus. <Tip>Ruinblight</Tip> is also 10% stronger for each type of Ailment/Debuff on the target (Armor Break, Riven Heart…).</p>
               <p>Note that <Tip>Sinseal</Tip> has a 3-turn cooldown, so put it first in your skill order.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Sinseal', 'Raining Blades', 'Shadowflash Dance', 'Air Break']}
+                charms={['Hellblood Frenzy', 'Razor Momentum', 'Grim Pursuit', 'Indomitable Will']}
+              />
+              <p><Tip>Sinseal</Tip> marks the opponent to take more damage, <Tip>Air Break</Tip> breaks their armor, then <Tip>Raining Blades</Tip> (stronger the more your SPD exceeds theirs) and <Tip>Shadowflash Dance</Tip> (6 strikes) burst them.</p>
+              <p><Tip>Hellblood Frenzy</Tip> enters Overdrive for 3 turns before battle, exactly when PvP needs burst. <Tip>Razor Momentum</Tip> and <Tip>Grim Pursuit</Tip> add Physical damage and <Tip>Indomitable Will</Tip> saves you. Needs high SPD.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Doomreaver" icon="skills/classes/compass/class-24.webp">
@@ -488,6 +530,14 @@ export default function Page() {
               <p><strong>If you already built Physical gear since Marauder</strong>, this build keeps the same stats and is still strong in mob-heavy content: <Tip>Void Slash</Tip> (6 hits around you) and <Tip>Whirling Blades</Tip> (4 hits in a square area) replace the single-target techniques.</p>
               <p>You can swap <Tip>Blade of Judgment</Tip> for <Tip>Shadow Stealth</Tip> if you need more healing and a way to avoid being targeted.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Ignition Strike', 'Sinseal', 'Starfire Annihilation', 'Darkness Descends']}
+                charms={['Ironclad', 'Temporal Swiftness', 'Piercing Assault', 'Indomitable Will']}
+              />
+              <p><Tip>Ignition Strike</Tip> teleports to the opponent, <Tip>Sinseal</Tip> marks them, <Tip>Starfire Annihilation</Tip> executes (up to +200% damage as they lose HP), and <Tip>Darkness Descends</Tip> dispels a buff.</p>
+              <p><Tip>Ironclad</Tip> heavily cuts damage taken until the end of your 2nd turn, so you survive the opening burst. <Tip>Temporal Swiftness</Tip> adds SPD and cuts cooldowns, <Tip>Piercing Assault</Tip> ignores DEF and <Tip>Indomitable Will</Tip> saves you.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Infernifer" icon="skills/classes/compass/class-28.webp">
@@ -513,6 +563,14 @@ export default function Page() {
               />
               <p>Every damage technique is Dark to make use of Reaper and <Tip>Abyssal Shadowmark</Tip> (at 2 stacks it explodes into a 1-grid area).</p>
               <p><Tip>Shadow Stealth</Tip> puts you in Stealth at the end of the turn, and <Tip>Shadowward</Tip> reduces damage taken and removes Debuffs while in Stealth, letting the build survive even while diving into enemies.</p>
+            </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Wraith Strike', 'Cinder Rend', 'Crimson Harvest', 'Sinseal']}
+                charms={['Nethercrown', 'Shadow Stealth', 'Shadowward', 'Indomitable Will']}
+              />
+              <p>The PvP version of the Reaper style. <Tip>Nethercrown</Tip> enters Reaper from turn 1, <Tip>Wraith Strike</Tip> leaps in, <Tip>Crimson Harvest</Tip> gains 50% Lifesteal in Reaper, and <Tip>Sinseal</Tip> marks the target.</p>
+              <p><Tip>Shadow Stealth</Tip> heals you and enters Stealth at the end of your turn; in Stealth <Tip>Cinder Rend</Tip> teleports to the lowest-DEF opponent, and <Tip>Shadowward</Tip> reduces damage taken and dispels debuffs.</p>
             </Tab>
           </Tabs>
         </Tab>

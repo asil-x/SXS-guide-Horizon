@@ -75,6 +75,8 @@ export default function Page() {
       <Alert type="blue" title="Build update, November 2026">
         <p>Builds labelled <strong>Meta (top players)</strong> are the exact skills top-ranked players run right now, taken from the leaderboards of the Holy Radiance and Jade Tide servers (data from Purrwikimania). <strong>PvP</strong> builds come from the community’s highest-voted PvP loadouts. The other builds are alternatives for specific situations.</p>
         <p>Classes from tier 6 up have no top players to compare against yet, so their builds are still suggestions based on the skill descriptions.</p>
+        <p>Tiers 1–3 (live in season 1) are checked against community loadouts and the few top players still at tier 3.</p>
+        <p>Builds labelled <strong>PvP (Horizon pick)</strong> are put together by Horizon for classes with no proven PvP loadout yet, using one rule set: <strong>1 opening technique</strong> (zero initial CD, a pre-battle buff or a gap closer), <strong>the 2 strongest single-target damage techniques</strong>, <strong>1 control or dispel technique</strong>; for charms, <strong>1 life-saver</strong> (a second life or a low-HP shield), <strong>2 damage charms</strong> matching your techniques’ elements, and <strong>1 SPD or defensive charm</strong>. Treat them as a starting point and adjust to your skill levels.</p>
       </Alert>
       <Tabs big>
         <Tab label="Mage" icon="skills/classes/mage.png">
@@ -138,6 +140,14 @@ export default function Page() {
               <p>The last spell depends on the boss, good options are <Tip>Flame Jet</Tip> or any multi-projectile wind spell like <Tip>Tempest Sphere</Tip>.</p>
               <p>We still use <Tip>Unstable Aura</Tip> since at tier 1 it is one of the strongest passives, combined with <Tip>Mana Surge</Tip> to rely less on crit luck.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Tempest Sphere', 'Flame Jet', 'Ice Spike', 'Cyclone']}
+                charms={['Mana Surge', 'Elemental Mystery', 'Unstable Aura', 'Gale Shield']}
+              />
+              <p><Tip>Tempest Sphere</Tip> hits 5 times with Wind from 3–5 grids away, <Tip>Flame Jet</Tip> hits 3 times with Fire, <Tip>Ice Spike</Tip> has a 40% chance to Freeze and <Tip>Cyclone</Tip> knocks the opponent airborne.</p>
+              <p><Tip>Gale Shield</Tip> gives a shield before battle (standing in for the life-saver Mage does not have yet), and <Tip>Unstable Aura</Tip> adds Wind damage and can push melee opponents back.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Sorcerer" icon="skills/classes/sorcerer.png">
@@ -165,6 +175,7 @@ export default function Page() {
               <p>The strongest build for general content, making use of the huge elemental mastery that <Tip>Elemental Harmony</Tip> brings.</p>
               <p>Since there are so many elemental spells, you can tweak this build, as long as you have at least 3 different elements to get that juicy buff.</p>
               <p>If you want more single-target damage, swap to <Tip>Water Shot</Tip>, <Tip>Flame Jet</Tip>, and <Tip>Light of Dawn</Tip>.</p>
+              <p><strong>The community’s most-voted Sorcerer variant (15 votes):</strong> the same 4 techniques, with <Tip>Unstable Aura</Tip>, <Tip>Lightning Mystery</Tip>, <Tip>Water to Ice</Tip> and <Tip>Elemental Harmony</Tip> as charms. All 4 elements are present, so <Tip>Elemental Harmony</Tip> reaches its full 4 stacks.</p>
             </Tab>
             <Tab label="Sét">
               <Build
@@ -239,6 +250,21 @@ export default function Page() {
               <p><Tip>Unstable Aura</Tip> is still a solid choice for damage with multi-projectile spells, and even better at Tier 2 after unlocking <Tip>Wind's Shadow</Tip>.</p>
               <p>Cinder Ridge has many enemies weak to Wind, so I use this build quite a lot while exploring the map.</p>
             </Tab>
+            <Tab label="Single target (community)">
+              <Build
+                techniques={['Flame Jet', 'Water Assault', 'Light of Dawn', "Wind's Delight"]}
+                charms={['Unstable Aura', 'Lightning Mystery', 'Water to Ice', 'Elemental Harmony']}
+              />
+              <p>The boss version of the community build: <Tip>Water Assault</Tip> hits large bosses several times, <Tip>Flame Jet</Tip> hits 3 times, <Tip>Light of Dawn</Tip> twice as Doom damage and <Tip>Wind's Delight</Tip> in 7 waves. Still 4 elements for <Tip>Elemental Harmony</Tip>.</p>
+            </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Energy Burst', 'Tempest Sphere', 'Light of Dawn', 'Ice Spike']}
+                charms={['Void Bubble', 'Lightning Mystery', 'Mana Surge', 'Unstable Aura']}
+              />
+              <p><Tip>Energy Burst</Tip> makes your next damaging technique 50% stronger and more accurate, then <Tip>Tempest Sphere</Tip> (5 hits from range) or <Tip>Light of Dawn</Tip> (2 Doom hits) bursts. <Tip>Ice Spike</Tip> can freeze the opponent.</p>
+              <p><Tip>Void Bubble</Tip> gives a shield and Dodge the first time you drop below 50% HP, <Tip>Lightning Mystery</Tip> and <Tip>Mana Surge</Tip> add damage, and <Tip>Unstable Aura</Tip> pushes melee opponents back.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Archmage" icon="skills/classes/archmage.png">
@@ -250,6 +276,23 @@ export default function Page() {
           <p>In general for single-element builds: <strong>Lightning &gt; Fire &gt; Ice = Wind</strong>.</p>
           <p>Even so, the Harmony build is still the strongest if you have a good <Tip>Elemental Harmony</Tip> charm.</p>
           <Tabs>
+            <Tab label="Meta (top players)">
+              <Build
+                techniques={['Divine Wrath', 'Meteoric Flames', "Wind's Delight", 'Aqua Vortex']}
+                charms={['Rapid Cast', 'Radiant Sear', 'Elemental Harmony', 'Mana Surge']}
+              />
+              <p><strong>The set run by both tier 3 Archmages in the Jade Tide top 100</strong>, and also the community’s "Purr's Recommendation" build (which uses <Tip>Water Assault</Tip> instead of <Tip>Aqua Vortex</Tip>).</p>
+              <p>4 different elements (Light, Fire, Wind, Water) give <Tip>Elemental Harmony</Tip> its full 4 stacks. <Tip>Rapid Cast</Tip> cuts cooldowns before battle and <Tip>Radiant Sear</Tip> adds Light hits that can Blind. <strong>Pet: <Tip>Nyxarchon</Tip></strong>.</p>
+            </Tab>
+            <Tab label="Maximum damage (64 votes)">
+              <Build
+                techniques={['Fire Blast', 'Meteoric Flames', "Wind's Delight", 'Divine Wrath']}
+                charms={['Rapid Cast', 'Radiant Sear', 'Lightning Mystery', 'Mana Surge']}
+              />
+              <p><strong>The most-voted loadout on Purrwikimania (64 votes).</strong> Use it for Crucible, Guild Conquest and anything that wants maximum damage.</p>
+              <p><Tip>Fire Blast</Tip> has no cast time and hits hard, while <Tip>Wind's Delight</Tip> and <Tip>Divine Wrath</Tip> hit many times and keep on-hit charms firing. <Tip>Lightning Mystery</Tip> is a budget <Tip>Radiant Sear</Tip> that still delivers damage.</p>
+              <p>If you solo Guild Conquest, swap <Tip>Mana Surge</Tip> for <Tip>Void Bubble</Tip> for an extra shield.</p>
+            </Tab>
             <Tab label="Harmony">
               <Build
                 techniques={[
@@ -358,6 +401,14 @@ export default function Page() {
               <p><Tip>Iron Thorn</Tip> is also out, and we get a shiny new and strongest toy: <Tip>Howling Hurricane</Tip>. Despite its long cooldown, the damage is still great.</p>
               <hr />
               <p>What about <Tip>Repelling Wind</Tip>? Great for PvP, great when playing solo. <em>I would never use it in multiplayer content</em> since its damage is not high.</p>
+            </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Fire Blast', 'Divine Wrath', 'Meteoric Flames', 'Howling Hurricane']}
+                charms={['Rapid Cast', 'Radiant Sear', 'Lightning Mystery', 'Void Bubble']}
+              />
+              <p>The PvP version of the 64-vote build: <Tip>Fire Blast</Tip> hits instantly from range, <Tip>Divine Wrath</Tip> and <Tip>Meteoric Flames</Tip> burst, and <Tip>Howling Hurricane</Tip> (5 Wind hits) knocks the opponent airborne so you keep your distance.</p>
+              <p><Tip>Void Bubble</Tip> replaces <Tip>Mana Surge</Tip> for a shield and Dodge below 50% HP. <Tip>Radiant Sear</Tip> can Blind, making the opponent miss.</p>
             </Tab>
           </Tabs>
         </Tab>
@@ -544,6 +595,14 @@ export default function Page() {
               <p><Tip>Blackflame Scorch</Tip> burns the ground first, then <Tip>Flare Eruption</Tip> absorbs the Burn to deal Doom DMG. <Tip>Pyre of Souls</Tip> raises Blast Spirit damage over time, and <Tip>Ember Flare</Tip> can place an extra Blast Spirit whenever you kill an enemy.</p>
               <p><Tip>Omnirune Sigil</Tip> creates Runes based on the technique’s element, with Fire Runes raising Crit DMG.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Formation Breaker', 'Riftwind Wheel', 'Wind Blade Spiral', 'Storm Rhapsody']}
+                charms={['Rupture Storm', 'Cyclone Lament', 'Radiant Warp', 'Overload Protection']}
+              />
+              <p>The next step of the Destroyer and Magister Wind PvP builds. <Tip>Riftwind Wheel</Tip> hits 4 times with Wind and knocks airborne; <Tip>Rupture Storm</Tip> triggers Laceration whenever the opponent goes airborne, on top of the Laceration from <Tip>Cyclone Lament</Tip> and <Tip>Wind Blade Spiral</Tip>.</p>
+              <p><Tip>Radiant Warp</Tip> teleports you away when hit and <Tip>Overload Protection</Tip> shields you after big HP losses in one turn.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Thaumaturge" icon="skills/classes/compass/class-25.webp">
@@ -572,6 +631,14 @@ export default function Page() {
               <p>Keep as many burning grids around you as possible so <Tip>Scorching Resonance</Tip> maxes out, then use <Tip>Flare Eruption</Tip> as the finisher.</p>
               <p>Note that <Tip>Flare Eruption</Tip> absorbs (removes) Burn, so use it after you have made use of the Burn for <Tip>Scorching Resonance</Tip>.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Formation Breaker', 'Backdraft Strike', 'Gale Plume', 'Riftwind Wheel']}
+                charms={['Phoenix Rise', 'Gale Scar', 'Void Gale', 'Cyclone Lament']}
+              />
+              <p><Tip>Backdraft Strike</Tip> hits one target 3 times with Wind and steps you back 1 grid if they are close, perfect for kiting. <Tip>Gale Plume</Tip> hits 6 times with an 80% Laceration chance and <Tip>Riftwind Wheel</Tip> knocks airborne.</p>
+              <p><Tip>Phoenix Rise</Tip> is your second life, <Tip>Gale Scar</Tip> adds Wind hits that can Cripple, and <Tip>Void Gale</Tip> raises Wind Affinity and can knock back (each knock triggers Laceration).</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Entropist" icon="skills/classes/compass/class-29.webp">
@@ -596,6 +663,14 @@ export default function Page() {
                 charms={['Cinder Dominion', 'Flameward', 'Scorching Resonance', 'Phoenix Rise']}
               />
               <p><Tip>Emberfall Inferno</Tip> deals extra damage for each burning grid in range, and <Tip>Ashfall Inferno</Tip> is 5% stronger for each burning grid around the target. Burn the ground with <Tip>Blackflame Scorch</Tip> first.</p>
+            </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Formation Breaker', 'Wayward Gale', 'Backdraft Strike', 'Gale Plume']}
+                charms={['Phoenix Rise', 'Banishing Wind', 'Eclipse Pursuit', 'Gale Scar']}
+              />
+              <p>A kiting build: <Tip>Wayward Gale</Tip> hits from 3–5 grids and inflicts Laceration, <Tip>Backdraft Strike</Tip> hits then retreats, and <Tip>Gale Plume</Tip> spreads Laceration.</p>
+              <p>The charms punish anyone who closes in: <Tip>Banishing Wind</Tip> knocks back nearby enemies whenever you lose more than 10% HP, and <Tip>Eclipse Pursuit</Tip> deals Light damage whenever the opponent moves. <Tip>Phoenix Rise</Tip> is your second life.</p>
             </Tab>
           </Tabs>
         </Tab>

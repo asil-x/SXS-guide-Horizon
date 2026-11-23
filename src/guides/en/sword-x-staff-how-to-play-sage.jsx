@@ -73,6 +73,8 @@ export default function Page() {
       <Alert type="blue" title="Build update, November 2026">
         <p>Builds labelled <strong>Meta (top players)</strong> are the exact skills top-ranked players run right now, taken from the leaderboards of the Holy Radiance and Jade Tide servers (data from Purrwikimania). <strong>PvP</strong> builds come from the community’s highest-voted PvP loadouts. The other builds are alternatives for specific situations.</p>
         <p>Classes from tier 6 up have no top players to compare against yet, so their builds are still suggestions based on the skill descriptions.</p>
+        <p>Tiers 1–3 (live in season 1) are checked against community loadouts and the few top players still at tier 3.</p>
+        <p>Builds labelled <strong>PvP (Horizon pick)</strong> are put together by Horizon for classes with no proven PvP loadout yet, using one rule set: <strong>1 opening technique</strong> (zero initial CD, a pre-battle buff or a gap closer), <strong>the 2 strongest single-target damage techniques</strong>, <strong>1 control or dispel technique</strong>; for charms, <strong>1 life-saver</strong> (a second life or a low-HP shield), <strong>2 damage charms</strong> matching your techniques’ elements, and <strong>1 SPD or defensive charm</strong>. Treat them as a starting point and adjust to your skill levels.</p>
       </Alert>
       <Tabs big>
         <Tab label="Mage" icon="skills/classes/mage.png">
@@ -137,6 +139,14 @@ export default function Page() {
               <p>The last spell depends on the boss, good options are <Tip>Flame Jet</Tip> or any multi-projectile wind spell like <Tip>Tempest Sphere</Tip>.</p>
               <p>We still use <Tip>Unstable Aura</Tip> since at tier 1 it is one of the strongest passives, combined with <Tip>Mana Surge</Tip> to rely less on crit luck.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Tempest Sphere', 'Flame Jet', 'Ice Spike', 'Cyclone']}
+                charms={['Mana Surge', 'Elemental Mystery', 'Unstable Aura', 'Gale Shield']}
+              />
+              <p><Tip>Tempest Sphere</Tip> hits 5 times with Wind from 3–5 grids away, <Tip>Flame Jet</Tip> hits 3 times with Fire, <Tip>Ice Spike</Tip> has a 40% chance to Freeze and <Tip>Cyclone</Tip> knocks the opponent airborne.</p>
+              <p><Tip>Gale Shield</Tip> gives a shield before battle (standing in for the life-saver Mage does not have yet), and <Tip>Unstable Aura</Tip> adds Wind damage and can push melee opponents back.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Sage" icon="skills/classes/sage.png">
@@ -182,6 +192,14 @@ export default function Page() {
               <p>We also unlock two strong healer charms, <Tip>Resurrection</Tip> and <Tip>Healing Mastery</Tip>.</p>
               <p>We use <Tip>Iron Thorn</Tip> to support the team better with its Immobilize debuff, but you can swap it for another spell if you want more damage.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Weakening Hex', 'Dark Bullet', 'Shadow Impact', 'Flame Wolf Summon']}
+                charms={['Shadow Erosion', 'Curse Resonance', 'Insight', 'Gale Shield']}
+              />
+              <p><Tip>Weakening Hex</Tip> and <Tip>Dark Bullet</Tip> apply debuffs and Erosion, and <Tip>Shadow Impact</Tip> hits harder on debuffed targets. <Tip>Flame Wolf Summon</Tip> calls 2 stealthed wolves that split the opponent’s attention.</p>
+              <p><Tip>Curse Resonance</Tip> adds damage per debuff on the opponent, <Tip>Insight</Tip> helps debuffs land and <Tip>Gale Shield</Tip> gives a pre-battle shield.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Arcanist" icon="skills/classes/arcanist.png">
@@ -213,6 +231,7 @@ export default function Page() {
               <hr />
               <p><strong>The 4th technique slot is flexible.</strong> For single target keep <Tip>Dark Bullet</Tip> (still a good pick until later tiers).</p>
               <p><strong>AoE</strong>: You can use <Tip>Weakening Hex</Tip> or <Tip>Shadow Impact</Tip>, both are good.</p>
+              <p><strong>Checked:</strong> this is exactly the community’s "Poring" 4v4 PvP set (techniques and charms), so it works for both PvE and PvP.</p>
             </Tab>
             <Tab label="Support">
               <Build
@@ -253,6 +272,22 @@ export default function Page() {
               <p>You can use this build to boost party damage in events that score each player’s damage separately, but the buffs still apply in groups, helping your friends reach higher scores.</p>
               <p><Tip>Frenzy Totem</Tip> and <Tip>Weakening Hex</Tip> do most of the work here, and you should use a Fantomon like <Tip>Chomusuke</Tip> or <Tip>Nyxarchon</Tip> that can lower enemy defense.</p>
               <p>Charms are not too important here, so you can use <Tip>Insight</Tip> to make debuffs land more easily, along with a few healing charms.</p>
+            </Tab>
+            <Tab label="PvP 4v4 support">
+              <Build
+                techniques={['Frenzy Totem', 'Waterling Summon', 'Healing Touch', 'Void Blessing']}
+                charms={['Shadow Vengeance', 'Overhealing', 'Resurrection', 'Healing Mastery']}
+              />
+              <p>The community’s 4v4 support build. <Tip>Frenzy Totem</Tip> and <Tip>Waterling Summon</Tip> act as soon as they are summoned (zero initial CD), <Tip>Void Blessing</Tip> raises allies’ Max HP and <Tip>Healing Touch</Tip> heals and dispels 1 debuff.</p>
+              <p><Tip>Resurrection</Tip> revives an ally once and <Tip>Shadow Vengeance</Tip> lets you survive the first lethal hit.</p>
+            </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Frenzy Totem', 'Abyssal Hand', 'Dark Bullet', 'Shadow of Termination']}
+                charms={['Shadow Vengeance', 'Linked Misfortune', "Night's Blessing", 'Shadow Erosion']}
+              />
+              <p>The 1v1 version of the Erosion build: <Tip>Frenzy Totem</Tip> comes out on turn 1 to split attacks, <Tip>Abyssal Hand</Tip> slows, <Tip>Dark Bullet</Tip> inflicts Erosion and <Tip>Shadow of Termination</Tip> detonates it (keep it in the last slot).</p>
+              <p><Tip>Shadow Vengeance</Tip> saves you, while <Tip>Linked Misfortune</Tip>, <Tip>Night's Blessing</Tip> and <Tip>Shadow Erosion</Tip> keep Erosion damage high.</p>
             </Tab>
           </Tabs>
         </Tab>
@@ -477,6 +512,14 @@ export default function Page() {
               <p><Tip>Darkveil Formation</Tip> and <Tip>Void Assault</Tip> apply Erosion directly, <Tip>Judgment Word</Tip> inflicts Weakened and through <Tip>Hex Edict</Tip> gets an extra chance to apply Erosion. <Tip>Shadow of Termination</Tip> detonates every Erosion stack on the target.</p>
               <p><Tip>Nightshade Soulplate</Tip> reduces damage taken and triggers Erosion on its own at the end of every turn. Every technique is Dark, so <Tip>Veritas Pact</Tip> enters Nether Pact after 8 casts.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Darkveil Formation', 'Void Assault', 'Decoy Clone', 'Shadow of Termination']}
+                charms={['Hex Edict', 'Nightshade Soulplate', 'Shadow Vengeance', 'Linked Misfortune']}
+              />
+              <p><Tip>Darkveil Formation</Tip> has zero initial CD and applies Erosion right away, <Tip>Void Assault</Tip> hits one target twice, <Tip>Decoy Clone</Tip> deals True DMG through the clone, and <Tip>Shadow of Termination</Tip> detonates.</p>
+              <p><Tip>Nightshade Soulplate</Tip> reduces damage taken and triggers Erosion at the end of each turn, <Tip>Hex Edict</Tip> adds Erosion whenever a debuff lands, and <Tip>Shadow Vengeance</Tip> saves you.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Demiurge" icon="skills/classes/compass/class-26.webp">
@@ -502,6 +545,14 @@ export default function Page() {
               />
               <p>Spread Erosion with <Tip>Darkveil Formation</Tip>, <Tip>Shadow Erosion</Tip> and <Tip>Linked Misfortune</Tip>, then use <Tip>Eclipse Burst</Tip> to trigger it 12 times. <Tip>Soul Corrosion</Tip> raises Erosion damage and triggers it again whenever a Dark technique hits a target with Erosion.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Darkveil Formation', 'Eclipse Burst', 'Void Assault', 'Decoy Clone']}
+                charms={['Soul Corrosion', 'Cursed Link', 'Nightshade Soulplate', 'Shadow Vengeance']}
+              />
+              <p><Tip>Eclipse Burst</Tip> slows and instantly triggers Erosion on the target; <Tip>Soul Corrosion</Tip> also triggers Erosion whenever Dark damage hits an eroded target, so damage piles up fast.</p>
+              <p><Tip>Cursed Link</Tip> adds damage whenever a debuff lands, <Tip>Decoy Clone</Tip> goes through shields and reflects, and <Tip>Nightshade Soulplate</Tip> and <Tip>Shadow Vengeance</Tip> keep you alive.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Omnifex" icon="skills/classes/compass/class-30.webp">
@@ -525,6 +576,14 @@ export default function Page() {
                 charms={['Phantomcraft', 'Spiritune', 'Soulbinder', 'Eidolon Whisper']}
               />
               <p>The more enemies your summons kill, the more Shadeborn <Tip>Phantomcraft</Tip> spawns, so the build is strongest in mob-heavy content.</p>
+            </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Darkveil Formation', 'Doom Spiral', 'Eclipse Burst', 'Decoy Clone']}
+                charms={['Hexecho', 'Cursed Link', 'Nightshade Soulplate', 'Shadow Vengeance']}
+              />
+              <p><Tip>Doom Spiral</Tip> hits one target and stacks Etch (cannot be dispelled), <Tip>Darkveil Formation</Tip> and <Tip>Eclipse Burst</Tip> spread and detonate Erosion, and <Tip>Decoy Clone</Tip> deals True DMG.</p>
+              <p><Tip>Hexecho</Tip> raises Effect Hit Rate and ATK whenever a debuff lands, and <Tip>Cursed Link</Tip> adds damage per debuff. The last two charms keep you alive as in earlier tiers.</p>
             </Tab>
           </Tabs>
         </Tab>

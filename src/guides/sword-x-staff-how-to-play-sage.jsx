@@ -83,6 +83,8 @@ export default function Page() {
       <Alert type="blue" title="Cập nhật build 11/2026">
         <p>Build gắn nhãn <strong>Meta (top server)</strong> là bộ skill mà người chơi top đang dùng thật, lấy từ bảng xếp hạng hai server Holy Radiance và Jade Tide (dữ liệu của Purrwikimania). Build <strong>PvP</strong> lấy từ các loadout PvP được cộng đồng bình chọn cao nhất. Các build còn lại là lựa chọn thay thế cho từng tình huống.</p>
         <p>Class từ tier 6 trở lên chưa có người chơi top để đối chiếu, nên build ở đó vẫn là gợi ý dựa trên mô tả skill.</p>
+        <p>Tier 1–3 (đang ở season 1) được đối chiếu với loadout cộng đồng và vài người chơi top còn ở tier 3.</p>
+        <p>Build gắn nhãn <strong>PvP (Horizon xếp)</strong> là bộ do Horizon tự xếp cho class chưa có loadout PvP được kiểm chứng, theo một công thức chung: <strong>1 technique mở đầu</strong> (không hồi chiêu đầu trận, buff trước trận hoặc áp sát), <strong>2 technique sát thương đơn mục tiêu mạnh nhất</strong>, <strong>1 technique khống chế hoặc giải buff</strong>; charm gồm <strong>1 charm cứu mạng</strong> (mạng thứ hai hoặc khiên khi thấp máu), <strong>2 charm tăng sát thương</strong> đúng hệ của technique và <strong>1 charm tốc độ hoặc phòng thủ</strong>. Hãy coi đây là điểm khởi đầu và chỉnh theo cấp skill của bạn.</p>
       </Alert>
       <Tabs big>
         <Tab label="Mage" icon="skills/classes/mage.png">
@@ -147,6 +149,14 @@ export default function Page() {
               <p>Phép cuối tuỳ boss, lựa chọn tốt là <Tip>Flame Jet</Tip> hoặc bất kỳ phép gió bắn nhiều đạn nào như <Tip>Tempest Sphere</Tip>.</p>
               <p>Ta vẫn dùng <Tip>Unstable Aura</Tip> vì ở tier 1 đây là một trong những nội tại mạnh nhất, kết hợp với <Tip>Mana Surge</Tip> để bớt phụ thuộc may rủi chí mạng.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Tempest Sphere', 'Flame Jet', 'Ice Spike', 'Cyclone']}
+                charms={['Mana Surge', 'Elemental Mystery', 'Unstable Aura', 'Gale Shield']}
+              />
+              <p><Tip>Tempest Sphere</Tip> đánh 5 hit Gió từ xa 3–5 ô, <Tip>Flame Jet</Tip> 3 hit Lửa, <Tip>Ice Spike</Tip> có 40% gây Frozen, <Tip>Cyclone</Tip> hất tung đối thủ.</p>
+              <p><Tip>Gale Shield</Tip> cho khiên ngay trước trận (thay cho charm cứu mạng mà Mage chưa có), <Tip>Unstable Aura</Tip> thêm sát thương Gió và có thể đẩy lùi đối thủ cận chiến.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Sage" icon="skills/classes/sage.png">
@@ -192,6 +202,14 @@ export default function Page() {
               <p>Ta cũng mở khoá hai charm mạnh cho healer, <Tip>Resurrection</Tip> và <Tip>Healing Mastery</Tip>.</p>
               <p>Ta dùng <Tip>Iron Thorn</Tip> để hỗ trợ đội tốt hơn nhờ debuff Immobilize, nhưng có thể đổi sang phép khác nếu muốn thêm sát thương.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Weakening Hex', 'Dark Bullet', 'Shadow Impact', 'Flame Wolf Summon']}
+                charms={['Shadow Erosion', 'Curse Resonance', 'Insight', 'Gale Shield']}
+              />
+              <p><Tip>Weakening Hex</Tip> và <Tip>Dark Bullet</Tip> gây debuff và Erosion, <Tip>Shadow Impact</Tip> đánh mạnh hơn lên mục tiêu đang có debuff. <Tip>Flame Wolf Summon</Tip> gọi 2 sói tàng hình để chia đòn của đối thủ.</p>
+              <p><Tip>Curse Resonance</Tip> tăng sát thương theo số debuff trên đối thủ, <Tip>Insight</Tip> giúp debuff trúng, <Tip>Gale Shield</Tip> cho khiên trước trận.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Arcanist" icon="skills/classes/arcanist.png">
@@ -223,6 +241,7 @@ export default function Page() {
               <hr />
               <p><strong>Ô technique thứ 4 linh hoạt.</strong> Đánh đơn mục tiêu thì giữ <Tip>Dark Bullet</Tip> (vẫn là lựa chọn tốt cho tới các tier sau).</p>
               <p><strong>AoE</strong>: Bạn có thể dùng <Tip>Weakening Hex</Tip> hoặc <Tip>Shadow Impact</Tip>, cả hai đều tốt.</p>
+              <p><strong>Đã đối chiếu:</strong> đây đúng là bộ PvP 4v4 "Poring" của cộng đồng (cả technique lẫn charm), dùng được cho cả PvE lẫn PvP.</p>
             </Tab>
             <Tab label="Hỗ trợ">
               <Build
@@ -263,6 +282,22 @@ export default function Page() {
               <p>Có thể dùng build này để tăng sát thương cho party ở các sự kiện tính sát thương riêng từng người, nhưng buff vẫn áp dụng khi đi nhóm, giúp bạn bè dễ đạt điểm cao hơn.</p>
               <p><Tip>Frenzy Totem</Tip> và <Tip>Weakening Hex</Tip> làm phần lớn công việc ở đây, và nên dùng Fantomon như <Tip>Chomusuke</Tip> hoặc <Tip>Nyxarchon</Tip> có thể giảm phòng thủ kẻ địch.</p>
               <p>Charm không quá quan trọng ở đây, nên có thể dùng <Tip>Insight</Tip> để dễ áp debuff, cùng vài charm hồi máu.</p>
+            </Tab>
+            <Tab label="PvP 4v4 hỗ trợ">
+              <Build
+                techniques={['Frenzy Totem', 'Waterling Summon', 'Healing Touch', 'Void Blessing']}
+                charms={['Shadow Vengeance', 'Overhealing', 'Resurrection', 'Healing Mastery']}
+              />
+              <p>Build hỗ trợ 4v4 của cộng đồng. <Tip>Frenzy Totem</Tip> và <Tip>Waterling Summon</Tip> hành động ngay khi được gọi (không hồi chiêu đầu trận), <Tip>Void Blessing</Tip> tăng Max HP cho đồng minh, <Tip>Healing Touch</Tip> hồi máu và giải 1 debuff.</p>
+              <p><Tip>Resurrection</Tip> hồi sinh đồng minh một lần, <Tip>Shadow Vengeance</Tip> giúp bạn sống qua đòn chết đầu tiên.</p>
+            </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Frenzy Totem', 'Abyssal Hand', 'Dark Bullet', 'Shadow of Termination']}
+                charms={['Shadow Vengeance', 'Linked Misfortune', "Night's Blessing", 'Shadow Erosion']}
+              />
+              <p>Bản 1v1 của build Erosion: <Tip>Frenzy Totem</Tip> ra sân ngay lượt đầu để chia đòn, <Tip>Abyssal Hand</Tip> gây Slow, <Tip>Dark Bullet</Tip> gây Erosion, <Tip>Shadow of Termination</Tip> kích nổ Erosion (đặt ở ô cuối).</p>
+              <p><Tip>Shadow Vengeance</Tip> cứu mạng, <Tip>Linked Misfortune</Tip>, <Tip>Night's Blessing</Tip> và <Tip>Shadow Erosion</Tip> giữ sát thương Erosion cao.</p>
             </Tab>
           </Tabs>
         </Tab>
@@ -487,6 +522,14 @@ export default function Page() {
               <p><Tip>Darkveil Formation</Tip> và <Tip>Void Assault</Tip> gây Erosion trực tiếp, <Tip>Judgment Word</Tip> gây Weakened và qua <Tip>Hex Edict</Tip> có thêm cơ hội gây Erosion. <Tip>Shadow of Termination</Tip> kích nổ mọi tầng Erosion trên mục tiêu.</p>
               <p><Tip>Nightshade Soulplate</Tip> giảm sát thương nhận vào và tự kích hoạt Erosion mỗi cuối lượt. Toàn bộ technique là Bóng tối nên <Tip>Veritas Pact</Tip> vào Nether Pact sau 8 lần thi triển.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Darkveil Formation', 'Void Assault', 'Decoy Clone', 'Shadow of Termination']}
+                charms={['Hex Edict', 'Nightshade Soulplate', 'Shadow Vengeance', 'Linked Misfortune']}
+              />
+              <p><Tip>Darkveil Formation</Tip> không hồi chiêu đầu trận và gây Erosion ngay, <Tip>Void Assault</Tip> đánh 2 hit vào một mục tiêu, <Tip>Decoy Clone</Tip> gây True DMG qua phân thân, <Tip>Shadow of Termination</Tip> kích nổ.</p>
+              <p><Tip>Nightshade Soulplate</Tip> giảm sát thương nhận vào và kích hoạt Erosion mỗi cuối lượt, <Tip>Hex Edict</Tip> gây thêm Erosion mỗi khi debuff trúng, <Tip>Shadow Vengeance</Tip> cứu mạng.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Demiurge" icon="skills/classes/compass/class-26.webp">
@@ -512,6 +555,14 @@ export default function Page() {
               />
               <p>Rải Erosion bằng <Tip>Darkveil Formation</Tip>, <Tip>Shadow Erosion</Tip> và <Tip>Linked Misfortune</Tip>, rồi dùng <Tip>Eclipse Burst</Tip> để kích hoạt 12 lần. <Tip>Soul Corrosion</Tip> tăng sát thương Erosion và kích hoạt thêm mỗi khi technique Bóng tối trúng mục tiêu đang bị Erosion.</p>
             </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Darkveil Formation', 'Eclipse Burst', 'Void Assault', 'Decoy Clone']}
+                charms={['Soul Corrosion', 'Cursed Link', 'Nightshade Soulplate', 'Shadow Vengeance']}
+              />
+              <p><Tip>Eclipse Burst</Tip> gây Slow và kích nổ ngay Erosion trên mục tiêu; <Tip>Soul Corrosion</Tip> còn kích hoạt Erosion mỗi lần sát thương Bóng tối trúng mục tiêu đang dính Erosion, nên sát thương dồn rất nhanh.</p>
+              <p><Tip>Cursed Link</Tip> thêm sát thương mỗi khi debuff trúng, <Tip>Decoy Clone</Tip> xuyên khiên và phản đòn, <Tip>Nightshade Soulplate</Tip> và <Tip>Shadow Vengeance</Tip> giữ bạn sống.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Omnifex" icon="skills/classes/compass/class-30.webp">
@@ -535,6 +586,14 @@ export default function Page() {
                 charms={['Phantomcraft', 'Spiritune', 'Soulbinder', 'Eidolon Whisper']}
               />
               <p>Càng nhiều vật triệu hồi hạ được kẻ địch, <Tip>Phantomcraft</Tip> càng sinh thêm Shadeborn, nên build mạnh nhất ở nội dung nhiều quái.</p>
+            </Tab>
+            <Tab label="PvP (Horizon xếp)">
+              <Build
+                techniques={['Darkveil Formation', 'Doom Spiral', 'Eclipse Burst', 'Decoy Clone']}
+                charms={['Hexecho', 'Cursed Link', 'Nightshade Soulplate', 'Shadow Vengeance']}
+              />
+              <p><Tip>Doom Spiral</Tip> đánh một mục tiêu và cộng Etch (không thể bị xoá), <Tip>Darkveil Formation</Tip> và <Tip>Eclipse Burst</Tip> rải rồi kích nổ Erosion, <Tip>Decoy Clone</Tip> gây True DMG.</p>
+              <p><Tip>Hexecho</Tip> tăng Effect Hit Rate và tăng ATK mỗi khi debuff trúng, <Tip>Cursed Link</Tip> thêm sát thương theo debuff. Hai charm cuối giữ bạn sống như các tier trước.</p>
             </Tab>
           </Tabs>
         </Tab>

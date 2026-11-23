@@ -73,6 +73,8 @@ export default function Page() {
       <Alert type="blue" title="Build update, November 2026">
         <p>Builds labelled <strong>Meta (top players)</strong> are the exact skills top-ranked players run right now, taken from the leaderboards of the Holy Radiance and Jade Tide servers (data from Purrwikimania). <strong>PvP</strong> builds come from the community’s highest-voted PvP loadouts. The other builds are alternatives for specific situations.</p>
         <p>Classes from tier 6 up have no top players to compare against yet, so their builds are still suggestions based on the skill descriptions.</p>
+        <p>Tiers 1–3 (live in season 1) are checked against community loadouts and the few top players still at tier 3.</p>
+        <p>Builds labelled <strong>PvP (Horizon pick)</strong> are put together by Horizon for classes with no proven PvP loadout yet, using one rule set: <strong>1 opening technique</strong> (zero initial CD, a pre-battle buff or a gap closer), <strong>the 2 strongest single-target damage techniques</strong>, <strong>1 control or dispel technique</strong>; for charms, <strong>1 life-saver</strong> (a second life or a low-HP shield), <strong>2 damage charms</strong> matching your techniques’ elements, and <strong>1 SPD or defensive charm</strong>. Treat them as a starting point and adjust to your skill levels.</p>
       </Alert>
       <Tabs big>
         <Tab label="Warrior" icon="skills/classes/warrior.png">
@@ -121,6 +123,14 @@ export default function Page() {
               <p><em>Important: only drop <Tip>Blade of Lament</Tip> if survivability is not an issue.</em></p>
               <p>Block Rate is very strong, but if you lack damage you can swap <Tip>Block Awareness</Tip> for <Tip>Counter Blade</Tip>, especially in melee fights.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Boiling Bloodlust', 'Leap Attack', 'Lion Combo', 'Heavy Impact']}
+                charms={['Insightful Eye', "Warrior's Essence", 'Blade of Lament', 'Pure Protection']}
+              />
+              <p>Open with <Tip>Boiling Bloodlust</Tip> (Crit Rate and Crit DMG for 4 turns, zero initial CD), close in with <Tip>Leap Attack</Tip>, hit 3 times with <Tip>Lion Combo</Tip> and knock the opponent airborne with <Tip>Heavy Impact</Tip>.</p>
+              <p><Tip>Insightful Eye</Tip> and <Tip>Warrior's Essence</Tip> add damage, <Tip>Blade of Lament</Tip> heals on every hit and <Tip>Pure Protection</Tip> shields you each time you drop below 50% HP.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Knight" icon="skills/classes/knight.png">
@@ -160,6 +170,14 @@ export default function Page() {
                 <li><Tip>Boiling Bloodlust</Tip>: DPS boost, optional</li>
               </ul>
             </Tab>
+            <Tab label="PvP (community)">
+              <Build
+                techniques={['Luminous Shield', 'Heavy Impact', 'Stunning Strike', 'Lion Combo']}
+                charms={["Warrior's Essence", 'Strength Rules', 'Block Awareness', 'Rebound']}
+              />
+              <p>The community’s PvP build for low skill levels. <Tip>Luminous Shield</Tip> raises Block on turn 1, <Tip>Stunning Strike</Tip> has a 40% Stun chance, <Tip>Heavy Impact</Tip> knocks airborne and <Tip>Lion Combo</Tip> hits 3 times (or use <Tip>Edge Strike</Tip>).</p>
+              <p>Shields are weaker in PvP, so the build leans on damage: <Tip>Warrior's Essence</Tip> and <Tip>Strength Rules</Tip> add ATK and Physical Mastery, while <Tip>Block Awareness</Tip> and <Tip>Rebound</Tip> punish blocked hits.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Paladin" icon="skills/classes/paladin.png">
@@ -198,6 +216,7 @@ export default function Page() {
                 <li><Tip>Boiling Bloodlust</Tip>: DPS boost, optional</li>
                 <li><Tip>Counter Blade</Tip>: An early alternative to <Tip>Rebound</Tip> that scales with Attack. Can still be used alongside <Tip>Rebound</Tip> in tank-leaning setups</li>
               </ul>
+              <p><strong>Checked:</strong> a tier 3 Paladin in the Jade Tide top 100 runs exactly this set (techniques and charms), with <Tip>Aegiswing</Tip>.</p>
             </Tab>
             <Tab label="Glass Cannon">
               <Build
@@ -224,6 +243,23 @@ export default function Page() {
                 <li><Tip>Feline Dance</Tip>: Speed boost for extra turns</li>
                 <li><Tip>Blade of Lament</Tip>: Lifesteal if you need a bit more safety</li>
               </ul>
+            </Tab>
+            <Tab label="Dungeon tank (Hellhold)">
+              <Build
+                techniques={['Valor Surge', 'Desperate Protection', 'Lunarwater Threads', 'Heart of Challenge']}
+                charms={['Block Mastery', 'Block Awareness', 'Stone Skin', 'Iron Fortress']}
+              />
+              <p><strong>A community-voted dungeon tank build</strong>, made for the first part of Hellhold Nightmare. <Tip>Lunarwater Threads</Tip> groups up summoned adds and charging monsters, and <Tip>Desperate Protection</Tip> shields the weakest ally (used instead of <Tip>Luminous Shield</Tip> because the pre-boss monsters dispel).</p>
+              <p><Tip>Stone Skin</Tip> reduces damage per hit taken, great against many small hits. <Tip>Iron Fortress</Tip> raises the whole team’s DEF based on yours.</p>
+              <p><strong>For the boss:</strong> swap <Tip>Desperate Protection</Tip> for <Tip>Luminous Shield</Tip> and <Tip>Stone Skin</Tip> for <Tip>Pure Protection</Tip> (or <Tip>Rebound</Tip> if you do not need the extra survival).</p>
+            </Tab>
+            <Tab label="PvP Arena">
+              <Build
+                techniques={['Luminous Shield', 'Lion Combo', 'Heavy Impact', 'Star Shattering Slash']}
+                charms={['Block Awareness', 'Rebound', 'Strength Rules', 'Insightful Eye']}
+              />
+              <p>The community’s Arena build. Shields are weaker in PvP, so it focuses on damage: <Tip>Lion Combo</Tip> to close in, <Tip>Heavy Impact</Tip> to knock airborne and <Tip>Star Shattering Slash</Tip> to burst.</p>
+              <p><Tip>Strength Rules</Tip> is very good in season 1. If <Tip>Luminous Shield</Tip> and <Tip>Block Awareness</Tip> already put your Block Rate near 100%, swap <Tip>Insightful Eye</Tip> for <Tip>Block Mastery</Tip>. Do not over-pull tier 3 skills; tier 4 Knight gets much better ones.</p>
             </Tab>
           </Tabs>
         </Tab>
@@ -353,6 +389,14 @@ export default function Page() {
               />
               <p><Tip>Frigid Glint</Tip> has a 100% chance to inflict 1 Cold stack every time a Water technique hits, so Cold stacks up very fast, and each stack makes <Tip>Ice Shackles</Tip> reduce more damage for the whole team.</p>
             </Tab>
+            <Tab label="PvP (community)">
+              <Build
+                techniques={['Last Stand', 'Iron Slashes', 'Aether Rush', 'Phantom Assault']}
+                charms={['Power of Retribution', 'Iron Will', 'Fortified Shell', 'Soul Protection']}
+              />
+              <p>The community’s Arena build (no votes yet). <Tip>Last Stand</Tip> taunts the opponent so <Tip>Iron Will</Tip> works, <Tip>Aether Rush</Tip> has a 150% base Stun chance, and <Tip>Phantom Assault</Tip> hits then steps back 3 grids to kite slow opponents.</p>
+              <p><Tip>Power of Retribution</Tip> inflicts Cripple on Physical hits and <Tip>Fortified Shell</Tip> raises DEF as you lose HP. You can swap <Tip>Iron Slashes</Tip> for <Tip>Star Shattering Slash</Tip> for more damage.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Vindicator" icon="skills/classes/compass/class-23.webp">
@@ -381,6 +425,14 @@ export default function Page() {
               <p><Tip>Energy Flux</Tip> grants 14 Charge stacks at the start of battle, and every 2 stacks consumed raises ATK. <Tip>Radiant Roar</Tip> consumes 10 stacks to recast, <Tip>Radiant Spiritblade</Tip> consumes 5 stacks for an extra 50% damage, and <Tip>Charged Slash</Tip> and <Tip>Skyglow</Tip> recharge Charge.</p>
               <p>With 3 Light techniques, <Tip>Sacred Blessing</Tip> is maxed out.</p>
             </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Counter Stance', 'Aether Rush', 'Warforged Edge', 'Last Stand']}
+                charms={['Bulwark Will', 'Fortified Shell', 'Power of Retribution', 'Iron Will']}
+              />
+              <p>Shields are weak in PvP, so this build wins through counters and control: <Tip>Counter Stance</Tip> counters based on DEF (cannot be dispelled), <Tip>Aether Rush</Tip> stuns, <Tip>Last Stand</Tip> taunts, and <Tip>Warforged Edge</Tip> grows stronger each cast.</p>
+              <p><Tip>Bulwark Will</Tip> raises DEF each time you are hit (so counters hit harder too), <Tip>Fortified Shell</Tip> raises DEF as you lose HP, and <Tip>Iron Will</Tip> cuts damage from the taunted opponent.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Caelifer" icon="skills/classes/compass/class-27.webp">
@@ -404,6 +456,14 @@ export default function Page() {
                 charms={['Skyrider Rimefield', 'Frost Domain', 'Ice Shackles', 'Stoneward Prayer']}
               />
               <p><Tip>Frost Domain</Tip> and <Tip>Skyrider Rimefield</Tip> keep stacking Cold on enemies around you, and <Tip>Ice Shackles</Tip> turns those Cold stacks into damage reduction for the whole team.</p>
+            </Tab>
+            <Tab label="PvP (Horizon pick)">
+              <Build
+                techniques={['Starfall Sever', 'Aether Rush', 'Counter Stance', 'Fatal Verdict']}
+                charms={['Adamant Reprisal', 'Last Bastion', "Skyknight's Might", 'Bulwark Will']}
+              />
+              <p><Tip>Starfall Sever</Tip> leaps onto the opponent and strikes twice, <Tip>Aether Rush</Tip> stuns, <Tip>Counter Stance</Tip> counters, and <Tip>Fatal Verdict</Tip> executes (+50% damage below 30% HP).</p>
+              <p><Tip>Adamant Reprisal</Tip> counters every technique hit, <Tip>Last Bastion</Tip> shields you below 40% HP and then deals damage, <Tip>Skyknight's Might</Tip> lowers the opponent’s Physical RES, and <Tip>Bulwark Will</Tip> stacks DEF as you take hits.</p>
             </Tab>
           </Tabs>
         </Tab>
