@@ -72,6 +72,10 @@ export default function Page() {
       <hr />
 
       <h2 id="builds">Builds</h2>
+      <Alert type="blue" title="Build update, November 2026">
+        <p>Builds labelled <strong>Meta (top players)</strong> are the exact skills top-ranked players run right now, taken from the leaderboards of the Holy Radiance and Jade Tide servers (data from Purrwikimania). <strong>PvP</strong> builds come from the community’s highest-voted PvP loadouts. The other builds are alternatives for specific situations.</p>
+        <p>Classes from tier 6 up have no top players to compare against yet, so their builds are still suggestions based on the skill descriptions.</p>
+      </Alert>
       <Tabs big>
         <Tab label="Mage" icon="skills/classes/mage.png">
           <p>Early on there are not many builds since you are limited by the spells you have.</p>
@@ -366,26 +370,14 @@ export default function Page() {
           <p>Quick summary: Harmony builds got slightly weaker, making room for hybrid builds (usually 2 elements), while single-element builds became quite good for solo play.</p>
           <p>Finally, one of the best spells unlocked at this tier is a buff rather than a damage technique. <Tip>Formation Breaker</Tip> is good solo and <strong>extremely popular</strong> in group content.</p>
           <Tabs>
-            <Tab label="Single target">
+            <Tab label="Meta (top players)">
               <Build
-                techniques={[
-                  'Formation Breaker',
-                  'Meteoric Flames',
-                  'Divine Wrath',
-                  'Thunder of Judgment',
-                ]}
-                charms={[
-                  'Rapid Cast',
-                  'Mana Surge',
-                  'Radiant Sear',
-                  'Elemental Harmony',
-                ]}
+                techniques={['Formation Breaker', 'Divine Wrath', 'Thunder of Judgment', "Wind's Delight"]}
+                charms={['Rapid Cast', 'Radiant Sear', 'Mana Surge', 'Incarnation of Light']}
               />
-              <p>A single-target build focused on bosses and co-op content, where we can buff the whole team with <Tip>Formation Breaker</Tip>.</p>
-              <p>The only real change at this tier is the addition of <Tip>Thunder of Judgment</Tip>, a great technique and the strongest single-target damage at Tier 4.</p>
-              <p>I still use <Tip>Elemental Harmony</Tip> since I have many duplicates, but you can drop it for a defensive layer or simply more damage with a charm like <Tip>Lightning Mystery</Tip>.</p>
-              <p>Note: this build only has 2 damaging elements (Fire and Light; <Tip>Formation Breaker</Tip> deals no damage), so <Tip>Elemental Harmony</Tip> only reaches 2 of 4 stacks. Without many duplicates, <Tip>Lightning Mystery</Tip> is usually better, since <Tip>Divine Wrath</Tip> (up to 16 hits) and <Tip>Thunder of Judgment</Tip> (3 hits) give it lots of chances to trigger. For more <Tip>Radiant Sear</Tip> procs, you can swap <Tip>Meteoric Flames</Tip> for <Tip>Wind Blade Spiral</Tip> (3 hits).</p>
-              <p>Even when playing solo <Tip>Formation Breaker</Tip> is usually still worth using, but you can replace it with a wind spell for more damage, or even <Tip>Fire Blast</Tip> for single target if needed.</p>
+              <p><strong>The most common build among top Destroyers.</strong> <Tip>Formation Breaker</Tip> is in 19 of 27 top Jade Tide Destroyers, <Tip>Divine Wrath</Tip> in 18, <Tip>Thunder of Judgment</Tip> in 16, and 25 of 27 run <Tip>Rapid Cast</Tip>.</p>
+              <p>Compared with the old single-target build, <Tip>Wind's Delight</Tip> (7 waves of wind blades) replaces <Tip>Meteoric Flames</Tip>, and <Tip>Incarnation of Light</Tip> (more Light damage) replaces <Tip>Elemental Harmony</Tip>.</p>
+              <p>Variants: <Tip>Lightning Mystery</Tip> instead of <Tip>Mana Surge</Tip>, or <Tip>Starlight Burst</Tip> instead of <Tip>Wind's Delight</Tip> when you need more AoE Light damage. <strong>Recommended pet: <Tip>Nyxarchon</Tip></strong> (22 of 27 use it).</p>
             </Tab>
             <Tab label="Fire">
               <Build
@@ -461,6 +453,22 @@ export default function Page() {
               <p>Wind improves massively over Tier 3 thanks to new charms and techniques focused on Laceration, <strong>a new effect that deals damage when enemies move</strong>.</p>
               <p>For charms I use three offensive ones, you can replace one with <Tip>Wind's Shadow</Tip> for more wind affinity, or drop <Tip>Repelling Wind</Tip> if the boss is immune to knockback to take <Tip>Radiant Sear</Tip> or another defensive tool.</p>
             </Tab>
+            <Tab label="PvP Arena (Wind)">
+              <Build
+                techniques={['Formation Breaker', 'Wind Blade Spiral', 'Howling Hurricane', "Wind's Delight"]}
+                charms={['Rapid Cast', 'Radiant Sear', 'Cyclone Lament', 'Overload Protection']}
+              />
+              <p><strong>The highest-voted PvP build of any class.</strong> It revolves around the Laceration debuff: <Tip>Cyclone Lament</Tip> boosts Wind damage and has a 35% chance to inflict Laceration on every Wind technique hit, so the three multi-hit Wind techniques keep spreading it.</p>
+              <p><Tip>Overload Protection</Tip> grants a shield whenever you lose more than 15% HP in one turn. It can be swapped for <Tip>Void Bubble</Tip>, <Tip>Repelling Wind</Tip> (against melee without a pull) or <Tip>Wind's Shadow</Tip>.</p>
+            </Tab>
+            <Tab label="PvP 4v4">
+              <Build
+                techniques={['Formation Breaker', 'Wind Blade Spiral', 'Howling Hurricane', "Wind's Delight"]}
+                charms={['Rapid Cast', 'Cyclone Lament', "Wind's Shadow", 'Unstable Aura']}
+              />
+              <p><strong>The 4v4/2v2 version of the Wind build</strong>, close to what the rank 3 Destroyer on Jade Tide runs. <Tip>Formation Breaker</Tip> raises ATK for allies within 3 grids and can advance their action bar.</p>
+              <p><Tip>Unstable Aura</Tip> and <Tip>Howling Hurricane</Tip> knock enemies back and airborne, and every knock triggers Laceration. <Tip>Wind's Shadow</Tip> can delay the opponent’s turn.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Magister" icon="skills/classes/magister.png">
@@ -469,26 +477,44 @@ export default function Page() {
           <p><Tip>Thunder Judgment</Tip> even punishes enemy turns: whenever an enemy within 5 grids uses a technique, there is a 30% chance to strike with Thunder Strike, rising to <strong>90%</strong> if they have Electro or Wet.</p>
           <p><Tip>Light Burst</Tip> is the main new technique for this style: it hits 1 target then spreads to up to 2 more enemies, each enemy hit once.</p>
           <Alert type="red" title="Important notes">
-            <p><strong>Only use Light techniques</strong> in the main build: <Tip>Thunderbolt Mark</Tip> only inflicts Electro from Light damage.</p>
+            <p><strong>Only use Light techniques</strong> in the Electro build: <Tip>Thunderbolt Mark</Tip> only inflicts Electro from Light damage.</p>
             <p><Tip>Divine Wrath</Tip> hits up to 16 random times, so even though damage per hit decreases, it is the best skill for spreading Electro over many enemies.</p>
             <p><Tip>Frostsoul Ward</Tip> inflicts Wet on your attackers, which also raises <Tip>Thunder Judgment</Tip>’s chance to 90%. Consider it if you get hit a lot.</p>
           </Alert>
           <Tabs>
-            <Tab label="Light lightning">
+            <Tab label="Meta (top players)">
+              <Build
+                techniques={['Formation Breaker', 'Divine Wrath', 'Meteoric Flames', 'Thunder of Judgment']}
+                charms={['Rapid Cast', 'Radiant Sear', 'Fiery Burst', 'Lightning Mystery']}
+              />
+              <p><strong>Top Magisters still play the Destroyer core</strong>: <Tip>Formation Breaker</Tip> is in 11 of 12 top Holy Radiance Magisters, <Tip>Rapid Cast</Tip> and <Tip>Radiant Sear</Tip> in 9 of 12. This is the rank 4 Magister’s set.</p>
+              <p><Tip>Meteoric Flames</Tip> inflicts Burn, <Tip>Fiery Burst</Tip> adds Fire damage around the target on every Fire crit, and <Tip>Lightning Mystery</Tip> boosts <Tip>Divine Wrath</Tip> and <Tip>Thunder of Judgment</Tip>.</p>
+              <p>The rank 5 player’s variant takes <Tip>Elemental Harmony</Tip> and <Tip>Incarnation of Light</Tip> instead of <Tip>Fiery Burst</Tip> and <Tip>Lightning Mystery</Tip>. <strong>Recommended pet: <Tip>Pandarial</Tip></strong> (10 of 12 use it).</p>
+            </Tab>
+            <Tab label="Wind meta">
+              <Build
+                techniques={['Formation Breaker', 'Storm Rhapsody', 'Wind Blade Spiral', "Wind's Delight"]}
+                charms={['Rapid Cast', 'Radiant Sear', 'Cyclone Lament', 'Unstable Aura']}
+              />
+              <p>The Wind Laceration style from top players. <Tip>Storm Rhapsody</Tip> is Magister’s new Wind technique: 3 hits within 3 grids of the chosen grid, and it can knock enemies toward the middle.</p>
+              <p><Tip>Cyclone Lament</Tip> inflicts Laceration from every Wind hit. The rank 7 player runs <Tip>Howling Hurricane</Tip> instead of <Tip>Wind's Delight</Tip> and <Tip>Lightning Mystery</Tip> instead of <Tip>Unstable Aura</Tip>.</p>
+            </Tab>
+            <Tab label="Electro">
               <Build
                 techniques={['Light Burst', 'Starlight Burst', 'Thunder of Judgment', 'Divine Wrath']}
                 charms={['Thunderbolt Mark', 'Thunder Judgment', 'Radiant Sear', 'Rapid Cast']}
               />
-              <p><strong>Magister’s main build.</strong> All 4 techniques are Light: <Tip>Divine Wrath</Tip> and <Tip>Starlight Burst</Tip> spread Electro over an area, <Tip>Light Burst</Tip> and <Tip>Thunder of Judgment</Tip> detonate it.</p>
+              <p><strong>Magister’s own Electro style</strong>, not seen among top players yet. All 4 techniques are Light: <Tip>Divine Wrath</Tip> and <Tip>Starlight Burst</Tip> spread Electro over an area, <Tip>Light Burst</Tip> and <Tip>Thunder of Judgment</Tip> detonate it.</p>
               <p><Tip>Radiant Sear</Tip> has a 50% chance to add 1 Light hit on every hit (another chance to inflict Electro), while <Tip>Rapid Cast</Tip> reduces cooldowns before battle so your first rotation comes faster.</p>
             </Tab>
-            <Tab label="Water + lightning">
+            <Tab label="PvP 1v1">
               <Build
-                techniques={['Frost Thorn', 'Light Burst', 'Thunder of Judgment', 'Divine Wrath']}
-                charms={['Frostsoul Ward', 'Thunder Judgment', 'Thunderbolt Mark', 'Radiant Warp']}
+                techniques={['Formation Breaker', 'Wind Blade Spiral', 'Storm Rhapsody', 'Thunder of Judgment']}
+                charms={['Radiant Warp', 'Vital Rhythm', 'Overload Protection', 'Rapid Cast']}
               />
-              <p><strong>A safer version for hard content.</strong> <Tip>Frost Thorn</Tip> hits twice with Water in a 3×3 area and can inflict Frozen, while <Tip>Frostsoul Ward</Tip> inflicts Wet on attackers, so <Tip>Thunder Judgment</Tip> almost always triggers.</p>
-              <p><Tip>Radiant Warp</Tip> raises DMG RES and has a 50% chance to teleport you away when hit, perfect for a ranged caster.</p>
+              <p><strong>Magister’s highest-voted PvP build</strong>, good in 1v1 as well as 2v2 and 4v4 thanks to the AoE of <Tip>Wind Blade Spiral</Tip> and <Tip>Storm Rhapsody</Tip>.</p>
+              <p><Tip>Radiant Warp</Tip> raises DMG RES and has a 50% chance to teleport away when hit, and <Tip>Overload Protection</Tip> adds shields to keep HP above 30%, so <Tip>Vital Rhythm</Tip> reaches its 5 stacks. If you are tanky enough, swap <Tip>Overload Protection</Tip> for <Tip>Cyclone Lament</Tip>.</p>
+              <p>If you already have <Tip>Pandarial</Tip> cutting opening cooldowns, you can drop <Tip>Rapid Cast</Tip> for another charm.</p>
             </Tab>
           </Tabs>
         </Tab>

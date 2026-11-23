@@ -74,6 +74,10 @@ export default function Page() {
       <hr />
 
       <h2 id="builds">Builds</h2>
+      <Alert type="blue" title="Cập nhật build 11/2026">
+        <p>Build gắn nhãn <strong>Meta (top server)</strong> là bộ skill mà người chơi top đang dùng thật, lấy từ bảng xếp hạng hai server Holy Radiance và Jade Tide (dữ liệu của Purrwikimania). Build <strong>PvP</strong> lấy từ các loadout PvP được cộng đồng bình chọn cao nhất. Các build còn lại là lựa chọn thay thế cho từng tình huống.</p>
+        <p>Class từ tier 6 trở lên chưa có người chơi top để đối chiếu, nên build ở đó vẫn là gợi ý dựa trên mô tả skill.</p>
+      </Alert>
       <Tabs big>
         <Tab label="Warrior" icon="skills/classes/warrior.png">
           <p>Đầu game bạn bị giới hạn bởi số technique có được, nhưng Warrior có lựa chọn tốt cho cả AoE lẫn đơn mục tiêu ngay từ đầu.</p>
@@ -263,6 +267,14 @@ export default function Page() {
               <p>Build này dựa vào hệ số sát thương khi HP thấp, dùng <Tip>Soulfire Protection</Tip> và <Tip>Frame of Battles</Tip> để giữ bạn sống trong khi <Tip>Desperate Valor</Tip> khuếch đại sát thương khi máu thấp.</p>
               <p><Tip>Blade of Judgment</Tip> hoàn thiện bộ charm, giúp chuỗi nhiều hit vẫn đánh mạnh nhất có thể.</p>
             </Tab>
+            <Tab label="PvP Arena">
+              <Build
+                techniques={['Doom Blade', 'Lion Combo', 'Sunset Sword', 'Eclipse Slash']}
+                charms={['Blade of Judgment', 'Insightful Eye', 'Crit Mastery', 'Indomitable Will']}
+              />
+              <p><strong>Build PvP được cộng đồng bình chọn cao nhất cho Berserker.</strong> Xoay quanh <Tip>Blade of Judgment</Tip>: <Tip>Lion Combo</Tip> đánh 3 hit, <Tip>Sunset Sword</Tip> và <Tip>Eclipse Slash</Tip> đánh nhiều hit nên gắn Mark rất nhanh, còn <Tip>Doom Blade</Tip> nhảy tới mục tiêu ở xa và có thể gây Armor Break.</p>
+              <p>Cần Crit Rate và Crit DMG cao (<Tip>Insightful Eye</Tip>, <Tip>Crit Mastery</Tip>), cùng <Tip>Indomitable Will</Tip> để có thêm một mạng. Quan trọng nhất là <strong>SPD phải cao hơn đối thủ</strong> để ra đòn trước.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Conqueror" icon="skills/classes/conqueror.png">
@@ -291,22 +303,23 @@ export default function Page() {
           <p>Nếu chỉ chơi build này, hãy giữ ưu tiên dòng physical mastery cùng crit rate, crit damage, attack và speed.</p>
           <p><strong>Thay đổi duy nhất là chuyển từ Physical sang Elemental mastery cho mọi build khác</strong>, các chỉ số khác giữ nguyên. Vì có thể quay affix trên trang bị rồi chuyển affix, ai rồi cũng sẽ có được món mình muốn, dù mất một thời gian.</p>
           <Tabs>
-            <Tab label="Physical">
+            <Tab label="Meta (top server)">
               <Build
-                techniques={[
-                  'Whirlwind Slash',
-                  'Eclipse Slash',
-                  'Sunset Sword',
-                  'Blade Storm',
-                ]}
-                charms={[
-                  'Blade of Judgment',
-                  'Piercing Assault',
-                  'Blade Siphon',
-                  'Indomitable Will',
-                ]}
+                techniques={['Flickering Blade', 'Blade Storm', 'Flash Fire', 'Darkness Descends']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Indomitable Will', 'Insightful Eye']}
               />
-              <p><strong>Pet đề xuất cho build này: <Tip>Nyxarchon</Tip> hoặc <Tip>Pandarial</Tip></strong></p>
+              <p><strong>Build phổ biến nhất của Conqueror top server.</strong> 4 người trong top 100 Jade Tide dùng y hệt bộ này, và gần như mọi Conqueror top đều có <Tip>Flickering Blade</Tip>, <Tip>Blade Storm</Tip>, <Tip>Piercing Assault</Tip>, <Tip>Tactical Adaptation</Tip> và <Tip>Indomitable Will</Tip>.</p>
+              <p>So với build Push cũ, <Tip>Soul Breaker</Tip> được thay bằng <Tip>Insightful Eye</Tip> để tăng Crit Rate. Nếu Crit Rate đã đủ, dùng <Tip>Crit Mastery</Tip> thay cho <Tip>Insightful Eye</Tip>.</p>
+              <p><strong>Pet: <Tip>Nyxarchon</Tip></strong> (19/21 Conqueror top đang dùng).</p>
+            </Tab>
+            <Tab label="Physical (Blade of Judgment)">
+              <Build
+                techniques={['Blade Storm', 'Flickering Blade', 'Eclipse Slash', 'Sunset Sword']}
+                charms={['Blade of Judgment', 'Piercing Assault', 'Blade Siphon', 'Indomitable Will']}
+              />
+              <p>Dành cho ai vẫn thích lối <Tip>Blade of Judgment</Tip> nhiều hit. Người chơi top dùng lối này đã thay <Tip>Whirlwind Slash</Tip> bằng <Tip>Flickering Blade</Tip>.</p>
+              <p>Giữ dòng physical mastery cùng Crit Rate, Crit DMG, ATK và SPD trên trang bị.</p>
+              <p><strong>Pet đề xuất: <Tip>Nyxarchon</Tip> hoặc <Tip>Pandarial</Tip></strong></p>
             </Tab>
             <Tab label="Crucible">
               <Build
@@ -325,41 +338,14 @@ export default function Page() {
               />
               <p><strong>Pet đề xuất cho build này: <Tip>Pandarial</Tip></strong></p>
             </Tab>
-            <Tab label="Push">
-              <Build
-                techniques={[
-                  'Flash Fire',
-                  'Darkness Descends',
-                  'Flickering Blade',
-                  'Blade Storm',
-                ]}
-                charms={[
-                  'Piercing Assault',
-                  'Tactical Adaptation',
-                  'Soul Breaker',
-                  'Indomitable Will',
-                ]}
-              />
-              <p>Charm ở đây thay đổi tuỳ trận, ít quái = <Tip>Tactical Adaptation</Tip>.</p>
-              <p><strong>Pet đề xuất cho build này: <Tip>Nyxarchon</Tip> hoặc <Tip>Pandarial</Tip></strong></p>
-            </Tab>
             <Tab label="Push 2.0">
               <Build
-                techniques={[
-                  'Flash Fire',
-                  'Doom Blade',
-                  'Soul Piercer',
-                  'Flickering Blade',
-                ]}
-                charms={[
-                  'Piercing Assault',
-                  'Tactical Adaptation',
-                  'Soul Breaker',
-                  'Indomitable Will',
-                ]}
+                techniques={['Flash Fire', 'Doom Blade', 'Soul Piercer', 'Flickering Blade']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Crit Mastery', 'Soul Splash']}
               />
-              <p>Charm ở đây thay đổi tuỳ trận, ít quái = <Tip>Tactical Adaptation</Tip>.</p>
-              <p><strong>Pet đề xuất cho build này: <Tip>Nyxarchon</Tip> hoặc <Tip>Pandarial</Tip></strong></p>
+              <p>Biến thể dùng <Tip>Doom Blade</Tip> (có thể gây Armor Break) và <Tip>Soul Piercer</Tip> (hút máu 10%). Người chơi top dùng bộ này lấy <Tip>Crit Mastery</Tip> và <Tip>Soul Splash</Tip> thay cho <Tip>Indomitable Will</Tip> và <Tip>Soul Breaker</Tip>: sát thương cao hơn nhưng không có mạng thứ hai.</p>
+              <p>Nếu hay chết, đổi <Tip>Soul Splash</Tip> lại thành <Tip>Indomitable Will</Tip>.</p>
+              <p><strong>Pet đề xuất: <Tip>Nyxarchon</Tip></strong></p>
             </Tab>
             <Tab label="Guild Boss">
               <Build
@@ -378,6 +364,15 @@ export default function Page() {
               />
               <p><strong>Pet đề xuất cho build này: <Tip>Pandarial</Tip></strong></p>
             </Tab>
+            <Tab label="PvP Arena">
+              <Build
+                techniques={['Gale Dance', 'Flash Fire', 'Flickering Blade', 'Blade Storm']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Crit Mastery', 'Indomitable Will']}
+              />
+              <p><strong>Bản PvP ưu tiên tốc độ</strong>, của Conqueror hạng 15 Jade Tide. <Tip>Gale Dance</Tip> thi triển trước trận, tăng SPD và tầm di chuyển để bạn ra đòn trước, rồi <Tip>Flash Fire</Tip>, <Tip>Flickering Blade</Tip> và <Tip>Blade Storm</Tip> dồn sát thương.</p>
+              <p>Nếu SPD đã cao hơn đối thủ, đổi <Tip>Gale Dance</Tip> sang <Tip>Darkness Descends</Tip> để có thêm sát thương và xoá 1 buff của đối thủ.</p>
+              <p><strong>Pet đề xuất: <Tip>Pandarial</Tip></strong> để giảm hồi chiêu đầu trận, hoặc <Tip>Nyxarchon</Tip>.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Ravager" icon="skills/classes/ravager.png">
@@ -386,11 +381,28 @@ export default function Page() {
           <p><Tip>Shadow End</Tip> rất đáng chú ý ở nội dung nhiều quái yếu: dịch chuyển tới kẻ địch, và mỗi lần hạ được mục tiêu sẽ tự thi triển lại, tối đa thêm 4 lần mỗi lượt.</p>
           <p><Tip>Night Curse</Tip> gây Blood Source lên mọi kẻ địch trong 2 ô. Kẻ địch dính Blood Source sẽ trả lại 3% sát thương nhận vào thành HP cho <strong>người tấn công</strong>, nên cả đội đều được hút máu.</p>
           <Alert type="red" title="Lưu ý quan trọng">
-            <p><strong>Đa số build vẫn xoay quanh nhiều hit</strong>: <Tip>Blade of Judgment</Tip> gắn Mark theo từng lần gây sát thương, nên các technique nhiều hit như <Tip>Whirlwind Slash</Tip>, <Tip>Sunset Sword</Tip> và <Tip>Solaris Storm</Tip> kích hoạt nó rất nhanh.</p>
+            <p><strong>Nếu chơi lối nhiều hit</strong>: <Tip>Blade of Judgment</Tip> gắn Mark theo từng lần gây sát thương, nên các technique nhiều hit như <Tip>Whirlwind Slash</Tip>, <Tip>Sunset Sword</Tip> và <Tip>Solaris Storm</Tip> kích hoạt nó rất nhanh.</p>
             <p><Tip>Tempest Edge</Tip> của Ravager gây thêm 1 lần sát thương Gió mỗi khi technique chí mạng, nên càng nhiều hit và Crit Rate càng cao thì càng lợi. (Arcanarch cũng có một charm trùng tên nhưng hiệu ứng khác, liên quan đến Laceration.)</p>
             <p><Tip>Tactical Adaptation</Tip> có lợi trong cả hai trường hợp: ít kẻ địch quanh mình thì tăng sát thương, bị vây thì giảm sát thương nhận vào.</p>
           </Alert>
           <Tabs>
+            <Tab label="Meta (top server)">
+              <Build
+                techniques={['Blade Storm', 'Doom Blade', 'Dreadful Shadow', 'Soul Piercer']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Indomitable Will', 'Soul Breaker']}
+              />
+              <p><strong>Ravager top server không còn chơi lối crit nhiều hit</strong> mà dùng lại lõi của Conqueror: cả 8 Ravager top Holy Radiance đều có <Tip>Blade Storm</Tip>, và gần như ai cũng có <Tip>Piercing Assault</Tip> cùng <Tip>Tactical Adaptation</Tip>.</p>
+              <p><Tip>Doom Blade</Tip>, <Tip>Dreadful Shadow</Tip> (có thể gây Fear) và <Tip>Soul Piercer</Tip> đều đánh diện rộng bằng sát thương Bóng tối. Bộ charm này là bộ phổ biến nhất (3/8). <Tip>Soul Breaker</Tip> mạnh dần khi mục tiêu mất máu; người chơi hạng 8 dùng <Tip>Soul Splash</Tip> thay vào.</p>
+              <p><strong>Pet đề xuất: <Tip>Pandarial</Tip></strong> (5/8 Ravager top đang dùng).</p>
+            </Tab>
+            <Tab label="Meta Lửa">
+              <Build
+                techniques={['Blade Storm', 'Flash Fire', 'Flickering Blade', 'Solaris Storm']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Indomitable Will', 'Soul Breaker']}
+              />
+              <p>Biến thể thiên về Lửa của người chơi top: <Tip>Flash Fire</Tip> và <Tip>Flickering Blade</Tip> dồn sát thương đơn mục tiêu, <Tip>Solaris Storm</Tip> dọn quái quanh bản thân và dùng được ngay lượt đầu.</p>
+              <p>Hợp với trang bị có nhiều Fire Affinity. Charm giữ nguyên như bản Meta.</p>
+            </Tab>
             <Tab label="Đi màn">
               <Build
                 techniques={['Hunter\'s Judgment', 'Solaris Storm', 'Whirlwind Slash', 'Sunset Sword']}
@@ -408,6 +420,22 @@ export default function Page() {
               <p><strong>Dùng cho boss và miniboss.</strong> <Tip>Air Break</Tip> mở đầu bằng Armor Break 2 (giảm 30% DEF), sau đó <Tip>Eclipse Slash</Tip> (6 hit) và <Tip>Shattering Dance</Tip> (3 hit, cộng dồn Riven Heart) dồn sát thương vào một mục tiêu.</p>
               <p><Tip>Tactical Adaptation</Tip> tăng sát thương khi có từ 3 kẻ địch trở xuống trong 2 ô, nên gần như luôn có hiệu lực khi đánh boss. <Tip>Dominant Gaze</Tip> chỉ tăng sát thương khi mục tiêu còn trên 70% HP, nên chỉ đáng dùng ở trận ngắn hoặc PvP cần dồn sát thương đầu trận. <Tip>Scarlet Zeal</Tip> cộng ATK sau mỗi technique, đạt 6 tầng sẽ tăng mạnh ATK trong 2 lượt.</p>
               <p>Có thể đổi <Tip>Hunter's Judgment</Tip> sang <Tip>Night Curse</Tip> nếu đội cần hồi máu nhờ Blood Source.</p>
+            </Tab>
+            <Tab label="PvP Arena">
+              <Build
+                techniques={['Darkness Descends', 'Flash Fire', 'Flickering Blade', 'Blade Storm']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Dominant Gaze', 'Indomitable Will']}
+              />
+              <p><strong>Build PvP Arena của Ravager (cần <Tip>Pandarial</Tip>).</strong> <Tip>Dominant Gaze</Tip> tăng sát thương lên mục tiêu còn trên 70% HP, rất mạnh ở đầu trận PvP; <Tip>Darkness Descends</Tip> xoá 1 buff của đối thủ.</p>
+              <p>Chỉ dùng khi <strong>SPD cao hơn đối thủ</strong>. Nếu chậm hơn, đổi <Tip>Darkness Descends</Tip> sang <Tip>Gale Dance</Tip> để tăng SPD.</p>
+            </Tab>
+            <Tab label="PvP 4v4 hỗ trợ">
+              <Build
+                techniques={['Gale Dance', 'Darkness Descends', 'Shattering Dance', 'Air Break']}
+                charms={['Indomitable Will', 'Shadowstep', 'Frame of Battles', 'Iron Fortress']}
+              />
+              <p><strong>Dành cho 4v4/2v2 khi đội đã có DPS chính.</strong> <Tip>Gale Dance</Tip> tăng SPD cho mọi đồng minh trong 3 ô, <Tip>Air Break</Tip> giảm DEF và <Tip>Darkness Descends</Tip> xoá buff (thường là khiên) của tank đối thủ.</p>
+              <p>Charm thiên hẳn về sống sót: <Tip>Shadowstep</Tip> giảm sát thương nhận vào và tăng SPD mỗi lần mất nhiều máu, <Tip>Frame of Battles</Tip> giảm sát thương theo lượng HP đã mất.</p>
             </Tab>
           </Tabs>
         </Tab>

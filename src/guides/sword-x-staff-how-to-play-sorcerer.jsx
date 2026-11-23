@@ -82,6 +82,10 @@ export default function Page() {
       <hr />
 
       <h2 id="builds">Builds</h2>
+      <Alert type="blue" title="Cập nhật build 11/2026">
+        <p>Build gắn nhãn <strong>Meta (top server)</strong> là bộ skill mà người chơi top đang dùng thật, lấy từ bảng xếp hạng hai server Holy Radiance và Jade Tide (dữ liệu của Purrwikimania). Build <strong>PvP</strong> lấy từ các loadout PvP được cộng đồng bình chọn cao nhất. Các build còn lại là lựa chọn thay thế cho từng tình huống.</p>
+        <p>Class từ tier 6 trở lên chưa có người chơi top để đối chiếu, nên build ở đó vẫn là gợi ý dựa trên mô tả skill.</p>
+      </Alert>
       <Tabs big>
         <Tab label="Mage" icon="skills/classes/mage.png">
           <p>Đầu game chưa có nhiều build vì bạn bị giới hạn bởi số phép có được.</p>
@@ -376,26 +380,14 @@ export default function Page() {
           <p>Tóm tắt nhanh: build Harmony yếu đi một chút, nhường chỗ cho build lai (thường 2 nguyên tố), còn build đơn nguyên tố trở nên khá tốt khi chơi solo.</p>
           <p>Cuối cùng, một trong những phép tốt nhất mở ở tier này lại là buff chứ không phải technique sát thương. <Tip>Formation Breaker</Tip> tốt khi chơi solo và <strong>cực kỳ phổ biến</strong> trong nội dung nhóm.</p>
           <Tabs>
-            <Tab label="Đơn mục tiêu">
+            <Tab label="Meta (top server)">
               <Build
-                techniques={[
-                  'Formation Breaker',
-                  'Meteoric Flames',
-                  'Divine Wrath',
-                  'Thunder of Judgment',
-                ]}
-                charms={[
-                  'Rapid Cast',
-                  'Mana Surge',
-                  'Radiant Sear',
-                  'Elemental Harmony',
-                ]}
+                techniques={['Formation Breaker', 'Divine Wrath', 'Thunder of Judgment', "Wind's Delight"]}
+                charms={['Rapid Cast', 'Radiant Sear', 'Mana Surge', 'Incarnation of Light']}
               />
-              <p>Build đơn mục tiêu tập trung vào boss và nội dung co-op, nơi ta có thể buff cả đội bằng <Tip>Formation Breaker</Tip>.</p>
-              <p>Thay đổi thật sự duy nhất ở tier này là có thêm <Tip>Thunder of Judgment</Tip>, một technique tuyệt vời và là sát thương đơn mục tiêu mạnh nhất ở Tier 4.</p>
-              <p>Mình vẫn dùng <Tip>Elemental Harmony</Tip> vì có nhiều bản trùng, nhưng bạn có thể bỏ để thêm lớp phòng thủ hoặc đơn giản là thêm sát thương với charm như <Tip>Lightning Mystery</Tip>.</p>
-              <p>Lưu ý: build này chỉ có 2 hệ gây sát thương (Lửa và Ánh sáng; <Tip>Formation Breaker</Tip> không gây sát thương), nên <Tip>Elemental Harmony</Tip> chỉ đạt 2/4 tầng. Nếu không có nhiều bản trùng, <Tip>Lightning Mystery</Tip> thường lợi hơn, vì <Tip>Divine Wrath</Tip> (tới 16 hit) và <Tip>Thunder of Judgment</Tip> (3 hit) cho rất nhiều lượt kích hoạt. Muốn thêm hit cho <Tip>Radiant Sear</Tip>, có thể đổi <Tip>Meteoric Flames</Tip> sang <Tip>Wind Blade Spiral</Tip> (3 hit).</p>
-              <p>Kể cả khi chơi solo <Tip>Formation Breaker</Tip> thường vẫn là lựa chọn nên dùng, nhưng có thể thay bằng phép gió để thêm sát thương, hoặc thậm chí <Tip>Fire Blast</Tip> cho đơn mục tiêu nếu cần.</p>
+              <p><strong>Build phổ biến nhất của Destroyer top server.</strong> <Tip>Formation Breaker</Tip> có ở 19/27 Destroyer top Jade Tide, <Tip>Divine Wrath</Tip> ở 18/27, <Tip>Thunder of Judgment</Tip> ở 16/27, và 25/27 người dùng <Tip>Rapid Cast</Tip>.</p>
+              <p>So với build đơn mục tiêu cũ, <Tip>Wind's Delight</Tip> (7 đợt lưỡi gió) thay cho <Tip>Meteoric Flames</Tip>, còn <Tip>Incarnation of Light</Tip> (tăng sát thương Ánh sáng) thay cho <Tip>Elemental Harmony</Tip>.</p>
+              <p>Biến thể: <Tip>Lightning Mystery</Tip> thay cho <Tip>Mana Surge</Tip>, hoặc <Tip>Starlight Burst</Tip> thay cho <Tip>Wind's Delight</Tip> khi cần thêm sát thương Ánh sáng diện rộng. <strong>Pet đề xuất: <Tip>Nyxarchon</Tip></strong> (22/27 người dùng).</p>
             </Tab>
             <Tab label="Lửa">
               <Build
@@ -471,6 +463,22 @@ export default function Page() {
               <p>Hệ gió tiến bộ vượt bậc so với Tier 3 nhờ charm và technique mới tập trung vào Laceration, <strong>hiệu ứng mới gây sát thương khi kẻ địch di chuyển</strong>.</p>
               <p>Về charm, mình dùng ba charm tấn công, bạn có thể thay một cái bằng <Tip>Wind's Shadow</Tip> để tăng ái lực gió, hoặc bỏ <Tip>Repelling Wind</Tip> nếu boss miễn nhiễm đẩy lùi để lấy <Tip>Radiant Sear</Tip> hoặc một công cụ phòng thủ khác.</p>
             </Tab>
+            <Tab label="PvP Arena (Gió)">
+              <Build
+                techniques={['Formation Breaker', 'Wind Blade Spiral', 'Howling Hurricane', "Wind's Delight"]}
+                charms={['Rapid Cast', 'Radiant Sear', 'Cyclone Lament', 'Overload Protection']}
+              />
+              <p><strong>Build PvP được cộng đồng bình chọn cao nhất trong mọi class.</strong> Xoay quanh debuff Laceration: <Tip>Cyclone Lament</Tip> tăng sát thương Gió và có 35% gây Laceration mỗi lần technique Gió trúng, nên cả 3 technique Gió nhiều hit đều rải Laceration liên tục.</p>
+              <p><Tip>Overload Protection</Tip> tạo khiên mỗi khi mất hơn 15% HP trong một lượt. Có thể thay bằng <Tip>Void Bubble</Tip>, <Tip>Repelling Wind</Tip> (khi đối thủ cận chiến không có skill kéo) hoặc <Tip>Wind's Shadow</Tip>.</p>
+            </Tab>
+            <Tab label="PvP 4v4">
+              <Build
+                techniques={['Formation Breaker', 'Wind Blade Spiral', 'Howling Hurricane', "Wind's Delight"]}
+                charms={['Rapid Cast', 'Cyclone Lament', "Wind's Shadow", 'Unstable Aura']}
+              />
+              <p><strong>Bản 4v4/2v2 của build Gió</strong>, gần giống bộ của Destroyer hạng 3 Jade Tide. <Tip>Formation Breaker</Tip> tăng ATK cho đồng minh trong 3 ô và có thể đẩy thanh hành động của họ lên.</p>
+              <p><Tip>Unstable Aura</Tip> và <Tip>Howling Hurricane</Tip> đẩy lùi và hất tung kẻ địch, mỗi lần bị đẩy lại kích hoạt Laceration. <Tip>Wind's Shadow</Tip> có thể làm chậm lượt của đối thủ.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Magister" icon="skills/classes/magister.png">
@@ -479,26 +487,44 @@ export default function Page() {
           <p><Tip>Thunder Judgment</Tip> còn đánh trả cả lượt của kẻ địch: mỗi khi kẻ địch trong 5 ô dùng technique, có 30% cơ hội gây Thunder Strike, tăng lên <strong>90%</strong> nếu chúng đang bị Electro hoặc Wet.</p>
           <p><Tip>Light Burst</Tip> là technique mới chính cho lối này: đánh 1 mục tiêu rồi lan sang tối đa 2 kẻ địch khác, mỗi kẻ địch bị trúng 1 lần.</p>
           <Alert type="red" title="Lưu ý quan trọng">
-            <p><strong>Chỉ dùng technique Ánh sáng</strong> trong build chính: <Tip>Thunderbolt Mark</Tip> chỉ gây Electro từ sát thương Ánh sáng.</p>
+            <p><strong>Chỉ dùng technique Ánh sáng</strong> trong build Electro: <Tip>Thunderbolt Mark</Tip> chỉ gây Electro từ sát thương Ánh sáng.</p>
             <p><Tip>Divine Wrath</Tip> đánh tới 16 hit ngẫu nhiên, nên dù sát thương mỗi hit giảm dần, nó là skill rải Electro lên nhiều kẻ địch tốt nhất.</p>
             <p><Tip>Frostsoul Ward</Tip> gây Wet lên kẻ tấn công bạn, cũng nâng cơ hội của <Tip>Thunder Judgment</Tip> lên 90%. Hãy cân nhắc nó nếu bạn hay bị đánh.</p>
           </Alert>
           <Tabs>
-            <Tab label="Sét Ánh sáng">
+            <Tab label="Meta (top server)">
+              <Build
+                techniques={['Formation Breaker', 'Divine Wrath', 'Meteoric Flames', 'Thunder of Judgment']}
+                charms={['Rapid Cast', 'Radiant Sear', 'Fiery Burst', 'Lightning Mystery']}
+              />
+              <p><strong>Magister top server vẫn chơi lõi của Destroyer</strong>: <Tip>Formation Breaker</Tip> có ở 11/12 Magister top Holy Radiance, <Tip>Rapid Cast</Tip> và <Tip>Radiant Sear</Tip> ở 9/12. Đây là bộ của Magister hạng 4.</p>
+              <p><Tip>Meteoric Flames</Tip> gây Burn, <Tip>Fiery Burst</Tip> nổ thêm sát thương Lửa quanh mục tiêu mỗi lần chí mạng Lửa, <Tip>Lightning Mystery</Tip> tăng sát thương của <Tip>Divine Wrath</Tip> và <Tip>Thunder of Judgment</Tip>.</p>
+              <p>Biến thể của người chơi hạng 5: <Tip>Elemental Harmony</Tip> và <Tip>Incarnation of Light</Tip> thay cho <Tip>Fiery Burst</Tip> và <Tip>Lightning Mystery</Tip>. <strong>Pet đề xuất: <Tip>Pandarial</Tip></strong> (10/12 người dùng).</p>
+            </Tab>
+            <Tab label="Meta Gió">
+              <Build
+                techniques={['Formation Breaker', 'Storm Rhapsody', 'Wind Blade Spiral', "Wind's Delight"]}
+                charms={['Rapid Cast', 'Radiant Sear', 'Cyclone Lament', 'Unstable Aura']}
+              />
+              <p>Lối Gió Laceration của người chơi top. <Tip>Storm Rhapsody</Tip> là technique Gió mới của Magister: 3 hit vùng 3 ô quanh ô chọn, có thể đẩy kẻ địch vào giữa sân.</p>
+              <p><Tip>Cyclone Lament</Tip> gây Laceration từ mọi hit Gió. Người chơi hạng 7 dùng <Tip>Howling Hurricane</Tip> thay cho <Tip>Wind's Delight</Tip> và <Tip>Lightning Mystery</Tip> thay cho <Tip>Unstable Aura</Tip>.</p>
+            </Tab>
+            <Tab label="Electro">
               <Build
                 techniques={['Light Burst', 'Starlight Burst', 'Thunder of Judgment', 'Divine Wrath']}
                 charms={['Thunderbolt Mark', 'Thunder Judgment', 'Radiant Sear', 'Rapid Cast']}
               />
-              <p><strong>Build chính của Magister.</strong> Cả 4 technique đều là Ánh sáng: <Tip>Divine Wrath</Tip> và <Tip>Starlight Burst</Tip> rải Electro diện rộng, <Tip>Light Burst</Tip> và <Tip>Thunder of Judgment</Tip> kích nổ Electro.</p>
+              <p><strong>Lối Electro riêng của Magister</strong>, chưa thấy người chơi top dùng. Cả 4 technique đều là Ánh sáng: <Tip>Divine Wrath</Tip> và <Tip>Starlight Burst</Tip> rải Electro diện rộng, <Tip>Light Burst</Tip> và <Tip>Thunder of Judgment</Tip> kích nổ Electro.</p>
               <p><Tip>Radiant Sear</Tip> có 50% cơ hội gây thêm 1 hit Ánh sáng mỗi lần trúng (lại thêm cơ hội gây Electro), còn <Tip>Rapid Cast</Tip> giảm hồi chiêu trước trận để vòng skill đầu tiên tới nhanh hơn.</p>
             </Tab>
-            <Tab label="Nước + Sét">
+            <Tab label="PvP 1v1">
               <Build
-                techniques={['Frost Thorn', 'Light Burst', 'Thunder of Judgment', 'Divine Wrath']}
-                charms={['Frostsoul Ward', 'Thunder Judgment', 'Thunderbolt Mark', 'Radiant Warp']}
+                techniques={['Formation Breaker', 'Wind Blade Spiral', 'Storm Rhapsody', 'Thunder of Judgment']}
+                charms={['Radiant Warp', 'Vital Rhythm', 'Overload Protection', 'Rapid Cast']}
               />
-              <p><strong>Phiên bản an toàn hơn cho nội dung khó.</strong> <Tip>Frost Thorn</Tip> đánh 2 hit Nước vùng 3×3 và có thể gây Frozen, <Tip>Frostsoul Ward</Tip> gây Wet lên kẻ tấn công, giúp <Tip>Thunder Judgment</Tip> gần như luôn kích hoạt.</p>
-              <p><Tip>Radiant Warp</Tip> tăng DMG RES và có 50% cơ hội dịch chuyển đi khi bị đánh, rất hợp với pháp sư tầm xa.</p>
+              <p><strong>Build PvP được bình chọn cao nhất cho Magister</strong>, chơi tốt cả 1v1 lẫn 2v2, 4v4 nhờ <Tip>Wind Blade Spiral</Tip> và <Tip>Storm Rhapsody</Tip> đánh diện rộng.</p>
+              <p><Tip>Radiant Warp</Tip> tăng DMG RES và có 50% dịch chuyển đi khi bị đánh, <Tip>Overload Protection</Tip> cho thêm khiên để giữ HP trên 30%, nhờ đó <Tip>Vital Rhythm</Tip> cộng dồn đủ 5 tầng. Nếu khá trâu, đổi <Tip>Overload Protection</Tip> sang <Tip>Cyclone Lament</Tip>.</p>
+              <p>Nếu đã có <Tip>Pandarial</Tip> giảm hồi chiêu đầu trận, có thể bỏ <Tip>Rapid Cast</Tip> để lấy charm khác.</p>
             </Tab>
           </Tabs>
         </Tab>

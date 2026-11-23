@@ -64,6 +64,10 @@ export default function Page() {
       <hr />
 
       <h2 id="builds">Builds</h2>
+      <Alert type="blue" title="Build update, November 2026">
+        <p>Builds labelled <strong>Meta (top players)</strong> are the exact skills top-ranked players run right now, taken from the leaderboards of the Holy Radiance and Jade Tide servers (data from Purrwikimania). <strong>PvP</strong> builds come from the community’s highest-voted PvP loadouts. The other builds are alternatives for specific situations.</p>
+        <p>Classes from tier 6 up have no top players to compare against yet, so their builds are still suggestions based on the skill descriptions.</p>
+      </Alert>
       <Tabs big>
         <Tab label="Warrior" icon="skills/classes/warrior.png">
           <p>Early on you are limited by the techniques you have, but Warrior has good options for both AoE and single target right from the start.</p>
@@ -253,6 +257,14 @@ export default function Page() {
               <p>This build relies on low-HP damage scaling, using <Tip>Soulfire Protection</Tip> and <Tip>Frame of Battles</Tip> to keep you alive while <Tip>Desperate Valor</Tip> amplifies damage at low HP.</p>
               <p><Tip>Blade of Judgment</Tip> completes the charm set, keeping your multi-hit chains hitting as hard as possible.</p>
             </Tab>
+            <Tab label="PvP Arena">
+              <Build
+                techniques={['Doom Blade', 'Lion Combo', 'Sunset Sword', 'Eclipse Slash']}
+                charms={['Blade of Judgment', 'Insightful Eye', 'Crit Mastery', 'Indomitable Will']}
+              />
+              <p><strong>The community’s highest-voted PvP build for Berserker.</strong> It is built around <Tip>Blade of Judgment</Tip>: <Tip>Lion Combo</Tip> hits 3 times, <Tip>Sunset Sword</Tip> and <Tip>Eclipse Slash</Tip> are multi-hit so Marks stack fast, and <Tip>Doom Blade</Tip> leaps to far targets and can inflict Armor Break.</p>
+              <p>You need high Crit Rate and Crit DMG (<Tip>Insightful Eye</Tip>, <Tip>Crit Mastery</Tip>) and <Tip>Indomitable Will</Tip> for a second life. Above all, <strong>your SPD must be higher than your opponent’s</strong> so you strike first.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Conqueror" icon="skills/classes/conqueror.png">
@@ -281,22 +293,23 @@ export default function Page() {
           <p>If you only play this build, keep prioritizing physical mastery lines along with crit rate, crit damage, attack and speed.</p>
           <p><strong>The only change is switching from Physical to Elemental mastery for every other build</strong>, other stats stay the same. Since you can reroll affixes on gear and transfer affixes, everyone will eventually get the pieces they want, even if it takes a while.</p>
           <Tabs>
-            <Tab label="Physical">
+            <Tab label="Meta (top players)">
               <Build
-                techniques={[
-                  'Whirlwind Slash',
-                  'Eclipse Slash',
-                  'Sunset Sword',
-                  'Blade Storm',
-                ]}
-                charms={[
-                  'Blade of Judgment',
-                  'Piercing Assault',
-                  'Blade Siphon',
-                  'Indomitable Will',
-                ]}
+                techniques={['Flickering Blade', 'Blade Storm', 'Flash Fire', 'Darkness Descends']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Indomitable Will', 'Insightful Eye']}
               />
-              <p><strong>Recommended pet for this build: <Tip>Nyxarchon</Tip> or <Tip>Pandarial</Tip></strong></p>
+              <p><strong>The most common build among top Conquerors.</strong> 4 players in the Jade Tide top 100 run exactly this, and almost every top Conqueror has <Tip>Flickering Blade</Tip>, <Tip>Blade Storm</Tip>, <Tip>Piercing Assault</Tip>, <Tip>Tactical Adaptation</Tip> and <Tip>Indomitable Will</Tip>.</p>
+              <p>Compared with the old Push build, <Tip>Soul Breaker</Tip> is replaced by <Tip>Insightful Eye</Tip> for more Crit Rate. If your Crit Rate is already high enough, take <Tip>Crit Mastery</Tip> instead of <Tip>Insightful Eye</Tip>.</p>
+              <p><strong>Pet: <Tip>Nyxarchon</Tip></strong> (19 of 21 top Conquerors use it).</p>
+            </Tab>
+            <Tab label="Physical (Blade of Judgment)">
+              <Build
+                techniques={['Blade Storm', 'Flickering Blade', 'Eclipse Slash', 'Sunset Sword']}
+                charms={['Blade of Judgment', 'Piercing Assault', 'Blade Siphon', 'Indomitable Will']}
+              />
+              <p>For players who still like the multi-hit <Tip>Blade of Judgment</Tip> style. Top players running it have swapped <Tip>Whirlwind Slash</Tip> for <Tip>Flickering Blade</Tip>.</p>
+              <p>Keep physical mastery, Crit Rate, Crit DMG, ATK and SPD on your gear.</p>
+              <p><strong>Recommended pet: <Tip>Nyxarchon</Tip> or <Tip>Pandarial</Tip></strong></p>
             </Tab>
             <Tab label="Crucible">
               <Build
@@ -315,41 +328,14 @@ export default function Page() {
               />
               <p><strong>Recommended pet for this build: <Tip>Pandarial</Tip></strong></p>
             </Tab>
-            <Tab label="Push">
-              <Build
-                techniques={[
-                  'Flash Fire',
-                  'Darkness Descends',
-                  'Flickering Blade',
-                  'Blade Storm',
-                ]}
-                charms={[
-                  'Piercing Assault',
-                  'Tactical Adaptation',
-                  'Soul Breaker',
-                  'Indomitable Will',
-                ]}
-              />
-              <p>Charms here change depending on the fight, few enemies = <Tip>Tactical Adaptation</Tip>.</p>
-              <p><strong>Recommended pet for this build: <Tip>Nyxarchon</Tip> or <Tip>Pandarial</Tip></strong></p>
-            </Tab>
             <Tab label="Push 2.0">
               <Build
-                techniques={[
-                  'Flash Fire',
-                  'Doom Blade',
-                  'Soul Piercer',
-                  'Flickering Blade',
-                ]}
-                charms={[
-                  'Piercing Assault',
-                  'Tactical Adaptation',
-                  'Soul Breaker',
-                  'Indomitable Will',
-                ]}
+                techniques={['Flash Fire', 'Doom Blade', 'Soul Piercer', 'Flickering Blade']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Crit Mastery', 'Soul Splash']}
               />
-              <p>Charms here change depending on the fight, few enemies = <Tip>Tactical Adaptation</Tip>.</p>
-              <p><strong>Recommended pet for this build: <Tip>Nyxarchon</Tip> or <Tip>Pandarial</Tip></strong></p>
+              <p>A variant with <Tip>Doom Blade</Tip> (can inflict Armor Break) and <Tip>Soul Piercer</Tip> (10% Lifesteal). Top players running it take <Tip>Crit Mastery</Tip> and <Tip>Soul Splash</Tip> instead of <Tip>Indomitable Will</Tip> and <Tip>Soul Breaker</Tip>: more damage, but no second life.</p>
+              <p>If you die often, swap <Tip>Soul Splash</Tip> back to <Tip>Indomitable Will</Tip>.</p>
+              <p><strong>Recommended pet: <Tip>Nyxarchon</Tip></strong></p>
             </Tab>
             <Tab label="Guild Boss">
               <Build
@@ -368,6 +354,15 @@ export default function Page() {
               />
               <p><strong>Recommended pet for this build: <Tip>Pandarial</Tip></strong></p>
             </Tab>
+            <Tab label="PvP Arena">
+              <Build
+                techniques={['Gale Dance', 'Flash Fire', 'Flickering Blade', 'Blade Storm']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Crit Mastery', 'Indomitable Will']}
+              />
+              <p><strong>A speed-first PvP build</strong>, run by the rank 15 Conqueror on Jade Tide. <Tip>Gale Dance</Tip> is cast before battle and raises SPD and Movement so you act first, then <Tip>Flash Fire</Tip>, <Tip>Flickering Blade</Tip> and <Tip>Blade Storm</Tip> burst the target.</p>
+              <p>If your SPD is already above your opponent’s, swap <Tip>Gale Dance</Tip> for <Tip>Darkness Descends</Tip> for extra damage and to dispel 1 of their buffs.</p>
+              <p><strong>Recommended pet: <Tip>Pandarial</Tip></strong> to cut opening cooldowns, or <Tip>Nyxarchon</Tip>.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Ravager" icon="skills/classes/ravager.png">
@@ -376,11 +371,28 @@ export default function Page() {
           <p><Tip>Shadow End</Tip> is notable in content with lots of weak enemies: it teleports to an enemy, and every time it kills a target it recasts itself, up to 4 extra times per turn.</p>
           <p><Tip>Night Curse</Tip> inflicts Blood Source on every enemy within 2 grids. Enemies with Blood Source return 3% of damage taken as HP to <strong>the attacker</strong>, so the whole team gets lifesteal.</p>
           <Alert type="red" title="Important notes">
-            <p><strong>Most builds still revolve around multi-hit</strong>: <Tip>Blade of Judgment</Tip> applies Marks per damage instance, so multi-hit techniques like <Tip>Whirlwind Slash</Tip>, <Tip>Sunset Sword</Tip> and <Tip>Solaris Storm</Tip> trigger it very quickly.</p>
+            <p><strong>If you play the multi-hit style</strong>: <Tip>Blade of Judgment</Tip> applies Marks per damage instance, so multi-hit techniques like <Tip>Whirlwind Slash</Tip>, <Tip>Sunset Sword</Tip> and <Tip>Solaris Storm</Tip> trigger it very quickly.</p>
             <p>Ravager’s <Tip>Tempest Edge</Tip> deals an extra instance of Wind damage every time a technique crits, so more hits and higher Crit Rate mean more value. (Arcanarch also has a charm with the same name but a different, Laceration-based effect.)</p>
             <p><Tip>Tactical Adaptation</Tip> helps either way: with few enemies around it raises your damage, and when surrounded it reduces damage taken.</p>
           </Alert>
           <Tabs>
+            <Tab label="Meta (top players)">
+              <Build
+                techniques={['Blade Storm', 'Doom Blade', 'Dreadful Shadow', 'Soul Piercer']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Indomitable Will', 'Soul Breaker']}
+              />
+              <p><strong>Top Ravagers no longer play the multi-hit crit style</strong>; they use the Conqueror core instead. All 8 top Ravagers on Holy Radiance run <Tip>Blade Storm</Tip>, and almost all of them have <Tip>Piercing Assault</Tip> and <Tip>Tactical Adaptation</Tip>.</p>
+              <p><Tip>Doom Blade</Tip>, <Tip>Dreadful Shadow</Tip> (can inflict Fear) and <Tip>Soul Piercer</Tip> are all AoE Dark damage. This is the most common charm set (3 of 8). <Tip>Soul Breaker</Tip> grows as the target loses HP; the rank 8 player takes <Tip>Soul Splash</Tip> instead.</p>
+              <p><strong>Recommended pet: <Tip>Pandarial</Tip></strong> (5 of 8 top Ravagers use it).</p>
+            </Tab>
+            <Tab label="Fire meta">
+              <Build
+                techniques={['Blade Storm', 'Flash Fire', 'Flickering Blade', 'Solaris Storm']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Indomitable Will', 'Soul Breaker']}
+              />
+              <p>A Fire-leaning variant from top players: <Tip>Flash Fire</Tip> and <Tip>Flickering Blade</Tip> focus one target, while <Tip>Solaris Storm</Tip> clears enemies around you and can be used on turn 1.</p>
+              <p>Best with gear that has plenty of Fire Affinity. Charms stay the same as the Meta build.</p>
+            </Tab>
             <Tab label="Stage clearing">
               <Build
                 techniques={['Hunter\'s Judgment', 'Solaris Storm', 'Whirlwind Slash', 'Sunset Sword']}
@@ -398,6 +410,22 @@ export default function Page() {
               <p><strong>For bosses and minibosses.</strong> <Tip>Air Break</Tip> opens with Armor Break 2 (30% DEF reduction), then <Tip>Eclipse Slash</Tip> (6 hits) and <Tip>Shattering Dance</Tip> (3 hits, stacking Riven Heart) pile damage into one target.</p>
               <p><Tip>Tactical Adaptation</Tip> raises damage when there are 3 or fewer enemies within 2 grids, so it is almost always active against a boss. <Tip>Dominant Gaze</Tip> only boosts damage while the target is above 70% HP, so it is only worth it in short fights or PvP burst. <Tip>Scarlet Zeal</Tip> adds ATK after every technique, and at 6 stacks greatly raises ATK for 2 turns.</p>
               <p>You can swap <Tip>Hunter's Judgment</Tip> for <Tip>Night Curse</Tip> if the team needs healing from Blood Source.</p>
+            </Tab>
+            <Tab label="PvP Arena">
+              <Build
+                techniques={['Darkness Descends', 'Flash Fire', 'Flickering Blade', 'Blade Storm']}
+                charms={['Piercing Assault', 'Tactical Adaptation', 'Dominant Gaze', 'Indomitable Will']}
+              />
+              <p><strong>Ravager’s Arena PvP build (needs <Tip>Pandarial</Tip>).</strong> <Tip>Dominant Gaze</Tip> adds damage against targets above 70% HP, which is huge at the start of a PvP fight; <Tip>Darkness Descends</Tip> dispels 1 of the opponent’s buffs.</p>
+              <p>Only use it when <strong>your SPD is higher than your opponent’s</strong>. If you are slower, swap <Tip>Darkness Descends</Tip> for <Tip>Gale Dance</Tip> to gain SPD.</p>
+            </Tab>
+            <Tab label="PvP 4v4 support">
+              <Build
+                techniques={['Gale Dance', 'Darkness Descends', 'Shattering Dance', 'Air Break']}
+                charms={['Indomitable Will', 'Shadowstep', 'Frame of Battles', 'Iron Fortress']}
+              />
+              <p><strong>For 4v4/2v2 when your team already has a main DPS.</strong> <Tip>Gale Dance</Tip> raises SPD for every ally within 3 grids, <Tip>Air Break</Tip> lowers DEF and <Tip>Darkness Descends</Tip> strips a buff (often a shield) from the enemy tank.</p>
+              <p>The charms are all about staying alive: <Tip>Shadowstep</Tip> reduces damage taken and raises SPD each time you lose a large chunk of HP, and <Tip>Frame of Battles</Tip> reduces damage taken the more HP you have lost.</p>
             </Tab>
           </Tabs>
         </Tab>

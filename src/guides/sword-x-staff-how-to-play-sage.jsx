@@ -80,6 +80,10 @@ export default function Page() {
       <hr />
 
       <h2 id="builds">Builds</h2>
+      <Alert type="blue" title="Cập nhật build 11/2026">
+        <p>Build gắn nhãn <strong>Meta (top server)</strong> là bộ skill mà người chơi top đang dùng thật, lấy từ bảng xếp hạng hai server Holy Radiance và Jade Tide (dữ liệu của Purrwikimania). Build <strong>PvP</strong> lấy từ các loadout PvP được cộng đồng bình chọn cao nhất. Các build còn lại là lựa chọn thay thế cho từng tình huống.</p>
+        <p>Class từ tier 6 trở lên chưa có người chơi top để đối chiếu, nên build ở đó vẫn là gợi ý dựa trên mô tả skill.</p>
+      </Alert>
       <Tabs big>
         <Tab label="Mage" icon="skills/classes/mage.png">
           <p>Đầu game chưa có nhiều build vì bạn bị giới hạn bởi số phép có được.</p>
@@ -300,42 +304,14 @@ export default function Page() {
           <p>Ở dungeon, đội bạn có thể qua màn dễ hơn nếu bạn mang <Tip>Resurrection</Tip> làm một charm, dù sát thương cá nhân sẽ giảm.</p>
           <p>Bạn phải tự cân nhắc điều gì quan trọng hơn với mình: qua dungeon hạng S ổn định hơn, hay đứng cao hơn trên bảng sát thương khi qua dungeon hạng A.</p>
           <Tabs>
-            <Tab label="ST">
-              <p>Có vài build đơn mục tiêu tuỳ tình huống. Đầu tiên là Treantling Soul Pact:</p>
+            <Tab label="Meta (top server)">
               <Build
-                techniques={[
-                  'Treantling Summon',
-                  'Dark Starburst',
-                  'Dark Bullet',
-                  'Shadow of Termination',
-                ]}
-                charms={[
-                  'Linked Misfortune',
-                  'Shadow Erosion',
-                  'Mantra of Blessings',
-                  'Soul Pact Resonance',
-                ]}
+                techniques={['Mana Blast', 'Dark Starburst', 'Dark Bullet', 'Shadow of Termination']}
+                charms={['Linked Misfortune', 'Shadow Erosion', "Night's Blessing", 'Shadow Vengeance']}
               />
-              <p>Như đã nói, build này chỉ khả thi ở màn mà Treantling trụ được hết thời gian.</p>
-              <p>Treantling đặt ở ô đầu tiên, còn <Tip>Shadow of Termination</Tip> đặt ở ô cuối, lý do thì quá rõ.</p>
-              <p><strong>Đừng để phí Mantra of Blessing.</strong></p>
-              <p>Đổi Treantling sang Waterling sẽ hạ sát thương xuống ngang build không có Soul Pact, mà lượng hồi máu thì gần như không có, trừ khi bạn hy sinh thêm sát thương để lấy Healing Bonus %.</p>
-              <p>Build thứ hai là build erosion thuần cho các màn mà <Tip>Soul Pact Resonance</Tip> không duy trì được 100% thời gian.</p>
-              <Build
-                techniques={[
-                  'Mana Blast',
-                  'Dark Starburst',
-                  'Dark Bullet',
-                  'Shadow of Termination',
-                ]}
-                charms={[
-                  'Linked Misfortune',
-                  'Shadow Erosion',
-                  'Mantra of Blessings',
-                  "Night's Blessing",
-                ]}
-              />
-              <p>Một biến thể nhỏ là thay <Tip>Night's Blessing</Tip> bằng <Tip>Shadow Vengeance</Tip>, nếu bạn chỉ cần thêm chút lực cuối để qua màn.</p>
+              <p><strong>Build Erosion phổ biến nhất của Dominator top server.</strong> 4/16 Dominator top Jade Tide dùng y hệt bộ technique này, và <Tip>Linked Misfortune</Tip> có ở 12/16 người, <Tip>Night's Blessing</Tip> và <Tip>Shadow Erosion</Tip> ở 10/16.</p>
+              <p>So với build cũ, <Tip>Shadow Vengeance</Tip> thay cho <Tip>Mantra of Blessings</Tip>: lần đầu nhận đòn đủ để chết, bạn còn lại 1 HP và miễn mọi sát thương tới hết lượt của mình. <Tip>Shadow of Termination</Tip> vẫn đặt ở ô cuối.</p>
+              <p>Biến thể: <Tip>Abyssal Hand</Tip> (diện rộng, gây Slow) thay cho <Tip>Dark Bullet</Tip>. Nếu triệu hồi trụ được cả trận, có thể thêm triệu hồi và lấy <Tip>Soul Pact Resonance</Tip>. <strong>Pet đề xuất: <Tip>Nyxarchon</Tip></strong> (9/16 người dùng).</p>
             </Tab>
             <Tab label="AoE">
               <Build
@@ -392,7 +368,7 @@ export default function Page() {
                 ]}
               />
             </Tab>
-            <Tab label="Solo PVP">
+            <Tab label="PvP 1v1">
               <Build
                 techniques={[
                   'Abyssal Hand',
@@ -437,6 +413,15 @@ export default function Page() {
               <p>Nhược điểm nhẹ nhất là sát thương triệu hồi dồn về cuối: phải đợi hết thời gian triệu hồi mới phát huy hết, trong khi build burst sẽ giảm dần số kẻ địch và giảm sát thương nhận vào trên đường đi;</p>
               <p>Cũng phải nhắc tới sự đa dạng: chưa có đủ triệu hồi để lấp đầy thanh skill (nếu tính riêng sát thương), và với cách cân bằng của SxS thì tới lúc có đủ, những con cũ nhất đã bị lỗi thời hoàn toàn.</p>
             </Tab>
+            <Tab label="PvP 4v4 hỗ trợ">
+              <Build
+                techniques={['Void Blessing', 'Decoy Clone', 'Waterling Summon', 'Rejuvenating Rain']}
+                charms={['Aberrancy', 'Shadow Vengeance', 'Mantra of Blessings', 'Resurrection']}
+              />
+              <p><strong>Build hỗ trợ 4v4 được cộng đồng bình chọn cao nhất cho Dominator</strong>, gần giống bộ của Dominator hạng 19 Jade Tide.</p>
+              <p><Tip>Decoy Clone</Tip> tạo phân thân nối với một kẻ địch: phân thân mất bao nhiêu HP thì kẻ địch mất bấy nhiêu (True DMG), xuyên qua khiên và phản đòn. <Tip>Waterling Summon</Tip> hành động ngay khi được gọi, <Tip>Rejuvenating Rain</Tip> hồi máu cho đồng minh yếu.</p>
+              <p><Tip>Mantra of Blessings</Tip> tăng sát thương cho đồng minh có ATK cao nhất (thường là DPS chính của đội), <Tip>Resurrection</Tip> và <Tip>Shadow Vengeance</Tip> giữ bạn sống lâu.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Prophet" icon="skills/classes/prophet.png">
@@ -457,13 +442,22 @@ export default function Page() {
               <p><strong>Build healer chính.</strong> <Tip>Radiant Restoration</Tip> hồi cả đội, <Tip>Radiant Rhythm</Tip> hồi lan, <Tip>Rejuvenating Rain</Tip> hồi mạnh hơn cho người dưới 50% HP, và <Tip>Healing Touch</Tip> giải Ailment/Debuff.</p>
               <p><Tip>Overhealing</Tip> có 30% hồi thêm cho mọi đồng minh trong 1 ô quanh mục tiêu, rất hợp khi đội đứng gần nhau.</p>
             </Tab>
-            <Tab label="Bóng tối debuff">
+            <Tab label="Meta (top server)">
               <Build
-                techniques={['Desperate Shadow', 'Hexed Blast', 'Soul Reap', 'Void Chant']}
-                charms={['Ring of Omen', 'Shadowy Current', 'Shadow Erosion', 'Curse Resonance']}
+                techniques={['Desperate Shadow', 'Hexed Blast', 'Soul Reap', 'Frenzy Totem']}
+                charms={['Ring of Omen', 'Shadowy Current', 'Soul Pact Resonance', 'Mantra of Blessings']}
               />
-              <p><Tip>Desperate Shadow</Tip> gây debuff trước để <Tip>Hexed Blast</Tip> đánh thêm hit; <Tip>Shadow Erosion</Tip> còn gây thêm Erosion, cũng tính là một loại debuff. <Tip>Curse Resonance</Tip> tăng sát thương theo số Ailment/Debuff trên mục tiêu (tối đa 3 tầng), đúng với cách build này chồng debuff: debuff ngẫu nhiên, Erosion và Vulnerability từ <Tip>Ring of Omen</Tip>.</p>
-              <p><Tip>Soul Reap</Tip> mạnh dần khi mục tiêu mất máu, dùng để kết liễu. <Tip>Void Chant</Tip> phạt kẻ địch mỗi lần chúng dùng technique.</p>
+              <p><strong>Build của Prophet top server.</strong> Cả 9 Prophet top Holy Radiance đều dùng <Tip>Desperate Shadow</Tip>, 8/9 dùng <Tip>Hexed Blast</Tip>, và đây là bộ charm phổ biến nhất (4/9).</p>
+              <p><Tip>Desperate Shadow</Tip> gây debuff để <Tip>Hexed Blast</Tip> đánh thêm hit, <Tip>Soul Reap</Tip> kết liễu mục tiêu yếu máu. <Tip>Frenzy Totem</Tip> là triệu hồi, giữ cho <Tip>Soul Pact Resonance</Tip> (tăng ATK khi có triệu hồi trên sân) luôn có tác dụng.</p>
+              <p><Tip>Ring of Omen</Tip> giảm Effect RES của kẻ địch để debuff trúng dễ hơn, <Tip>Shadowy Current</Tip> tăng sát thương Bóng tối. <strong>Pet đề xuất: <Tip>Pandarial</Tip></strong> (7/9 người dùng).</p>
+            </Tab>
+            <Tab label="PvP 1v1">
+              <Build
+                techniques={['Decoy Clone', 'Desperate Shadow', 'Hexed Blast', 'Soul Reap']}
+                charms={['Shadowy Current', 'Mantra of Blessings', 'Shadow Vengeance', 'Ring of Omen']}
+              />
+              <p><strong>Build Arena đa dụng cho Prophet</strong>, mạnh nhất khi gặp tank. <Tip>Decoy Clone</Tip> gây True DMG lên đối thủ qua phân thân, bỏ qua khiên và phản đòn. <Tip>Soul Reap</Tip> kết liễu khi đối thủ còn ít máu, nhất là khi có thêm sát thương từ <Tip>Shadow Vengeance</Tip>.</p>
+              <p>SPD quyết định nhiều: nếu chậm hơn, phân thân dễ bị nối vào pet của đối thủ. Build này khó đánh Berserker (có buff và mạng thứ hai).</p>
             </Tab>
           </Tabs>
         </Tab>

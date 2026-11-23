@@ -80,6 +80,10 @@ export default function Page() {
       <hr />
 
       <h2 id="builds">Builds</h2>
+      <Alert type="blue" title="Cập nhật build 11/2026">
+        <p>Build gắn nhãn <strong>Meta (top server)</strong> là bộ skill mà người chơi top đang dùng thật, lấy từ bảng xếp hạng hai server Holy Radiance và Jade Tide (dữ liệu của Purrwikimania). Build <strong>PvP</strong> lấy từ các loadout PvP được cộng đồng bình chọn cao nhất. Các build còn lại là lựa chọn thay thế cho từng tình huống.</p>
+        <p>Class từ tier 6 trở lên chưa có người chơi top để đối chiếu, nên build ở đó vẫn là gợi ý dựa trên mô tả skill.</p>
+      </Alert>
       <Tabs big>
         <Tab label="Warrior" icon="skills/classes/warrior.png">
           <p>Đầu game bạn bị giới hạn bởi số technique có được, nhưng Warrior có lựa chọn tốt cho cả AoE lẫn đơn mục tiêu ngay từ đầu.</p>
@@ -243,22 +247,24 @@ export default function Page() {
             <p><Tip>Holy Aegis</Tip> tăng cả DEF lẫn độ dày của khiên dựa trên DEF, rất đáng cân nhắc nếu bạn thiên về phòng thủ.</p>
           </Alert>
           <Tabs>
-            <Tab label="Khiên tấn công">
+            <Tab label="Meta (top server)">
               <Build
-                techniques={['Guardian Ring', 'Swirling Blade', 'Seismic Tide', 'Star Shattering Slash']}
-                charms={['Block Awareness', 'Defensive Assault', 'Ripple Impact', 'Pursuit of Victory']}
+                techniques={['Valor Surge', 'Swirling Blade', 'Light Sword Array', 'Star Shattering Slash']}
+                charms={['Block Awareness', 'Holy Aegis', 'Rebound', 'Soul Protection']}
               />
-              <p><strong>Build chính của Guardian.</strong> <Tip>Guardian Ring</Tip> và <Tip>Swirling Blade</Tip> duy trì khiên để <Tip>Defensive Assault</Tip> luôn có hiệu lực; khi khiên vỡ thì <Tip>Ripple Impact</Tip> phản công và gây Cold.</p>
-              <p><Tip>Pursuit of Victory</Tip> tăng sát thương lên kẻ địch đang dính Ailment/Debuff, và <Tip>Block Awareness</Tip> giữ Block Rate cao để đỡ đòn ổn định như các bậc trước.</p>
-              <p>Với màn nhiều quái, xem tab <strong>Nước diện rộng</strong>. Giữ build này khi đánh boss, vì <Tip>Star Shattering Slash</Tip> dồn sát thương vào một mục tiêu.</p>
+              <p><strong>Build phổ biến nhất của Guardian top server.</strong> <Tip>Valor Surge</Tip> có mặt ở 10/14 Guardian top Jade Tide: thi triển trước trận, tăng sát thương cho đồng minh trong 5 ô và giải 1 debuff.</p>
+              <p><Tip>Swirling Blade</Tip> tạo khiên, <Tip>Light Sword Array</Tip> phản đòn bằng Ánh sáng mỗi lần bị đánh, <Tip>Star Shattering Slash</Tip> dồn sát thương vào một mục tiêu. <Tip>Holy Aegis</Tip> và <Tip>Soul Protection</Tip> giữ khiên dày, <Tip>Block Awareness</Tip> tăng tỉ lệ chặn, <Tip>Rebound</Tip> phản đòn.</p>
+              <p>Biến thể của người chơi hạng 13: đổi <Tip>Holy Aegis</Tip> và <Tip>Rebound</Tip> sang <Tip>Block Mastery</Tip> và <Tip>Reflective Armor</Tip> (phản sát thương khi có khiên).</p>
+              <p><strong>Pet đề xuất: <Tip>Aegiswing</Tip></strong> (10/14 Guardian top đang dùng).</p>
             </Tab>
-            <Tab label="Tank đội">
+            <Tab label="Tank đội / PvP 4v4">
               <Build
-                techniques={['Heart of Challenge', 'Hamper Strike', 'Guardian Ring', 'Light Sword Array']}
-                charms={['Soul Protection', 'Oath of Vigil', 'Iron Will', 'Holy Aegis']}
+                techniques={['Valor Surge', 'Heart of Challenge', 'Lunarwater Threads', 'Hamper Strike']}
+                charms={['Iron Will', 'Oath of Vigil', 'Block Awareness', 'Soul Protection']}
               />
-              <p><strong>Dùng khi đi cùng đội và bạn là người hứng đòn.</strong> <Tip>Heart of Challenge</Tip> Taunt ngay từ trước trận nên <Tip>Iron Will</Tip> (giảm sát thương từ kẻ đang bị Taunt) có tác dụng từ lượt đầu, sau đó <Tip>Hamper Strike</Tip> Taunt lại cả cụm từ xa.</p>
-              <p><Tip>Light Sword Array</Tip> được thi triển trước trận và phản đòn mỗi lần bạn bị đánh. <Tip>Soul Protection</Tip> biến 50% HP thành khiên ngay đầu trận.</p>
+              <p><strong>Bộ tank 4v4 chuẩn</strong>, được cộng đồng bình chọn, gần giống bộ của Guardian hạng 28 Jade Tide (người này dùng <Tip>Holy Aegis</Tip> thay cho <Tip>Block Awareness</Tip>). <Tip>Heart of Challenge</Tip> Taunt từ trước trận, <Tip>Hamper Strike</Tip> Taunt lại cả cụm từ xa, <Tip>Lunarwater Threads</Tip> kéo kẻ địch về và có thể gây Cold.</p>
+              <p><Tip>Iron Will</Tip> giảm sát thương từ kẻ đang bị Taunt, <Tip>Oath of Vigil</Tip> gánh 50% sát thương cho đồng minh yếu máu nhất.</p>
+              <p>Nếu cần chạy nhanh hơn tank đối thủ, dùng <Tip>Feline Dance</Tip>. Nếu đội đối thủ không có giải buff, <Tip>Luminous Shield</Tip> có thể thay cho <Tip>Valor Surge</Tip>. <strong>Pet đề xuất: <Tip>Pandarial</Tip></strong>.</p>
             </Tab>
             <Tab label="Nước diện rộng">
               <Build
@@ -281,6 +287,15 @@ export default function Page() {
             <p><Tip>Holy Recuperation</Tip> chỉ kích hoạt ở lượt bạn <strong>không</strong> dùng technique nào, nên nó không hợp với build tank cần dùng skill mỗi lượt.</p>
           </Alert>
           <Tabs>
+            <Tab label="Meta (top server)">
+              <Build
+                techniques={['Valor Surge', 'Iron Slashes', 'Last Stand', 'Light Sword Array']}
+                charms={['Block Awareness', 'Iron Will', 'Rebound', 'Soul Protection']}
+              />
+              <p><strong>Bộ của Templar hạng 2 Holy Radiance.</strong> Templar top không chơi tank thuần mà vừa giữ đòn vừa gây sát thương: <Tip>Valor Surge</Tip> có ở 7/9 người, <Tip>Lunarwater Threads</Tip> ở 6/9.</p>
+              <p><Tip>Last Stand</Tip> lao tới và Taunt mục tiêu, nên <Tip>Iron Will</Tip> luôn có tác dụng. <Tip>Iron Slashes</Tip> đánh 2 hit vật lý, <Tip>Light Sword Array</Tip> phản đòn mỗi lần bị đánh.</p>
+              <p>Biến thể của người chơi hạng 10: <Tip>Iron Slashes</Tip>, <Tip>Lunarwater Threads</Tip>, <Tip>Star Shattering Slash</Tip>, <Tip>Valor Surge</Tip>, với <Tip>Defensive Assault</Tip> (tăng ATK khi có khiên) và <Tip>Block Mastery</Tip> thay cho <Tip>Iron Will</Tip> và <Tip>Rebound</Tip>. <strong>Pet đề xuất: <Tip>Pandarial</Tip></strong>.</p>
+            </Tab>
             <Tab label="Tank đội">
               <Build
                 techniques={['Guardian Ring', 'Desperate Protection', 'Heart of Challenge', 'Last Stand']}
@@ -297,6 +312,22 @@ export default function Page() {
               <p><strong>Dùng khi chơi một mình hoặc đội đã có tank khác.</strong> <Tip>Guardian Ring</Tip> tạo khiên, rồi <Tip>First Light</Tip> tiêu khiên đó thành sát thương Ánh sáng. <Tip>Holy Aegis</Tip> làm khiên dày hơn, nghĩa là <Tip>First Light</Tip> cũng mạnh hơn.</p>
               <p><Tip>Light Sword Array</Tip> thi triển trước trận, tạo 4 kiếm phản đòn bằng sát thương Ánh sáng mỗi khi bạn bị technique đánh trúng. <Tip>Holy Bulwark</Tip> tăng sát thương phản đòn của cả kiếm lẫn <Tip>Rebound</Tip>. <Tip>Holy Restoration</Tip> hồi máu sau mỗi 6 technique Ánh sáng.</p>
               <p>Nếu đội cần giảm sát thương, đổi <Tip>Dawnburst</Tip> sang <Tip>Sanctified Soul</Tip>.</p>
+            </Tab>
+            <Tab label="PvP Arena">
+              <Build
+                techniques={['Last Stand', 'Light Sword Array', 'Swirling Blade', 'Star Shattering Slash']}
+                charms={['Iron Will', 'Sacred Rhythm', 'Rebound', 'Block Awareness']}
+              />
+              <p><strong>Build Arena cho F2P.</strong> <Tip>Last Stand</Tip> Taunt đối thủ để <Tip>Iron Will</Tip> giảm sát thương nhận vào, <Tip>Swirling Blade</Tip> tạo khiên, <Tip>Light Sword Array</Tip> và <Tip>Rebound</Tip> phản đòn. <Tip>Sacred Rhythm</Tip> tăng sát thương từ lượt thứ 3, hợp với trận Arena kéo dài.</p>
+              <p>Nếu <Tip>Iron Slashes</Tip> của bạn có cấp cao, có thể thay nó vào một skill sát thương. Nếu cấp skill còn thấp, đổi <Tip>Sacred Rhythm</Tip> sang <Tip>Soul Protection</Tip>. <strong>Pet: <Tip>Pandarial</Tip> hoặc <Tip>Aegiswing</Tip></strong>.</p>
+            </Tab>
+            <Tab label="PvP 4v4">
+              <Build
+                techniques={['Valor Surge', 'Sanctified Soul', 'Lunarwater Threads', 'Heart of Challenge']}
+                charms={['Iron Will', 'Block Mastery', 'Block Awareness', 'Oath of Vigil']}
+              />
+              <p><strong>Tank chính cho 4v4.</strong> <Tip>Heart of Challenge</Tip> Taunt ngay trước trận trong khi <Tip>Valor Surge</Tip> buff cả đội, rồi <Tip>Sanctified Soul</Tip> giảm sát thương nhận vào cho bạn và mọi đồng minh trong 4 ô suốt 2 lượt (không thể bị xoá).</p>
+              <p><Tip>Lunarwater Threads</Tip> kéo kẻ địch lại gần, <Tip>Oath of Vigil</Tip> che cho đồng minh yếu máu nhất, còn hai charm Block giúp chặn đòn ổn định.</p>
             </Tab>
           </Tabs>
         </Tab>

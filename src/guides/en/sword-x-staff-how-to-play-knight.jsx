@@ -70,6 +70,10 @@ export default function Page() {
       <hr />
 
       <h2 id="builds">Builds</h2>
+      <Alert type="blue" title="Build update, November 2026">
+        <p>Builds labelled <strong>Meta (top players)</strong> are the exact skills top-ranked players run right now, taken from the leaderboards of the Holy Radiance and Jade Tide servers (data from Purrwikimania). <strong>PvP</strong> builds come from the community’s highest-voted PvP loadouts. The other builds are alternatives for specific situations.</p>
+        <p>Classes from tier 6 up have no top players to compare against yet, so their builds are still suggestions based on the skill descriptions.</p>
+      </Alert>
       <Tabs big>
         <Tab label="Warrior" icon="skills/classes/warrior.png">
           <p>Early on you are limited by the techniques you have, but Warrior has good options for both AoE and single target right from the start.</p>
@@ -233,22 +237,24 @@ export default function Page() {
             <p><Tip>Holy Aegis</Tip> raises both DEF and shield strength based on DEF, well worth considering if you lean defensive.</p>
           </Alert>
           <Tabs>
-            <Tab label="Offensive shield">
+            <Tab label="Meta (top players)">
               <Build
-                techniques={['Guardian Ring', 'Swirling Blade', 'Seismic Tide', 'Star Shattering Slash']}
-                charms={['Block Awareness', 'Defensive Assault', 'Ripple Impact', 'Pursuit of Victory']}
+                techniques={['Valor Surge', 'Swirling Blade', 'Light Sword Array', 'Star Shattering Slash']}
+                charms={['Block Awareness', 'Holy Aegis', 'Rebound', 'Soul Protection']}
               />
-              <p><strong>Guardian’s main build.</strong> <Tip>Guardian Ring</Tip> and <Tip>Swirling Blade</Tip> keep a shield up so <Tip>Defensive Assault</Tip> is always active; when the shield breaks, <Tip>Ripple Impact</Tip> counters and inflicts Cold.</p>
-              <p><Tip>Pursuit of Victory</Tip> raises damage against enemies with an Ailment/Debuff, and <Tip>Block Awareness</Tip> keeps Block Rate high for consistent blocking like in earlier tiers.</p>
-              <p>For mob-heavy stages, see the <strong>Water AoE</strong> tab. Keep this build for bosses, since <Tip>Star Shattering Slash</Tip> focuses damage on one target.</p>
+              <p><strong>The most common build among top Guardians.</strong> <Tip>Valor Surge</Tip> is in 10 of 14 top Jade Tide Guardians: cast before battle, it boosts damage for allies within 5 grids and dispels 1 debuff.</p>
+              <p><Tip>Swirling Blade</Tip> builds a shield, <Tip>Light Sword Array</Tip> counters with Light damage each time you are hit, and <Tip>Star Shattering Slash</Tip> focuses one target. <Tip>Holy Aegis</Tip> and <Tip>Soul Protection</Tip> keep the shield thick, <Tip>Block Awareness</Tip> raises your Block Rate and <Tip>Rebound</Tip> reflects damage.</p>
+              <p>The rank 13 player’s variant swaps <Tip>Holy Aegis</Tip> and <Tip>Rebound</Tip> for <Tip>Block Mastery</Tip> and <Tip>Reflective Armor</Tip> (reflects damage while shielded).</p>
+              <p><strong>Recommended pet: <Tip>Aegiswing</Tip></strong> (10 of 14 top Guardians use it).</p>
             </Tab>
-            <Tab label="Team tank">
+            <Tab label="Team tank / PvP 4v4">
               <Build
-                techniques={['Heart of Challenge', 'Hamper Strike', 'Guardian Ring', 'Light Sword Array']}
-                charms={['Soul Protection', 'Oath of Vigil', 'Iron Will', 'Holy Aegis']}
+                techniques={['Valor Surge', 'Heart of Challenge', 'Lunarwater Threads', 'Hamper Strike']}
+                charms={['Iron Will', 'Oath of Vigil', 'Block Awareness', 'Soul Protection']}
               />
-              <p><strong>Use this in a team when you are the one taking hits.</strong> <Tip>Heart of Challenge</Tip> taunts before battle, so <Tip>Iron Will</Tip> (less damage from taunted enemies) works from the first turn, then <Tip>Hamper Strike</Tip> re-taunts a whole group from range.</p>
-              <p><Tip>Light Sword Array</Tip> is cast before battle and counters every time you are hit. <Tip>Soul Protection</Tip> turns 50% of your HP into a shield at the start of battle.</p>
+              <p><strong>The standard 4v4 tank set</strong>, voted up by the community and close to the rank 28 Guardian’s set on Jade Tide (who takes <Tip>Holy Aegis</Tip> instead of <Tip>Block Awareness</Tip>). <Tip>Heart of Challenge</Tip> taunts before battle, <Tip>Hamper Strike</Tip> re-taunts a whole group from range, and <Tip>Lunarwater Threads</Tip> pulls enemies in and can inflict Cold.</p>
+              <p><Tip>Iron Will</Tip> reduces damage from taunted enemies, and <Tip>Oath of Vigil</Tip> takes 50% of the damage aimed at your lowest-HP ally.</p>
+              <p>If you need to outspeed the enemy tank, use <Tip>Feline Dance</Tip>. If the enemy team has no dispel, <Tip>Luminous Shield</Tip> can replace <Tip>Valor Surge</Tip>. <strong>Recommended pet: <Tip>Pandarial</Tip></strong>.</p>
             </Tab>
             <Tab label="Water AoE">
               <Build
@@ -271,6 +277,15 @@ export default function Page() {
             <p><Tip>Holy Recuperation</Tip> only triggers on turns where you use <strong>no</strong> technique, so it does not fit tank builds that need to use skills every turn.</p>
           </Alert>
           <Tabs>
+            <Tab label="Meta (top players)">
+              <Build
+                techniques={['Valor Surge', 'Iron Slashes', 'Last Stand', 'Light Sword Array']}
+                charms={['Block Awareness', 'Iron Will', 'Rebound', 'Soul Protection']}
+              />
+              <p><strong>The rank 2 Templar’s set on Holy Radiance.</strong> Top Templars do not play pure tank; they tank and deal damage: <Tip>Valor Surge</Tip> is in 7 of 9, <Tip>Lunarwater Threads</Tip> in 6 of 9.</p>
+              <p><Tip>Last Stand</Tip> dashes in and taunts the target, so <Tip>Iron Will</Tip> always works. <Tip>Iron Slashes</Tip> hits twice for Physical damage and <Tip>Light Sword Array</Tip> counters each time you are hit.</p>
+              <p>The rank 10 player’s variant: <Tip>Iron Slashes</Tip>, <Tip>Lunarwater Threads</Tip>, <Tip>Star Shattering Slash</Tip>, <Tip>Valor Surge</Tip>, with <Tip>Defensive Assault</Tip> (more ATK while shielded) and <Tip>Block Mastery</Tip> instead of <Tip>Iron Will</Tip> and <Tip>Rebound</Tip>. <strong>Recommended pet: <Tip>Pandarial</Tip></strong>.</p>
+            </Tab>
             <Tab label="Team tank">
               <Build
                 techniques={['Guardian Ring', 'Desperate Protection', 'Heart of Challenge', 'Last Stand']}
@@ -287,6 +302,22 @@ export default function Page() {
               <p><strong>Use this solo or when the team already has another tank.</strong> <Tip>Guardian Ring</Tip> creates a shield, then <Tip>First Light</Tip> spends it as Light damage. <Tip>Holy Aegis</Tip> makes shields thicker, which means a stronger <Tip>First Light</Tip> too.</p>
               <p><Tip>Light Sword Array</Tip> is cast before battle and creates 4 swords that counter with Light damage whenever a technique hits you. <Tip>Holy Bulwark</Tip> boosts the counter damage of both the swords and <Tip>Rebound</Tip>. <Tip>Holy Restoration</Tip> heals after every 6 Light techniques.</p>
               <p>If the team needs damage reduction, swap <Tip>Dawnburst</Tip> for <Tip>Sanctified Soul</Tip>.</p>
+            </Tab>
+            <Tab label="PvP Arena">
+              <Build
+                techniques={['Last Stand', 'Light Sword Array', 'Swirling Blade', 'Star Shattering Slash']}
+                charms={['Iron Will', 'Sacred Rhythm', 'Rebound', 'Block Awareness']}
+              />
+              <p><strong>An Arena build for F2P.</strong> <Tip>Last Stand</Tip> taunts the opponent so <Tip>Iron Will</Tip> cuts their damage, <Tip>Swirling Blade</Tip> builds a shield, and <Tip>Light Sword Array</Tip> and <Tip>Rebound</Tip> counter. <Tip>Sacred Rhythm</Tip> raises damage from turn 3 on, which suits long Arena fights.</p>
+              <p>If your <Tip>Iron Slashes</Tip> is high level, it can replace one damage skill. If your skill levels are low, swap <Tip>Sacred Rhythm</Tip> for <Tip>Soul Protection</Tip>. <strong>Pet: <Tip>Pandarial</Tip> or <Tip>Aegiswing</Tip></strong>.</p>
+            </Tab>
+            <Tab label="PvP 4v4">
+              <Build
+                techniques={['Valor Surge', 'Sanctified Soul', 'Lunarwater Threads', 'Heart of Challenge']}
+                charms={['Iron Will', 'Block Mastery', 'Block Awareness', 'Oath of Vigil']}
+              />
+              <p><strong>Main tank for 4v4.</strong> <Tip>Heart of Challenge</Tip> taunts before battle while <Tip>Valor Surge</Tip> buffs the team, then <Tip>Sanctified Soul</Tip> reduces damage taken for you and every ally within 4 grids for 2 turns (cannot be dispelled).</p>
+              <p><Tip>Lunarwater Threads</Tip> pulls enemies in, <Tip>Oath of Vigil</Tip> covers your lowest-HP ally, and the two Block charms keep your blocks reliable.</p>
             </Tab>
           </Tabs>
         </Tab>

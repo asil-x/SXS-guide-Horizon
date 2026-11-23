@@ -70,6 +70,10 @@ export default function Page() {
       <hr />
 
       <h2 id="builds">Builds</h2>
+      <Alert type="blue" title="Build update, November 2026">
+        <p>Builds labelled <strong>Meta (top players)</strong> are the exact skills top-ranked players run right now, taken from the leaderboards of the Holy Radiance and Jade Tide servers (data from Purrwikimania). <strong>PvP</strong> builds come from the community’s highest-voted PvP loadouts. The other builds are alternatives for specific situations.</p>
+        <p>Classes from tier 6 up have no top players to compare against yet, so their builds are still suggestions based on the skill descriptions.</p>
+      </Alert>
       <Tabs big>
         <Tab label="Mage" icon="skills/classes/mage.png">
           <p>Early on there are not many builds since you are limited by the spells you have.</p>
@@ -290,42 +294,14 @@ export default function Page() {
           <p>In dungeons, your team can clear more easily if you bring <Tip>Resurrection</Tip> as one charm, though your personal damage will drop.</p>
           <p>You have to decide what matters more to you: clearing dungeons with an S rank more consistently, or ranking higher on the damage board while clearing with an A rank.</p>
           <Tabs>
-            <Tab label="ST">
-              <p>There are a few situational single-target builds. The first is Treantling Soul Pact:</p>
+            <Tab label="Meta (top players)">
               <Build
-                techniques={[
-                  'Treantling Summon',
-                  'Dark Starburst',
-                  'Dark Bullet',
-                  'Shadow of Termination',
-                ]}
-                charms={[
-                  'Linked Misfortune',
-                  'Shadow Erosion',
-                  'Mantra of Blessings',
-                  'Soul Pact Resonance',
-                ]}
+                techniques={['Mana Blast', 'Dark Starburst', 'Dark Bullet', 'Shadow of Termination']}
+                charms={['Linked Misfortune', 'Shadow Erosion', "Night's Blessing", 'Shadow Vengeance']}
               />
-              <p>As mentioned, this build is only viable in stages where the Treantling survives the whole time.</p>
-              <p>The Treantling goes in the first slot and <Tip>Shadow of Termination</Tip> in the last, for obvious reasons.</p>
-              <p><strong>Do not waste Mantra of Blessing.</strong></p>
-              <p>Swapping the Treantling for a Waterling drops damage to the level of a build without Soul Pact, while healing is almost nonexistent unless you sacrifice more damage for Healing Bonus %.</p>
-              <p>The second is a pure erosion build for stages where <Tip>Soul Pact Resonance</Tip> cannot be kept up 100% of the time.</p>
-              <Build
-                techniques={[
-                  'Mana Blast',
-                  'Dark Starburst',
-                  'Dark Bullet',
-                  'Shadow of Termination',
-                ]}
-                charms={[
-                  'Linked Misfortune',
-                  'Shadow Erosion',
-                  'Mantra of Blessings',
-                  "Night's Blessing",
-                ]}
-              />
-              <p>A small variant is replacing <Tip>Night's Blessing</Tip> with <Tip>Shadow Vengeance</Tip>, if you just need a final push to clear the stage.</p>
+              <p><strong>The most common Erosion build among top Dominators.</strong> 4 of 16 top Jade Tide Dominators run exactly these techniques; <Tip>Linked Misfortune</Tip> is in 12 of 16, <Tip>Night's Blessing</Tip> and <Tip>Shadow Erosion</Tip> in 10.</p>
+              <p>Compared with the old build, <Tip>Shadow Vengeance</Tip> replaces <Tip>Mantra of Blessings</Tip>: the first lethal hit leaves you at 1 HP and immune to all damage until the end of your turn. <Tip>Shadow of Termination</Tip> still goes in the last slot.</p>
+              <p>Variant: <Tip>Abyssal Hand</Tip> (AoE, inflicts Slow) instead of <Tip>Dark Bullet</Tip>. If a summon can survive the whole fight, add one and take <Tip>Soul Pact Resonance</Tip>. <strong>Recommended pet: <Tip>Nyxarchon</Tip></strong> (9 of 16 use it).</p>
             </Tab>
             <Tab label="AoE">
               <Build
@@ -382,7 +358,7 @@ export default function Page() {
                 ]}
               />
             </Tab>
-            <Tab label="Solo PVP">
+            <Tab label="PvP 1v1">
               <Build
                 techniques={[
                   'Abyssal Hand',
@@ -427,6 +403,15 @@ export default function Page() {
               <p>The mildest drawback is that summon damage is back-loaded: you have to wait out the summon duration for full value, while burst builds reduce enemy numbers and incoming damage along the way;</p>
               <p>Variety is also worth mentioning: there are not enough summons yet to fill the skill bar (counting damage only), and with how SxS balances things, by the time there are enough, the oldest ones will be completely outdated.</p>
             </Tab>
+            <Tab label="PvP 4v4 support">
+              <Build
+                techniques={['Void Blessing', 'Decoy Clone', 'Waterling Summon', 'Rejuvenating Rain']}
+                charms={['Aberrancy', 'Shadow Vengeance', 'Mantra of Blessings', 'Resurrection']}
+              />
+              <p><strong>Dominator’s highest-voted 4v4 support build</strong>, close to what the rank 19 Dominator on Jade Tide runs.</p>
+              <p><Tip>Decoy Clone</Tip> summons a clone linked to one enemy: whatever HP the clone loses, the enemy loses as True DMG, going through shields and reflects. <Tip>Waterling Summon</Tip> acts as soon as it is summoned and <Tip>Rejuvenating Rain</Tip> heals weak allies.</p>
+              <p><Tip>Mantra of Blessings</Tip> boosts the damage of your highest-ATK ally (usually the team’s main DPS), while <Tip>Resurrection</Tip> and <Tip>Shadow Vengeance</Tip> keep you alive.</p>
+            </Tab>
           </Tabs>
         </Tab>
         <Tab label="Prophet" icon="skills/classes/prophet.png">
@@ -447,13 +432,22 @@ export default function Page() {
               <p><strong>The main healer build.</strong> <Tip>Radiant Restoration</Tip> heals the whole team, <Tip>Radiant Rhythm</Tip> bounces heals, <Tip>Rejuvenating Rain</Tip> heals more for allies below 50% HP, and <Tip>Healing Touch</Tip> cleanses Ailments/Debuffs.</p>
               <p><Tip>Overhealing</Tip> has a 30% chance to also heal every ally within 1 grid of the target, great when the team stands close together.</p>
             </Tab>
-            <Tab label="Dark debuff">
+            <Tab label="Meta (top players)">
               <Build
-                techniques={['Desperate Shadow', 'Hexed Blast', 'Soul Reap', 'Void Chant']}
-                charms={['Ring of Omen', 'Shadowy Current', 'Shadow Erosion', 'Curse Resonance']}
+                techniques={['Desperate Shadow', 'Hexed Blast', 'Soul Reap', 'Frenzy Totem']}
+                charms={['Ring of Omen', 'Shadowy Current', 'Soul Pact Resonance', 'Mantra of Blessings']}
               />
-              <p><Tip>Desperate Shadow</Tip> applies debuffs first so <Tip>Hexed Blast</Tip> gets extra hits; <Tip>Shadow Erosion</Tip> also applies Erosion, which counts as another debuff type. <Tip>Curse Resonance</Tip> raises damage for each Ailment/Debuff on the target (up to 3 stacks), which is exactly how this build stacks debuffs: the random debuff, Erosion and Vulnerability from <Tip>Ring of Omen</Tip>.</p>
-              <p><Tip>Soul Reap</Tip> grows stronger as the target loses HP, used to finish enemies. <Tip>Void Chant</Tip> punishes enemies every time they use a technique.</p>
+              <p><strong>The top Prophet build.</strong> All 9 top Holy Radiance Prophets run <Tip>Desperate Shadow</Tip>, 8 of 9 run <Tip>Hexed Blast</Tip>, and this is the most common charm set (4 of 9).</p>
+              <p><Tip>Desperate Shadow</Tip> applies debuffs so <Tip>Hexed Blast</Tip> gets extra hits, and <Tip>Soul Reap</Tip> finishes low-HP targets. <Tip>Frenzy Totem</Tip> is a summon, which keeps <Tip>Soul Pact Resonance</Tip> (more ATK while you have a summon out) active.</p>
+              <p><Tip>Ring of Omen</Tip> lowers enemy Effect RES so debuffs land more often, and <Tip>Shadowy Current</Tip> boosts Dark damage. <strong>Recommended pet: <Tip>Pandarial</Tip></strong> (7 of 9 use it).</p>
+            </Tab>
+            <Tab label="PvP 1v1">
+              <Build
+                techniques={['Decoy Clone', 'Desperate Shadow', 'Hexed Blast', 'Soul Reap']}
+                charms={['Shadowy Current', 'Mantra of Blessings', 'Shadow Vengeance', 'Ring of Omen']}
+              />
+              <p><strong>An all-purpose Arena build for Prophet</strong>, strongest against tanks. <Tip>Decoy Clone</Tip> deals True DMG to the opponent through the clone, ignoring shields and reflects. <Tip>Soul Reap</Tip> finishes them at low HP, especially with the extra damage from <Tip>Shadow Vengeance</Tip>.</p>
+              <p>SPD matters a lot: if you are slower, the clone is more likely to link to the opponent’s pet. This build struggles against Berserkers (buffs and a second life).</p>
             </Tab>
           </Tabs>
         </Tab>
