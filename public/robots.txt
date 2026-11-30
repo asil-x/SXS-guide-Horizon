@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://horizonsxs.io.vn/sitemap.xml
+Sitemap: https://sxssea.xyz/sitemap.xml
