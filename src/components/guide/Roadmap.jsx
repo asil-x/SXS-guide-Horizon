@@ -12,6 +12,7 @@ const S = {
     open: 'Ngày server bắt đầu',
     example: 'dd/mm/yyyy · ví dụ: Setting Off bắt đầu {d}, ngày ra mắt bản SEA', pickDate: 'Chọn ngày trên lịch',
     reset: 'Về ngày ra mắt SEA', share: 'Chép link lịch này', copied: 'Đã chép link!', copyFail: 'Chép link này:',
+    ongoing: 'Đang mở', left: 'Còn {n} ngày', endsOn: 'hết {date}',
     miniTitle: 'Lịch server', miniStart: 'Server bắt đầu {d}', miniFull: 'Xem lịch đầy đủ', miniChange: 'Đổi ngày server',
     today: 'Hôm nay', season: 'Season {s}', preSeason: 'Trước Season 1', day: 'Ngày {d}',
     serverDay: 'Ngày server {d}', next: 'Sắp mở', nextKingdom: '{k} mở khoảng {date} (còn ~{n} ngày)',
@@ -38,6 +39,7 @@ const S = {
     open: 'Server start date',
     example: 'dd/mm/yyyy · e.g. Setting Off started on {d}, the SEA launch date', pickDate: 'Pick a date on the calendar',
     reset: 'Back to SEA launch date', share: 'Copy link to this calendar', copied: 'Link copied!', copyFail: 'Copy this link:',
+    ongoing: 'Open now', left: '{n} days left', endsOn: 'ends {date}',
     miniTitle: 'Server calendar', miniStart: 'Server started {d}', miniFull: 'Open the full calendar', miniChange: 'Change server date',
     today: 'Today', season: 'Season {s}', preSeason: 'Before Season 1', day: 'Day {d}',
     serverDay: 'Server day {d}', next: 'Opening soon', nextKingdom: '{k} opens around {date} (~{n} days)',
@@ -307,25 +309,39 @@ export function RoadmapMini() {
   const F = useDate(lang);
   const { start, today, starts, ends, cur, events } = useRoadmap();
   const upcoming = events.filter((e) => e.date >= today).slice(0, 4);
+  // Đang diễn ra (trừ chính vùng hiện tại): phó bản / bản đồ mùa / gacha mới nhất, sắp hết trước lên đầu.
+  const ongoing = events.filter((e) => e.t !== 'region' && e.date < today && e.until > today).sort((a, b) => a.until - b.until).slice(0, 3);
   return (
     <div className='rm-mini'>
       <div className='rm-mini-head'>
         <span className='muted'>{t('miniStart', { d: F.full(start) })} · <Link to={PAGE}>{t('miniChange')}</Link></span>
         <Link className='rm-mini-go' to={PAGE}>{t('miniFull')} →</Link>
       </div>
-      <Now {...{ cur, today, start, starts, ends, upcoming, lang, t, L, F }} />
+      <Now {...{ cur, today, start, starts, ends, upcoming, ongoing, lang, t, L, F }} />
     </div>
   );
 }
 
 /** Thẻ "Hôm nay": vùng và mùa đang ở, tiến độ vùng, các mốc sắp mở. */
-function Now({ cur, today, start, starts, ends, upcoming, lang, t, L, F }) {
+function Now({ cur, today, start, starts, ends, upcoming, ongoing, lang, t, L, F }) {
   const k = KINGDOMS[cur];
   const dayIn = cur >= 0 ? today - starts[cur] + 1 : 0;
   const len = cur >= 0 ? ends[cur] - starts[cur] : 0;
   const next = KINGDOMS[cur + 1];
+  const item = (e, when) => {
+    const [a, b, , why] = status(e, today, t, L, F);
+    return (
+      <li key={e.key} style={{ '--c': TYPES[e.t].color }} title={why}>
+        <span className='rm-up-when'>
+          {when ? <><b>{a}</b><small>{F.short(e.date)}</small></> : <><b>{t('left', { n: e.until - today })}</b><small>{t('endsOn', { date: F.short(e.until) })}</small></>}
+        </span>
+        <span className='rm-up-name'>{e.n}<small>{label(TYPES[e.t], lang)}{e.ki !== cur ? ' · ' + e.k.name : ''}</small>{when && b && <small className='rm-up-end'>{b}</small>}</span>
+      </li>
+    );
+  };
   return (
     <section className='rm-now'>
+      <div className='rm-now-main'>
       <div className='rm-now-head'>
         <div>
           <small>{t('today')} · {F.long(today)}</small>
@@ -348,20 +364,17 @@ function Now({ cur, today, start, starts, ends, upcoming, lang, t, L, F }) {
           <p className='muted rm-small'>{t('nextKingdom', { k: next.name, date: F.short(starts[cur + 1]), n: starts[cur + 1] - today })}</p>
         </>
       )}
-      <h4>{t('next')}</h4>
-      {upcoming.length ? (
-        <ul className='rm-up'>
-          {upcoming.map((e) => {
-            const [a, b, , why] = status(e, today, t, L, F);
-            return (
-              <li key={e.key} style={{ '--c': TYPES[e.t].color }} title={why}>
-                <span className='rm-up-when'><b>{a}</b><small>{F.short(e.date)}</small></span>
-                <span className='rm-up-name'>{e.n}<small>{label(TYPES[e.t], lang)}{e.ki !== cur ? ' · ' + e.k.name : ''}</small>{b && <small className='rm-up-end'>{b}</small>}</span>
-              </li>
-            );
-          })}
-        </ul>
-      ) : <p className='muted'>{t('nothing')}</p>}
+      {ongoing.length > 0 && (
+        <>
+          <h4>{t('ongoing')}</h4>
+          <ul className='rm-up'>{ongoing.map((e) => item(e, false))}</ul>
+        </>
+      )}
+      </div>
+      <div className='rm-now-next'>
+        <h4>{t('next')}</h4>
+        {upcoming.length ? <ul className='rm-up'>{upcoming.map((e) => item(e, true))}</ul> : <p className='muted'>{t('nothing')}</p>}
+      </div>
     </section>
   );
 }

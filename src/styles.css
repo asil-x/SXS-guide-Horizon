@@ -992,6 +992,11 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .rm-row.now .rm-rel b { color: var(--green); }
 .rm-row.past .rm-rel b { color: var(--muted); font-weight: 500; }
 .rm-mini .rm-now { margin: .5rem 0 0; }
+@media (min-width: 820px) {
+  .rm-now-next h4:first-child { margin-top: 0; }
+  .rm-mini .rm-now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.4rem; align-items: start; }
+  .rm-now-next { padding-left: 1.4rem; border-left: 1px solid var(--line); }
+}
 .rm-mini-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1rem; font-size: .85rem; }
 .rm-mini-go { font-weight: 700; }
 .rm-month-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; }
