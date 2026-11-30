@@ -161,7 +161,7 @@ function CompanionDetail({ c, D, onClose }) {
             <tbody>
               {statRows.map((s) => (
                 <tr key={s.k} className={s.pct ? 'pct' : ''}>
-                  <td>{s.label}{s.pct ? ' %' : ''}</td>
+                  <td>{s.label}{s.pct ? ' %' : ''}{c.est?.includes(s.k) ? ' *' : ''}</td>
                   {ms.map((lv, i) => {
                     const v = c.curve[s.k][i + 1];
                     return <td key={lv} className={'num' + (KEY_LEVELS.includes(lv) ? ' key' : '')}>{v ? fmt(s, v) : '—'}</td>;
@@ -171,12 +171,18 @@ function CompanionDetail({ c, D, onClose }) {
             </tbody>
           </table>
         </div>
+        {c.src === 'Compass' && (
+          <p className='muted cp-note'>
+            {t('cp.srcCompass')}
+            {c.est?.length > 0 && <> {t('cp.est', { n: c.estBase })}</>}
+          </p>
+        )}
 
         <h3 className='cp-h'>{t('cp.combat')}</h3>
         <div className='cp-classes'>
           {classes.map((b, i) => (
             <button key={b.cls} type='button' className={i === ci ? 'on' : ''} onClick={() => { setCi(i); setOpen(null); }}>
-              {b.cls}<small>{b.rank} · {b.q}</small>
+              {b.cls}{(b.rank || b.q) && <small>{[b.rank, b.q].filter(Boolean).join(' · ')}</small>}
             </button>
           ))}
         </div>
