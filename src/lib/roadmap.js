@@ -161,8 +161,8 @@ export const KINGDOMS = [
   },
 ];
 
-/** Ngày ra mắt bản global, dùng làm ngày mở server mặc định. */
-export const GLOBAL_LAUNCH = '2026-05-19';
+/** Ngày ra mắt bản SEA (server Setting Off), dùng làm ngày server bắt đầu mặc định. */
+export const SEA_LAUNCH = '2026-11-04';
 
 /** Vùng cuối chưa có vùng sau để biết ngày kết thúc: dùng số ngày người chơi báo cho các vùng gần đây. */
 export const LAST_KINGDOM_DAYS = 115;

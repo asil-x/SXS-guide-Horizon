@@ -3,15 +3,17 @@
 // kèm số ngày nữa thì mở và số ngày nữa thì kết thúc.
 // Lựa chọn được nhớ trong trình duyệt và chia sẻ được qua link (?start=YYYY-MM-DD).
 import { useEffect, useMemo, useState } from 'react';
-import { DIFFS, GLOBAL_LAUNCH, KINGDOMS, LAST_KINGDOM_DAYS, TYPES } from '../../lib/roadmap.js';
+import { Link } from 'react-router-dom';
+import { DIFFS, KINGDOMS, LAST_KINGDOM_DAYS, SEA_LAUNCH, TYPES } from '../../lib/roadmap.js';
 import { useLang } from '../../i18n/index.jsx';
 
 const S = {
   vi: {
     open: 'Ngày server bắt đầu',
-    example: 'Ví dụ: server Setting Off bắt đầu ngày 04/11/2026. Lịch sẽ tự tính ngày mở và ngày kết thúc của từng vùng, phó bản và sự kiện.',
-    reset: 'Về mặc định', share: 'Chép link lịch này', copied: 'Đã chép link!', copyFail: 'Chép link này:',
-    defaultNote: 'Đang dùng ngày ra mắt bản global ({d}). Hãy nhập ngày server của bạn để lịch chính xác.',
+    example: 'Ví dụ: server Setting Off bắt đầu ngày 04/11/2026 (ngày ra mắt bản SEA). Lịch sẽ tự tính ngày mở và ngày kết thúc của từng vùng, phó bản và sự kiện.',
+    reset: 'Về ngày ra mắt SEA', share: 'Chép link lịch này', copied: 'Đã chép link!', copyFail: 'Chép link này:',
+    defaultNote: 'Đang dùng ngày ra mắt bản SEA ({d}). Server bạn mở ngày khác thì nhập ngày đó.',
+    miniTitle: 'Lịch server', miniStart: 'Server bắt đầu {d}', miniFull: 'Xem lịch đầy đủ', miniChange: 'Đổi ngày server',
     today: 'Hôm nay', season: 'Season {s}', preSeason: 'Trước Season 1', day: 'Ngày {d}',
     serverDay: 'Ngày server {d}', next: 'Sắp mở', nextKingdom: '{k} mở khoảng {date} (còn ~{n} ngày)',
     notOpen: 'Server chưa mở', notOpenIn: 'Server mở sau {n} ngày ({date})',
@@ -35,9 +37,10 @@ const S = {
   },
   en: {
     open: 'Server start date',
-    example: 'Example: the Setting Off server started on 04/11/2026. The calendar works out when every kingdom, dungeon and event opens and ends.',
-    reset: 'Reset', share: 'Copy link to this calendar', copied: 'Link copied!', copyFail: 'Copy this link:',
-    defaultNote: 'Using the global launch date ({d}). Enter your server’s start date for an accurate calendar.',
+    example: 'Example: the Setting Off server started on 04/11/2026 (the SEA launch date). The calendar works out when every kingdom, dungeon and event opens and ends.',
+    reset: 'Back to SEA launch date', share: 'Copy link to this calendar', copied: 'Link copied!', copyFail: 'Copy this link:',
+    defaultNote: 'Using the SEA launch date ({d}). If your server opened on another day, enter that date.',
+    miniTitle: 'Server calendar', miniStart: 'Server started {d}', miniFull: 'Open the full calendar', miniChange: 'Change server date',
     today: 'Today', season: 'Season {s}', preSeason: 'Before Season 1', day: 'Day {d}',
     serverDay: 'Server day {d}', next: 'Opening soon', nextKingdom: '{k} opens around {date} (~{n} days)',
     notOpen: 'Server not open yet', notOpenIn: 'Server opens in {n} days ({date})',
@@ -68,11 +71,12 @@ const todayNum = () => { const d = new Date(); return Math.round(Date.UTC(d.getF
 const utc = (n) => new Date(n * DAY);
 const fmtP = (n) => (n >= 1e9 ? +(n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? +(n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? +(n / 1e3).toFixed(1) + 'K' : String(n));
 const KEY = 'sxs.roadmap';
-const DEFAULT_START = toNum(GLOBAL_LAUNCH);
+const DEFAULT_START = toNum(SEA_LAUNCH);
+const PAGE = '/guides/sword-x-staff-roadmap';
 const label = (o, lang) => o[lang] ?? o.en;
 const base = (n) => n.replace(/: Abyss$/, '');
 
-/** Ngày server bắt đầu: link chia sẻ > lựa chọn đã lưu > ngày ra mắt global. Đọc được cả dạng cũ (vùng + ngày vùng mở). */
+/** Ngày server bắt đầu: link chia sẻ > lựa chọn đã lưu > ngày ra mắt SEA. Đọc được cả dạng cũ (vùng + ngày vùng mở). */
 function loadStart() {
   const fromAnchor = (k, date) => date - (KINGDOMS[k].day - 1);
   try {
@@ -259,6 +263,23 @@ export function Roadmap() {
       {view === 'list'
         ? <Timeline {...{ events: filtered, starts, ends, cur, today, lang, t, L, F }} />
         : <Month {...{ events: filtered, today, lang, t, L, F }} />}
+    </div>
+  );
+}
+
+/** Bản rút gọn cho trang chủ: thẻ "Hôm nay" theo ngày server đã lưu + 4 mốc sắp mở, link sang trang lịch đầy đủ. */
+export function RoadmapMini() {
+  const { lang, t, L } = useTr();
+  const F = useDate(lang);
+  const { start, today, starts, ends, cur, events } = useRoadmap();
+  const upcoming = events.filter((e) => e.date >= today).slice(0, 4);
+  return (
+    <div className='rm-mini'>
+      <div className='rm-mini-head'>
+        <span className='muted'>{t('miniStart', { d: F.full(start) })} · <Link to={PAGE}>{t('miniChange')}</Link></span>
+        <Link className='rm-mini-go' to={PAGE}>{t('miniFull')} →</Link>
+      </div>
+      <Now {...{ cur, today, start, starts, ends, upcoming, lang, t, L, F }} />
     </div>
   );
 }

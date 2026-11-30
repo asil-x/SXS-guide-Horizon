@@ -4,6 +4,7 @@ import GuideCard from '../components/GuideCard.jsx';
 import { CATEGORIES, DB_KINDS, useGuides } from '../lib/site.js';
 import { useT } from '../i18n/index.jsx';
 import { asset, onImgError } from '../lib/img.js';
+import { RoadmapMini } from '../components/guide/Roadmap.jsx';
 
 // Tạm ẩn nút Discord trên trang chủ; đổi thành true để hiện lại.
 const SHOW_DISCORD = false;
@@ -64,6 +65,11 @@ export default function Home() {
         </section>
       ) : (
         <>
+          <section className='block'>
+            <div className='block-head'><h2>{t('home.roadmap')}</h2><span className='muted'>{t('home.roadmap.desc')}</span></div>
+            <RoadmapMini />
+          </section>
+
           {featured.length > 0 && (
             <section className='block'>
               <div className='block-head'><h2>{t('home.toolsNow')}</h2><span className='muted'>{t('home.toolsNow.desc')}</span></div>
