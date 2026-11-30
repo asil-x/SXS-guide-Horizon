@@ -1,8 +1,8 @@
-import { Alert, CrucibleCounter, CrucibleLadder, Hieromon } from '../components/guide';
+import { CrucibleLadder, Hieromon } from '../components/guide';
 
 export const meta = {
-  title: 'Crucible of Hieromon: 6 Hieromon và cách khắc chế',
-  desc: 'Skill, hệ yếu của từng Hieromon và technique nên mang theo cho từng nhánh, từng tier.',
+  title: 'Crucible of Hieromon: 6 Thánh Thú và cách khắc chế',
+  desc: 'Skill, hệ yếu và cơ chế của từng Thánh Thú (Hieromon), và cách đánh từng con.',
   order: 2.5,
   short: 'Crucible of Hieromon',
   category: 'guide',
@@ -14,16 +14,16 @@ export const meta = {
 export default function Page() {
   return (
     <>
-      <p>Crucible of Hieromon là trận đánh boss mỗi ngày. Đây là <strong>cuộc đua sát thương</strong>: điểm của bạn chính là tổng sát thương gây ra. Mỗi ngày game mở một tier, quyết định bạn gặp con Hieromon nào, ở level và rank nào.</p>
-      <p>Bài này tổng hợp cả 6 Hieromon từ dữ liệu game: chúng đánh bằng hệ gì, yếu hệ gì, có cơ chế gì đáng sợ, và <strong>technique nào của nhánh bạn nên mang theo</strong> ở từng tier.</p>
+      <p>Crucible of Hieromon là trận đánh boss <strong>Thánh Thú</strong> (Hieromon) mỗi ngày. Đây là <strong>cuộc đua sát thương</strong>: điểm của bạn chính là tổng sát thương gây ra. Mỗi ngày game mở một tier, quyết định bạn gặp con Thánh Thú nào, ở level và rank nào.</p>
+      <p>Bài này tổng hợp cả 6 Thánh Thú từ dữ liệu game: chúng đánh bằng hệ gì, yếu hệ gì, có cơ chế gì đáng sợ và nên đánh từng con thế nào.</p>
 
       <hr />
 
       <h2 id="ladder">Các cấp và tier</h2>
-      <p>Có 8 cấp, tổng cộng 84 tier. Cấp càng cao, quái càng nhiều level và có thêm Hieromon mới.</p>
+      <p>Có 8 cấp, tổng cộng 84 tier. Cấp càng cao, quái càng nhiều level và có thêm Thánh Thú mới.</p>
       <CrucibleLadder />
 
-      <h2 id="rules">Nguyên tắc chung cho mọi Hieromon</h2>
+      <h2 id="rules">Nguyên tắc chung cho mọi Thánh Thú</h2>
       <ul>
         <li><strong>Rank quan trọng hơn mọi chỉ số.</strong> Trong PvE, game nhân sát thương theo chênh lệch rank giữa bạn và quái, theo cả hai chiều. Ví dụ rank Champion gây ×15.3 sát thương lên quái rank Expert và chỉ nhận ÷15.3.</li>
         <li><strong>Đánh đúng hệ yếu.</strong> Ba con Storm Griffin, Flamoenix và Yamata no Orochi nhận thêm 20% sát thương từ hệ yếu và giảm 20% từ hệ của chính nó.</li>
@@ -34,16 +34,7 @@ export default function Page() {
 
       <hr />
 
-      <h2 id="counter">Gợi ý technique theo nhánh và tier</h2>
-      <p>Chọn Hieromon, nhánh class và tier của bạn. Danh sách lấy từ bộ skill của chính class đó (gồm cả skill các tier trước trong nhánh), xếp theo hệ yếu, số hit và độ hiếm.</p>
-      <CrucibleCounter />
-      <Alert title="Đây là gợi ý theo cơ chế">
-        <p>Danh sách được lọc tự động theo hệ và cơ chế của từng Hieromon, <strong>chưa phải bộ skill đã được kiểm chứng bằng điểm thật</strong>. Hãy giữ charm và Fantomon theo bài build của class, rồi thay technique theo gợi ý và so điểm. Ưu tiên skill bạn đã nâng rank cao.</p>
-      </Alert>
-
-      <hr />
-
-      <h2 id="hieromons">Hồ sơ 6 Hieromon</h2>
+      <h2 id="hieromons">Hồ sơ 6 Thánh Thú</h2>
 
       <Hieromon id={3703}>
         <ul>

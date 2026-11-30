@@ -119,7 +119,7 @@ export default function Page() {
       <ol>
         <li>Làm <strong>một bộ đồ farm riêng</strong>, đặt dòng 2× của kingdom bạn đang farm lên mọi món có thể ra dòng đó.</li>
         <li>Sau đó tới dòng 2× chung (+5%).</li>
-        <li>Nâng sao relic <strong>Lucky Statue</strong> nếu có.</li>
+        <li>Nâng sao cổ vật <strong>Lucky Statue</strong> nếu có.</li>
         <li>Dòng Ascension chỉ giữ trên món không còn dòng nào tốt hơn, và <strong>không bao giờ đặt trên đồ chiến đấu</strong>.</li>
         <li>Luôn đánh để đạt hạng S: rương càng lớn thì 2× càng đáng giá.</li>
       </ol>
@@ -127,9 +127,9 @@ export default function Page() {
 
       <hr />
 
-      <h3 id="lucky-statue-relic">Relic Lucky Statue</h3>
+      <h3 id="lucky-statue-relic">Cổ vật Lucky Statue</h3>
       <p><Img src="guides/lucky-statue.webp" alt="sword x staff lucky-statue" /></p>
-      <p>Relic này có được từ sự kiện Grand Treasure Hunt. Nó cho <strong>+10% 2× Rating Reward Rate ở 0 sao, tăng dần tới +40% ở 6 sao</strong>, và không có phiên bản Ascension.</p>
+      <p>Cổ vật này có được từ sự kiện Grand Treasure Hunt. Nó cho <strong>+10% 2× Rating Reward Rate ở 0 sao, tăng dần tới +40% ở 6 sao</strong>, và không có phiên bản Ascension.</p>
       <p>Nhớ đeo nó trước khi bắt đầu các lượt trong ngày, đánh xong có thể tháo ra.</p>
 
       <hr />

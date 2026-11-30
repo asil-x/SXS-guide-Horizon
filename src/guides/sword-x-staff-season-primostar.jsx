@@ -64,7 +64,7 @@ export default function Page() {
         <table className="data-table">
           <thead><tr><th>Được giữ lại</th><th>Bị reset hoặc mất</th></tr></thead>
           <tbody>
-            <tr><td>Relic, Fantomon, skill, companion và số sao của chúng</td><td>Season Level: level về mức cap của mùa, relic về mức sàn (+22 ở Season 5, +25 ở Season 6). Phần vượt được đổi thành Primostar.</td></tr>
+            <tr><td>Cổ vật, Fantomon, skill, companion và số sao của chúng</td><td>Season Level: level về mức cap của mùa, cổ vật về mức sàn (+22 ở Season 5, +25 ở Season 6). Phần vượt được đổi thành Primostar.</td></tr>
             <tr><td>Primostar và toàn bộ chỉ số Astral Pact</td><td>Nhiệm vụ Season Trial và huy hiệu mùa chưa hoàn thành</td></tr>
             <tr><td>Bonus Gear Rating, tính theo bộ đồ bạn <strong>đang mặc</strong> lúc mùa kết thúc</td><td>Battle Pass của mùa</td></tr>
             <tr><td>Dòng phụ trang bị bạn trả Divinecraft Stone để mang theo</td><td>Kỷ lục dungeon và Fantasia Ascent</td></tr>
@@ -84,18 +84,18 @@ export default function Page() {
         <li>Mỗi level <strong>cường hoá trang bị</strong> mùa (cộng dồn 5 món)</li>
         <li>Mỗi level <strong>skill</strong> mùa (cộng dồn 8 ô skill)</li>
         <li>Mỗi level <strong>Fantomon</strong> mùa</li>
-        <li>Mỗi level <strong>relic</strong> mùa</li>
+        <li>Mỗi level <strong>cổ vật</strong> mùa</li>
       </ul>
       <div className="table-wrap">
         <table className="data-table">
-          <thead><tr><th>Mùa</th><th className="num">Nhân vật</th><th className="num">Trang bị</th><th className="num">Skill</th><th className="num">Fantomon</th><th className="num">Relic</th><th className="num">Điểm / 1 Primostar</th><th className="num">Cố định</th></tr></thead>
+          <thead><tr><th>Mùa</th><th className="num">Nhân vật</th><th className="num">Trang bị</th><th className="num">Skill</th><th className="num">Fantomon</th><th className="num">Cổ vật</th><th className="num">Điểm / 1 Primostar</th><th className="num">Cố định</th></tr></thead>
           <tbody>{SCORE.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={i ? 'num' : ''}>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <p className="muted">Các cột Nhân vật đến Relic là số điểm nhận được cho mỗi level tăng thêm.</p>
+      <p className="muted">Các cột Nhân vật đến cổ vật là số điểm nhận được cho mỗi level tăng thêm.</p>
       <p>Hai điều rút ra từ bảng:</p>
       <ul>
-        <li><strong>Relic cho nhiều điểm nhất</strong> trên mỗi level ở mọi mùa, sau đó là trang bị. Skill cho ít nhất.</li>
+        <li><strong>Cổ vật cho nhiều điểm nhất</strong> trên mỗi level ở mọi mùa, sau đó là trang bị. Skill cho ít nhất.</li>
         <li>Hệ số quy đổi giảm mạnh qua từng mùa (100 → 3), nên Primostar ở mùa sau nhiều hơn hẳn mùa trước. Đây là lý do mốc Astral Pact cũng tăng rất nhanh.</li>
       </ul>
       <p>Season Level chỉ mua được ở bậc cao nhất của mùa (vd. Ethereal III ở Season 6), và mở dần theo Season Character Level của bạn.</p>
@@ -125,7 +125,7 @@ export default function Page() {
         ))}
       </Tabs>
       <Alert title="“Dừng ở đây” nghĩa là gì?">
-        <p>Qua mốc đó, mỗi Primostar thêm tốn rất nhiều tài nguyên mà chỉ đổi được khoảng 1% chỉ số. Nếu bạn nạp ít hoặc vừa, dừng đúng mốc rồi dồn tài nguyên sang thứ giữ lại được (relic, Fantomon) sẽ hiệu quả hơn.</p>
+        <p>Qua mốc đó, mỗi Primostar thêm tốn rất nhiều tài nguyên mà chỉ đổi được khoảng 1% chỉ số. Nếu bạn nạp ít hoặc vừa, dừng đúng mốc rồi dồn tài nguyên sang thứ giữ lại được (cổ vật, Fantomon) sẽ hiệu quả hơn.</p>
       </Alert>
 
       <hr />
@@ -142,7 +142,7 @@ export default function Page() {
       <ol>
         <li><strong>Các ô giảm giá 90% và 70%</strong>: <Tip>Stellatie</Tip>, <Tip>Refined Ore</Tip>, Covenite, <Tip>Mythic Auroral Badge</Tip>. Ô giảm 90% chỉ tốn 10% giá của chính món đó ở ô bên cạnh, rẻ nhất shop.</li>
         <li><strong>Covenite</strong> (bậc 3 và 4): Goddess Prayer ra skill của <strong>đúng class hiện tại</strong>, giá trị hơn Stellatie.</li>
-        <li><strong>Auroral Badge</strong> các loại (đều đang giảm giá) để quay relic gacha.</li>
+        <li><strong>Auroral Badge</strong> các loại (đều đang giảm giá) để quay gacha cổ vật.</li>
         <li><Tip>Lucky Ticket</Tip> và <Tip>Gateway Key</Tip>: mỗi bậc chỉ có 1 cái.</li>
         <li>Chìa khoá bản đồ của kingdom (Withering Potion, Magic Drill…) nếu bạn còn chướng ngại chưa phá.</li>
         <li>Visage (trang trí) tuỳ sở thích.</li>
@@ -163,8 +163,8 @@ export default function Page() {
           <tr><td>14</td><td>Raid thứ hai. <strong>Season Level bắt đầu được tính.</strong></td></tr>
           <tr><td>15</td><td>Bản đồ mùa mới mở.</td></tr>
           <tr><td>28, 42, 56, 70</td><td>Raid thứ ba đến thứ sáu.</td></tr>
-          <tr><td>31</td><td>Relic gacha thứ hai.</td></tr>
-          <tr><td>61</td><td>Relic gacha thứ ba.</td></tr>
+          <tr><td>31</td><td>Gacha cổ vật thứ hai.</td></tr>
+          <tr><td>61</td><td>Gacha cổ vật thứ ba.</td></tr>
           <tr><td>84</td><td>Raid cuối mùa, có độ khó Abyss.</td></tr>
         </tbody>
       </table>
@@ -180,7 +180,7 @@ export default function Page() {
         <li><strong>Đẩy Gameplay Rating</strong>: hạng dungeon hằng ngày tốt nhất, tầng Fantasia Ascent, hạng Arena, Nexus và độ khám phá bản đồ đều được tính. SSS cần <strong>27.200</strong> điểm, thưởng 80 Stellatie, 800 Rare Auroral Badge, 80 Bond Trinket và 1.200 Fatum Sigil.</li>
         <li>Khám phá <strong>100% bản đồ mùa</strong>: tới 3.000 điểm Gameplay, cộng thêm thưởng giảm dần mỗi ngày trễ hạn.</li>
         <li>F2P: chỉ tiêu <Tip>Dawnium</Tip> vào <strong>lượt dungeon trước, rồi tới quyên góp Guild</strong>, phần còn lại để dành cho mùa mới.</li>
-        <li>Người nạp: tiêu vào thứ <strong>giữ lại qua mùa</strong> (relic, rồi Fantomon, rồi skill). Gói Season Level mua vào cuối mùa cho ít giá trị nhất.</li>
+        <li>Người nạp: tiêu vào thứ <strong>giữ lại qua mùa</strong> (cổ vật, rồi Fantomon, rồi skill). Gói Season Level mua vào cuối mùa cho ít giá trị nhất.</li>
         <li><strong>Không mua Battle Pass hay Monthly Pass</strong> trong những ngày cuối: chỉ mua đầu mùa mới đủ giá trị.</li>
         <li>Hoàn thành <strong>Season Trial</strong> và huy hiệu mùa.</li>
         <li>Chọn trang bị Mythic trở lên muốn giữ dòng phụ và để dành <strong>Divinecraft Stone</strong>: 300 cho 1 dòng, 1.200 cho 2 dòng, 3.200 cho 3 dòng, 8.000 cho 4 dòng.</li>
@@ -190,7 +190,7 @@ export default function Page() {
         <li><strong>Mặc bộ đồ mùa tốt nhất và giữ nguyên</strong>. Gear Rating (D đến SSS) tính theo bộ đang mặc lúc hết mùa, cho tới <strong>+5% HP, ATK, DEF, SPD</strong> và <strong>+2% DMG RES, DMG Boost</strong>.</li>
         <li><strong>Bán mảnh trang bị</strong> ở Trading House: hết mùa là không đăng bán được nữa.</li>
         <li>Nhận hết <strong>Reward Retrieval</strong> (Akane) và các level Battle Pass đã đạt.</li>
-        <li>Relic hay Fantomon nào sắp lên sao thì làm nốt: sao được giữ lại.</li>
+        <li>Cổ vật hay Fantomon nào sắp lên sao thì làm nốt: sao được giữ lại.</li>
         <li>Tiêu hết tiền sự kiện của các sự kiện kết thúc cùng mùa.</li>
       </ul>
       <h3 id="last-36h">36 giờ cuối</h3>
@@ -205,11 +205,11 @@ export default function Page() {
         <li><strong>Tiêu hết Primostar</strong> vào Astral Pact.</li>
         <li>Thắp tượng mới, nhận EXP Giường, đẩy level hết mức <strong>trước khi</strong> dùng Speed-Up.</li>
         <li>Giờ mới mua Monthly Pass và Battle Pass mới.</li>
-        <li>Quay relic trong ngày.</li>
+        <li>Quay cổ vật trong ngày.</li>
         <li>Chỉ dùng Speed-Up để chạm mốc mở khoá (tier class mới, Fantomon Adult).</li>
         <li><strong>Tái chế gem mùa cũ</strong> thành Rolla và chuyển các dòng phụ đã giữ sang trang bị mới.</li>
         <li>Dùng 6 lượt dungeon đã để dành.</li>
-        <li>Giữ lại một ít Auroral Badge: relic gacha thứ hai mở khoảng ngày 31, thứ ba khoảng ngày 61.</li>
+        <li>Giữ lại một ít Auroral Badge: gacha cổ vật thứ hai mở khoảng ngày 31, thứ ba khoảng ngày 61.</li>
       </ol>
 
     </>

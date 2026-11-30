@@ -13,7 +13,7 @@ export const meta = {
 export default function Page() {
   return (
     <>
-      <p><Tip>Destiny Fruit</Tip> là vật phẩm quan trọng, dùng để nhận tài nguyên ngẫu nhiên và hoàn thành các bộ relic để tăng chỉ số.</p>
+      <p><Tip>Destiny Fruit</Tip> là vật phẩm quan trọng, dùng để nhận tài nguyên ngẫu nhiên và hoàn thành các bộ cổ vật để tăng chỉ số.</p>
       <p>Bạn có thể dùng quả ở bất kỳ đâu trong otherworld (bản đồ khám phá), mỗi quả sẽ cho một tài nguyên hoặc một sự kiện gặp gỡ ngẫu nhiên.</p>
       <p><strong>Các sự kiện này có thể giúp tăng lực chiến rất nhiều</strong>, vì <Tip>Mysterious Merchant</Tip> có thể bán Fantomon, skill và nguyên liệu rất tốt để đổi lấy <Tip>Dawnium</Tip>.</p>
       <p><Img src="guides/destiny-exploration.webp" alt="sword x staff destiny exploration" /></p>
@@ -29,19 +29,19 @@ export default function Page() {
       <h2 id="when-to-use-them">Khi nào nên dùng</h2>
       <p>Theo mình có hai cách dùng <Tip>Destiny Fruit</Tip>:</p>
       <ol>
-        <li><strong>Có tới đâu dùng tới đó</strong>. Chủ yếu tập trung hoàn thành các bộ relic Rare và Epic</li>
+        <li><strong>Có tới đâu dùng tới đó</strong>. Chủ yếu tập trung hoàn thành các bộ cổ vật Rare và Epic</li>
         <li><strong>Chỉ dùng đủ cho nhiệm vụ, phần còn lại để dành</strong>. Các sự kiện như Lucky Bingo có nhiệm vụ yêu cầu tiêu khoảng 200 <Tip>Destiny Fruit</Tip> (xem bên dưới)</li>
       </ol>
       <p>Cách thứ hai phù hợp cho cả F2P lẫn người nạp ít, vì mua nhiều quả như vậy rất tốn.</p>
 
       <hr />
 
-      <h2 id="finding-relic-set-locations">Tìm nơi rơi bộ relic</h2>
-      <p>Như đã nói ở trên, <Tip>Destiny Fruit</Tip> có tỉ lệ ra relic ở mọi độ hiếm, nên mọi người thường dùng chúng để hoàn thành cả bộ Rare và Epic.</p>
-      <Alert type="blue" title="Mỗi khu vực trên bản đồ rơi ra relic khác nhau">
-        <p>Chỉ cần vào bộ sưu tập và bấm vào relic bạn còn thiếu, <strong>game sẽ chỉ bạn cần đi đâu</strong>.</p>
+      <h2 id="finding-relic-set-locations">Tìm nơi rơi bộ cổ vật</h2>
+      <p>Như đã nói ở trên, <Tip>Destiny Fruit</Tip> có tỉ lệ ra cổ vật ở mọi độ hiếm, nên mọi người thường dùng chúng để hoàn thành cả bộ Rare và Epic.</p>
+      <Alert type="blue" title="Mỗi khu vực trên bản đồ rơi ra cổ vật khác nhau">
+        <p>Chỉ cần vào bộ sưu tập và bấm vào cổ vật bạn còn thiếu, <strong>game sẽ chỉ bạn cần đi đâu</strong>.</p>
       </Alert>
-      <p><Img src="guides/relic-source.webp" alt="sword x staff relic sources" /></p>
+      <p><Img src="guides/relic-source.webp" alt="sword x staff nơi rơi cổ vật" /></p>
 
       <hr />
 
@@ -55,7 +55,7 @@ export default function Page() {
       <ul>
         <li>Trong các nhiệm vụ đó thường có nhiệm vụ <strong>tiêu Destiny Fruit</strong> theo nhiều mốc, cộng dồn khoảng 200 đến 300 quả. Đây là lý do chính để dành quả.</li>
         <li>Quả chỉ được tính khi tiêu lúc sự kiện đang chạy, nên <strong>đừng tiêu sạch quả ngay trước khi sự kiện mở</strong>.</li>
-        <li>Khi sự kiện mở, hãy tiêu quả ở khu vực rơi relic bạn còn thiếu, vừa làm nhiệm vụ Bingo vừa hoàn thành bộ relic.</li>
+        <li>Khi sự kiện mở, hãy tiêu quả ở khu vực rơi cổ vật bạn còn thiếu, vừa làm nhiệm vụ Bingo vừa hoàn thành bộ cổ vật.</li>
         <li>Mốc nhiệm vụ và phần thưởng đổi theo từng đợt, nên xem bảng nhiệm vụ của sự kiện trước khi tiêu.</li>
       </ul>
     </>

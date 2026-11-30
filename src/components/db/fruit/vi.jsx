@@ -4,7 +4,7 @@ export default function Page() {
   return (
     <>
       <p>Có vẻ cơ chế của quả là: quay độ hiếm trước, sau đó phần thưởng được chọn trong nhóm của độ hiếm đó.</p>
-      <p>Phần thưởng tài nguyên được ghi chung theo độ hiếm. Loại Relic nhận được phụ thuộc vào khu vực bạn dùng <Tip>Destiny Fruit</Tip>.</p>
+      <p>Phần thưởng tài nguyên được ghi chung theo độ hiếm. Loại cổ vật nhận được phụ thuộc vào khu vực bạn dùng <Tip>Destiny Fruit</Tip>.</p>
       <Alert title="Về phần thưởng">
         <p>“Resource” là các vật phẩm cơ bản nhận được từ quả, bao gồm cả rương ở nhiều độ hiếm</p>
       </Alert>

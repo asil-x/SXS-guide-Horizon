@@ -1,10 +1,7 @@
-// Crucible of Hieromon: bảng cấp, hồ sơ Hieromon và công cụ gợi ý technique khắc chế (dữ liệu: src/lib/crucible.js).
-import { useState } from 'react';
-import { COUNTERS, HIEROMONS, LADDER } from '../../lib/crucible.js';
-import { LINES } from '../../lib/tierList.js';
+// Crucible of Hieromon: bảng cấp và hồ sơ từng Hieromon (Thánh Thú) (dữ liệu: src/lib/crucible.js).
+import { HIEROMONS, LADDER } from '../../lib/crucible.js';
 import { asset, onImgError } from '../../lib/img.js';
 import { useT } from '../../i18n/index.jsx';
-import { Build } from './index.jsx';
 
 const ELEM_COLOR = { Fire: '#f0635a', Water: '#4f9dff', Wind: '#4fd1a5', Light: '#f2c94c', Dark: '#a78bfa', Physical: '#a3a8b4' };
 const STAT = { Attack: 'ATK', Defence: 'DEF', Speed: 'SPD', MaxHp: 'HP' };
@@ -22,7 +19,7 @@ export function CrucibleLadder() {
   return (
     <div className='table-wrap'>
       <table className='data-table cr-ladder'>
-        <thead><tr><th>{t('cr.rank')}</th><th className='num'>{t('cr.tiers')}</th><th className='num'>{t('cr.level')}</th><th>Hieromon</th></tr></thead>
+        <thead><tr><th>{t('cr.rank')}</th><th className='num'>{t('cr.tiers')}</th><th className='num'>{t('cr.level')}</th><th>{t('cr.boss')}</th></tr></thead>
         <tbody>
           {LADDER.map((r) => (
             <tr key={r.name}>
@@ -71,43 +68,6 @@ export function Hieromon({ id, children }) {
           {passives.map((s) => <li key={s.n}><b>{s.n}</b> <span className='tag'>{t('cr.passive')}</span>: {s.d}</li>)}
         </ul>
       </details>
-    </div>
-  );
-}
-
-/** Chọn Hieromon + nhánh class + tier → gợi ý technique. */
-export function CrucibleCounter() {
-  const t = useT();
-  const [boss, setBoss] = useState(HIEROMONS[0].id);
-  const [line, setLine] = useState('sorcerer');
-  const [tier, setTier] = useState(4);
-  const entry = COUNTERS[line][tier];
-  const pick = entry?.by[boss] || { main: [], fill: [] };
-  const h = byId[boss];
-  return (
-    <div className='cr-tool'>
-      <div className='cr-pick bosses' role='tablist'>
-        {HIEROMONS.map((x) => (
-          <button key={x.id} type='button' role='tab' aria-selected={x.id === boss} className={x.id === boss ? 'on' : ''} onClick={() => setBoss(x.id)} style={{ '--e': ELEM_COLOR[x.weak] || ELEM_COLOR[x.atk[0]] }}>
-            <img src={asset(icon(x))} alt='' onError={onImgError} /><span>{x.name}</span>
-          </button>
-        ))}
-      </div>
-      <div className='cr-pick lines'>
-        {Object.keys(LINES).map((l) => (
-          <button key={l} type='button' className={l === line ? 'on' : ''} style={{ '--c': LINES[l].color }} onClick={() => setLine(l)}>{t('cr.line.' + l)}</button>
-        ))}
-      </div>
-      <div className='cr-pick tiers'>
-        {Object.keys(COUNTERS[line]).map((k) => (
-          <button key={k} type='button' className={+k === tier ? 'on' : ''} onClick={() => setTier(+k)} title={COUNTERS[line][k].cls}>T{k}</button>
-        ))}
-      </div>
-      <div className='cr-result'>
-        <p className='cr-why'><strong>{entry?.cls} → {h.name}:</strong> {t('cr.why.' + boss)}</p>
-        {pick.main.length + pick.fill.length > 0 ? <Build techniques={[...pick.main, ...pick.fill]} /> : <p className='muted'>{t('cr.none')}</p>}
-        {pick.fill.length > 0 && <p className='muted'>{t('cr.fill', { x: pick.fill.join(', ') })}</p>}
-      </div>
     </div>
   );
 }

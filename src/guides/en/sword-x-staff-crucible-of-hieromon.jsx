@@ -1,10 +1,10 @@
-import { Alert, CrucibleCounter, CrucibleLadder, Hieromon } from '../../components/guide';
+import { CrucibleLadder, Hieromon } from '../../components/guide';
 
 export default function Page() {
   return (
     <>
       <p>The Crucible of Hieromon is a daily boss fight. It is a <strong>damage race</strong>: your score is the total damage you deal. Each day the game opens one tier, which decides which Hieromon you face and at what level and rank.</p>
-      <p>This guide covers all 6 Hieromons from the game data: what element they attack with, what they are weak to, which mechanics to watch out for, and <strong>which techniques from your line to bring</strong> at each tier.</p>
+      <p>This guide covers all 6 Hieromons from the game data: what element they attack with, what they are weak to, which mechanics to watch out for, and how to fight each one.</p>
 
       <hr />
 
@@ -20,15 +20,6 @@ export default function Page() {
         <li><strong>They get tougher as they lose HP.</strong> The Mettle of Trial passive grants 1 stat boost stack for every 5% HP lost, up to 10 stacks. The second half of the fight is always harder than the first.</li>
         <li><strong>Reactive attacks based on damage taken.</strong> Most of them have a passive that unleashes an area attack every time they take 15% of their max HP in cumulative damage. The faster you deal damage, the more often they hit back.</li>
       </ul>
-
-      <hr />
-
-      <h2 id="counter">Technique suggestions by line and tier</h2>
-      <p>Pick a Hieromon, your class line and your tier. The list comes from that class’s own skill pool (including skills from earlier tiers of the line), ranked by weakness element, hit count and rarity.</p>
-      <CrucibleCounter />
-      <Alert title="These are mechanic-based suggestions">
-        <p>The list is filtered automatically by each Hieromon’s elements and mechanics, <strong>not a skill set proven by real scores</strong>. Keep your charms and Fantomon from your class build, swap techniques following the suggestions, then compare your scores. Prioritize skills you have ranked up high.</p>
-      </Alert>
 
       <hr />
 
