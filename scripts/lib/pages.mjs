@@ -13,14 +13,14 @@ const field = (src, key) => {
 };
 
 const CAT = { class: 'Build class', guide: 'Hướng dẫn', tool: 'Công cụ' };
-const DB_TITLE = { skills: 'Kỹ năng', fantomons: 'Fantomon', companions: 'Đồng hành', items: 'Vật phẩm', relics: 'Di vật' };
+const DB_TITLE = { skills: 'Kỹ năng', fantomons: 'Fantomon', companions: 'Đồng hành', items: 'Vật phẩm', relics: 'Cổ vật' };
 const DB_FULL = { 'destiny-fruit': { title: 'Tỉ lệ rơi Destiny Fruit', desc: 'Tỉ lệ rơi Destiny Fruit theo độ hiếm và từng loại phần thưởng.' } };
 const DB_DESC = {
   skills: 'Tra cứu skill của mọi class: mô tả, nguyên tố, độ hiếm.',
   fantomons: 'Tra cứu Fantomon: chỉ số, skill và cách nuôi.',
   companions: 'Tra cứu đồng hành: quà thích, skill theo rank.',
   items: 'Tra cứu vật phẩm và nguồn kiếm.',
-  relics: 'Tra cứu relic: chỉ số theo level và sao, bộ và nơi rơi.',
+  relics: 'Tra cứu cổ vật: chỉ số theo level và sao, bộ và nơi rơi.',
 };
 
 /** slug: tên file banner (public/og/<slug>.jpg). */
