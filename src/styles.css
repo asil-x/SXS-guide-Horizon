@@ -914,8 +914,15 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .rm-tool { margin: 1rem 0 1.4rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: 20px; background: var(--bg2); }
 .rm-start { padding: .9rem 1rem; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--gold) 7%, var(--panel)); }
 .rm-start .rm-field span { color: var(--gold2); font-weight: 700; font-size: .9rem; }
-.rm-start .input { max-width: 16rem; font-size: 1.05rem; }
-.rm-example { margin: .45rem 0 0; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+.rm-start-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-top: .35rem; }
+.rm-date { position: relative; display: inline-flex; align-items: stretch; }
+.rm-date .input { width: 9.5rem; padding: .5rem .75rem; font-size: 1.05rem; font-variant-numeric: tabular-nums; letter-spacing: .02em; border-radius: 10px 0 0 10px; }
+.rm-date.bad .input { border-color: var(--red); }
+.rm-date-btn { display: grid; place-items: center; width: 42px; border: 1px solid var(--line); border-left: 0; border-radius: 0 10px 10px 0; background: var(--panel2); color: var(--gold2); }
+.rm-date-btn:hover { background: var(--panel3); }
+.rm-date-native { position: absolute; right: 0; bottom: 0; width: 42px; height: 100%; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.rm-example { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+.rm-start .rm-actions { margin-top: .55rem; }
 .rm-field { display: flex; flex-direction: column; gap: .3rem; font-size: .8rem; color: var(--muted); min-width: 0; }
 .rm-field .input { padding: .5rem .75rem; font-size: .95rem; }
 .rm-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin: .6rem 0 0; font-size: .8rem; }
@@ -1010,7 +1017,6 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .rm-pick > p { margin: 0; padding: 0 1rem .8rem; font-size: .85rem; }
 @media (max-width: 640px) {
   .rm-tool { padding: .8rem; margin-left: -.4rem; margin-right: -.4rem; }
-  .rm-start .input { max-width: none; }
   .rm-now { padding: .85rem; }
   .rm-now-name { font-size: 1.25rem; }
   .rm-now-day b { font-size: 1.35rem; }

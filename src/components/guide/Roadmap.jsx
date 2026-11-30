@@ -10,9 +10,8 @@ import { useLang } from '../../i18n/index.jsx';
 const S = {
   vi: {
     open: 'Ngày server bắt đầu',
-    example: 'Ví dụ: server Setting Off bắt đầu ngày 04/11/2026 (ngày ra mắt bản SEA). Lịch sẽ tự tính ngày mở và ngày kết thúc của từng vùng, phó bản và sự kiện.',
+    example: 'dd/mm/yyyy · ví dụ: Setting Off bắt đầu {d}, ngày ra mắt bản SEA', pickDate: 'Chọn ngày trên lịch',
     reset: 'Về ngày ra mắt SEA', share: 'Chép link lịch này', copied: 'Đã chép link!', copyFail: 'Chép link này:',
-    defaultNote: 'Đang dùng ngày ra mắt bản SEA ({d}). Server bạn mở ngày khác thì nhập ngày đó.',
     miniTitle: 'Lịch server', miniStart: 'Server bắt đầu {d}', miniFull: 'Xem lịch đầy đủ', miniChange: 'Đổi ngày server',
     today: 'Hôm nay', season: 'Season {s}', preSeason: 'Trước Season 1', day: 'Ngày {d}',
     serverDay: 'Ngày server {d}', next: 'Sắp mở', nextKingdom: '{k} mở khoảng {date} (còn ~{n} ngày)',
@@ -37,9 +36,8 @@ const S = {
   },
   en: {
     open: 'Server start date',
-    example: 'Example: the Setting Off server started on 04/11/2026 (the SEA launch date). The calendar works out when every kingdom, dungeon and event opens and ends.',
+    example: 'dd/mm/yyyy · e.g. Setting Off started on {d}, the SEA launch date', pickDate: 'Pick a date on the calendar',
     reset: 'Back to SEA launch date', share: 'Copy link to this calendar', copied: 'Link copied!', copyFail: 'Copy this link:',
-    defaultNote: 'Using the SEA launch date ({d}). If your server opened on another day, enter that date.',
     miniTitle: 'Server calendar', miniStart: 'Server started {d}', miniFull: 'Open the full calendar', miniChange: 'Change server date',
     today: 'Today', season: 'Season {s}', preSeason: 'Before Season 1', day: 'Day {d}',
     serverDay: 'Server day {d}', next: 'Opening soon', nextKingdom: '{k} opens around {date} (~{n} days)',
@@ -214,7 +212,6 @@ export function Roadmap() {
   const [view, setView] = useState(() => { try { return new URLSearchParams(location.search).get('view') === 'cal' ? 'cal' : 'list'; } catch { return 'list'; } });
   const [copied, setCopied] = useState(false);
   const shown = (e) => !off.has(e.t);
-  const upcoming = events.filter((e) => e.date >= today && shown(e)).slice(0, 6);
   const toggle = (ty) => setOff((s) => { const n = new Set(s); if (n.has(ty)) n.delete(ty); else n.add(ty); return n; });
   const share = () => {
     const u = new URL(location.href);
@@ -230,19 +227,16 @@ export function Roadmap() {
   return (
     <div className='rm-tool'>
       <div className='rm-start'>
-        <label className='rm-field'>
-          <span>{t('open')}</span>
-          <input className='input' type='date' value={toISO(start)} onChange={(e) => ISO.test(e.target.value) && setStart(toNum(e.target.value))} />
-        </label>
-        <p className='rm-example'>{t('example')}</p>
+        <label className='rm-field' htmlFor='rm-start-date'><span>{t('open')}</span></label>
+        <div className='rm-start-row'>
+          <DateInput id='rm-start-date' value={start} onChange={setStart} t={t} F={F} />
+          <span className='rm-example'>({t('example', { d: F.full(DEFAULT_START) })})</span>
+        </div>
+        <div className='rm-actions'>
+          {start !== DEFAULT_START && <button type='button' className='rm-link' onClick={() => setStart(DEFAULT_START)}>{t('reset')}</button>}
+          <button type='button' className='rm-link' onClick={share}>{copied ? t('copied') : t('share')}</button>
+        </div>
       </div>
-      <div className='rm-actions'>
-        {start === DEFAULT_START ? <span className='muted'>{t('defaultNote', { d: F.full(DEFAULT_START) })}</span>
-          : <button type='button' className='rm-link' onClick={() => setStart(DEFAULT_START)}>{t('reset')}</button>}
-        <button type='button' className='rm-link' onClick={share}>{copied ? t('copied') : t('share')}</button>
-      </div>
-
-      <Now {...{ cur, today, start, starts, ends, upcoming, lang, t, L, F }} />
 
       <div className='rm-bar2'>
         <div className='rm-filters' role='group'>
@@ -264,6 +258,46 @@ export function Roadmap() {
         ? <Timeline {...{ events: filtered, starts, ends, cur, today, lang, t, L, F }} />
         : <Month {...{ events: filtered, today, lang, t, L, F }} />}
     </div>
+  );
+}
+
+/** dd/mm/yyyy → số ngày, hoặc null nếu không phải ngày hợp lệ. */
+function parseDMY(s) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
+  if (!m) return null;
+  const [d, mo, y] = [+m[1], +m[2], +m[3]];
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (y < 2000 || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return Math.round(dt.getTime() / DAY);
+}
+
+/** Ô nhập ngày luôn theo dạng dd/mm/yyyy (ô date của trình duyệt đổi định dạng theo máy), kèm nút mở lịch chọn ngày. */
+function DateInput({ id, value, onChange, t, F }) {
+  const [text, setText] = useState(() => F.full(value));
+  const [bad, setBad] = useState(false);
+  useEffect(() => { setText(F.full(value)); setBad(false); }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  const type = (raw) => {
+    // chỉ giữ số, tự chèn dấu / sau ngày và tháng
+    const dg = raw.replace(/\D/g, '').slice(0, 8);
+    const s = dg.length > 4 ? dg.slice(0, 2) + '/' + dg.slice(2, 4) + '/' + dg.slice(4) : dg.length > 2 ? dg.slice(0, 2) + '/' + dg.slice(2) : dg;
+    setText(s);
+    const n = parseDMY(s);
+    setBad(s.length === 10 && n == null);
+    if (n != null && n !== value) onChange(n);
+  };
+  const pick = (e) => {
+    const p = e.currentTarget.parentElement.querySelector('input[type=date]');
+    try { p.showPicker(); } catch { p.focus(); p.click(); }
+  };
+  return (
+    <span className={'rm-date' + (bad ? ' bad' : '')}>
+      <input id={id} className='input' type='text' inputMode='numeric' autoComplete='off' placeholder='dd/mm/yyyy' maxLength={10}
+        value={text} aria-invalid={bad} onChange={(e) => type(e.target.value)} onBlur={() => { if (parseDMY(text) == null) { setText(F.full(value)); setBad(false); } }} />
+      <button type='button' className='rm-date-btn' onClick={pick} aria-label={t('pickDate')} title={t('pickDate')}>
+        <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' strokeWidth='1.8' aria-hidden='true'><rect x='3' y='5' width='18' height='16' rx='2' /><path d='M3 10h18M8 3v4M16 3v4' /></svg>
+      </button>
+      <input type='date' tabIndex={-1} aria-hidden='true' className='rm-date-native' value={toISO(value)} onChange={(e) => ISO.test(e.target.value) && onChange(toNum(e.target.value))} />
+    </span>
   );
 }
 
