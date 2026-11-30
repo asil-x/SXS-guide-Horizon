@@ -338,3 +338,4 @@ export { GthSchedule } from './GthSchedule.jsx';
 export { PrimostarCalc } from './PrimostarCalc.jsx';
 export { ExpCalc } from './ExpCalc.jsx';
 export { CompanionTable } from './CompanionTable.jsx';
+export { Roadmap, RoadmapTable } from './Roadmap.jsx';
