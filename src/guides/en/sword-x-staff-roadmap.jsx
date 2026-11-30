@@ -11,7 +11,8 @@ export default function Page() {
       <Alert type="blue" title="How days are counted">
         <p>Day 1 is the day the kingdom opens on your server. Each daily reset adds a day, so Day 14 comes 13 resets later.</p>
         <p>While <strong>Nexus Surge</strong> runs on your server, each day counts twice toward the newest kingdom’s timers, so milestones can come early.</p>
-        <p>From Aethyris on, kingdoms on global servers usually last <strong>longer</strong> than the game’s list says (about 109–115 days instead of 101), and server merges also move the day you reach a new kingdom. Dates in kingdoms that have not opened yet are <strong>estimates</strong> (marked ≈). When your server reaches a new kingdom, set the kingdom and day above again for accurate dates.</p>
+        <p>From Aethyris on, kingdoms on global servers usually last <strong>longer</strong> than the game’s list says (about 109–115 days instead of 101), and server merges also move the day you reach a new kingdom. Dates in kingdoms that have not opened yet are <strong>estimates</strong> (marked ≈). If your server reaches a new kingdom a few days earlier or later than shown, move the server start date by the same number of days.</p>
+        <p><strong>"Ends"</strong> means: a kingdom ends when the next one opens; a season map ends with the season; a dungeon or relic pool stops being the <strong>newest</strong> when the next one arrives (older dungeons stay playable). Class Ascension, Fantomons and level unlocks are <strong>permanent</strong>.</p>
       </Alert>
 
       <h2 id="thang-chuc">Class Ascension requirements</h2>

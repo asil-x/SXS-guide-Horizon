@@ -22,7 +22,8 @@ export default function Page() {
       <Alert type="blue" title="Cách đếm ngày">
         <p>Ngày 1 là ngày vùng mở trên server. Mỗi lần reset hằng ngày tính thêm 1 ngày, nên ngày 14 đến sau 13 lần reset.</p>
         <p>Khi <strong>Nexus Surge</strong> chạy trên server, mỗi ngày được tính gấp đôi cho các mốc của vùng mới nhất, nên mốc có thể đến sớm hơn lịch.</p>
-        <p>Từ Aethyris trở đi, mỗi vùng trên server global thường kéo dài <strong>lâu hơn</strong> số ngày trong danh sách của game (khoảng 109–115 ngày thay vì 101), và gộp server cũng làm thay đổi ngày sang vùng mới. Vì vậy ngày của các vùng chưa mở chỉ là <strong>dự kiến</strong> (dấu ≈). Khi server sang vùng mới, hãy chọn lại vùng và ngày ở ô phía trên để lịch chính xác hơn.</p>
+        <p>Từ Aethyris trở đi, mỗi vùng trên server global thường kéo dài <strong>lâu hơn</strong> số ngày trong danh sách của game (khoảng 109–115 ngày thay vì 101), và gộp server cũng làm thay đổi ngày sang vùng mới. Vì vậy ngày của các vùng chưa mở chỉ là <strong>dự kiến</strong> (dấu ≈). Nếu server bạn sang vùng mới sớm hoặc muộn hơn lịch vài ngày, hãy lùi hoặc tiến ngày server bắt đầu đúng chừng ấy ngày.</p>
+        <p><strong>"Kết thúc"</strong> nghĩa là: vùng kết thúc khi vùng sau mở; bản đồ mùa kết thúc khi hết mùa; phó bản và gacha cổ vật hết là nội dung <strong>mới nhất</strong> khi cái kế tiếp ra (phó bản cũ vẫn vào được). Thăng chức, Fantomon và các tính năng mở theo level là <strong>vĩnh viễn</strong>.</p>
       </Alert>
 
       <h2 id="thang-chuc">Điều kiện thăng chức</h2>

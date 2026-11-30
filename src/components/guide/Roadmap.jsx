@@ -1,85 +1,133 @@
 // Lộ trình / lịch mở khoá nội dung theo server của người xem (dữ liệu: src/lib/roadmap.js).
-// Người xem chọn vùng server đang ở + hôm nay là ngày thứ mấy của vùng, mọi mốc được quy ra ngày thật.
-// Lựa chọn được nhớ trong trình duyệt và chia sẻ được qua link (?rk=<vùng>&rd=<ngày vùng mở>).
+// Người xem nhập ngày server bắt đầu (ngày 1 của Verdantglade), mọi mốc được quy ra ngày thật,
+// kèm số ngày nữa thì mở và số ngày nữa thì kết thúc.
+// Lựa chọn được nhớ trong trình duyệt và chia sẻ được qua link (?start=YYYY-MM-DD).
 import { useEffect, useMemo, useState } from 'react';
-import { DIFFS, GLOBAL_LAUNCH, KINGDOMS, TYPES } from '../../lib/roadmap.js';
+import { DIFFS, GLOBAL_LAUNCH, KINGDOMS, LAST_KINGDOM_DAYS, TYPES } from '../../lib/roadmap.js';
 import { useLang } from '../../i18n/index.jsx';
 
 const S = {
   vi: {
-    where: 'Server đang ở vùng', dayOf: 'Hôm nay là ngày thứ', open: 'Ngày server bắt đầu',
-    example: 'Ví dụ: server Setting Off bắt đầu ngày 04/11/2026. Lịch sẽ tự tính ngày mở của từng vùng, phó bản và sự kiện.',
-    or: 'hoặc nhập theo vùng server đang ở',
-    reset: 'Về mặc định', share: 'Chép link lịch này', copied: 'Đã chép link!',
-    defaultNote: 'Mặc định theo ngày ra mắt bản global ({d}). Hãy chỉnh theo server của bạn để ngày chính xác hơn.',
-    today: 'Hôm nay', season: 'Season {s}', preSeason: 'Trước Season 1', day: 'Ngày {d}', dayOfLen: 'Ngày {d} / ~{l}',
-    serverDay: 'Ngày server {d}', next: 'Sắp tới', nextKingdom: '{k} mở khoảng {date} (còn ~{n} ngày)',
-    inDays: 'còn {n} ngày', tomorrow: 'ngày mai', ago: '{n} ngày trước', nothing: 'Không có mốc nào sắp tới với bộ lọc này.',
+    open: 'Ngày server bắt đầu',
+    example: 'Ví dụ: server Setting Off bắt đầu ngày 04/11/2026. Lịch sẽ tự tính ngày mở và ngày kết thúc của từng vùng, phó bản và sự kiện.',
+    reset: 'Về mặc định', share: 'Chép link lịch này', copied: 'Đã chép link!', copyFail: 'Chép link này:',
+    defaultNote: 'Đang dùng ngày ra mắt bản global ({d}). Hãy nhập ngày server của bạn để lịch chính xác.',
+    today: 'Hôm nay', season: 'Season {s}', preSeason: 'Trước Season 1', day: 'Ngày {d}',
+    serverDay: 'Ngày server {d}', next: 'Sắp mở', nextKingdom: '{k} mở khoảng {date} (còn ~{n} ngày)',
+    notOpen: 'Server chưa mở', notOpenIn: 'Server mở sau {n} ngày ({date})',
+    nothing: 'Không có mốc nào sắp mở với bộ lọc này.',
     list: 'Dòng thời gian', cal: 'Lịch tháng', all: 'Tất cả', approx: 'Ngày dự kiến: độ dài vùng trên server có thể khác.',
-    opens: 'Mở {date}', lasts: 'kéo dài ~{n} ngày', merge: 'Gộp server', unlock: 'Vật phẩm mở vùng', drop: 'Đồ đỏ x{x}',
-    lv: 'Lv.{l}', noPower: 'không cần Power', prev: 'Tháng trước', nextM: 'Tháng sau', thisMonth: 'Tháng này',
+    opens: 'Mở {date}', lasts: 'kéo dài {n} ngày', merge: 'Gộp server', unlock: 'Vật phẩm mở vùng', drop: 'Đồ đỏ x{x}',
+    lv: 'Lv.{l}', noPower: 'Không cần Power', prev: 'Tháng trước', nextM: 'Tháng sau', thisMonth: 'Tháng này',
     empty: 'Không có mốc nào trong ngày này.', future: 'Chưa có ở bản global',
+    // trạng thái
+    openToday: 'Mở hôm nay', openTomorrow: 'Mở ngày mai', openIn: 'Mở sau {n} ngày', openSince: 'Đang mở',
+    endIn: 'kết thúc sau {n} ngày ({date})', endToday: 'kết thúc hôm nay', ended: 'Đã kết thúc {date}',
+    forever: 'mở vĩnh viễn', opened: 'Đã mở {date}',
+    why: {
+      region: 'Vùng kết thúc khi {x} mở.',
+      map: 'Bản đồ mùa kết thúc khi hết mùa ({x} mở).',
+      dungeon: 'Hết là phó bản mới nhất khi {x} mở (vẫn vào được).',
+      gacha: 'Hết là bể cổ vật mới nhất khi {x} mở.',
+      last: 'vùng sau',
+    },
     week: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
   },
   en: {
-    where: 'Your server is in', dayOf: 'Today is day', open: 'Server start date',
-    example: 'Example: the Setting Off server started on 04/11/2026. The calendar works out when every kingdom, dungeon and event opens.',
-    or: 'or set it by the kingdom your server is in',
-    reset: 'Reset', share: 'Copy link to this calendar', copied: 'Link copied!',
-    defaultNote: 'Defaults to the global launch date ({d}). Set your own server for accurate dates.',
-    today: 'Today', season: 'Season {s}', preSeason: 'Before Season 1', day: 'Day {d}', dayOfLen: 'Day {d} / ~{l}',
-    serverDay: 'Server day {d}', next: 'Coming up', nextKingdom: '{k} opens around {date} (~{n} days)',
-    inDays: 'in {n} days', tomorrow: 'tomorrow', ago: '{n} days ago', nothing: 'Nothing coming up with these filters.',
+    open: 'Server start date',
+    example: 'Example: the Setting Off server started on 04/11/2026. The calendar works out when every kingdom, dungeon and event opens and ends.',
+    reset: 'Reset', share: 'Copy link to this calendar', copied: 'Link copied!', copyFail: 'Copy this link:',
+    defaultNote: 'Using the global launch date ({d}). Enter your server’s start date for an accurate calendar.',
+    today: 'Today', season: 'Season {s}', preSeason: 'Before Season 1', day: 'Day {d}',
+    serverDay: 'Server day {d}', next: 'Opening soon', nextKingdom: '{k} opens around {date} (~{n} days)',
+    notOpen: 'Server not open yet', notOpenIn: 'Server opens in {n} days ({date})',
+    nothing: 'Nothing opening soon with these filters.',
     list: 'Timeline', cal: 'Month', all: 'All', approx: 'Estimated date: kingdom lengths can differ on your server.',
-    opens: 'Opens {date}', lasts: 'lasts ~{n} days', merge: 'Server merge', unlock: 'Kingdom unlock items', drop: 'Red drops x{x}',
-    lv: 'Lv.{l}', noPower: 'no Power needed', prev: 'Previous month', nextM: 'Next month', thisMonth: 'This month',
+    opens: 'Opens {date}', lasts: 'lasts {n} days', merge: 'Server merge', unlock: 'Kingdom unlock items', drop: 'Red drops x{x}',
+    lv: 'Lv.{l}', noPower: 'No Power needed', prev: 'Previous month', nextM: 'Next month', thisMonth: 'This month',
     empty: 'Nothing on this day.', future: 'Not on global yet',
+    openToday: 'Opens today', openTomorrow: 'Opens tomorrow', openIn: 'Opens in {n} days', openSince: 'Open now',
+    endIn: 'ends in {n} days ({date})', endToday: 'ends today', ended: 'Ended {date}',
+    forever: 'permanent', opened: 'Opened {date}',
+    why: {
+      region: 'The kingdom ends when {x} opens.',
+      map: 'The season map ends with the season ({x} opens).',
+      dungeon: 'Stops being the newest dungeon when {x} opens (still playable).',
+      gacha: 'Stops being the newest relic pool when {x} opens.',
+      last: 'the next kingdom',
+    },
     week: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
   },
 };
 
 const DAY = 864e5;
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const toNum = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / DAY); };
 const toISO = (n) => new Date(n * DAY).toISOString().slice(0, 10);
 const todayNum = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); };
 const utc = (n) => new Date(n * DAY);
 const fmtP = (n) => (n >= 1e9 ? +(n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? +(n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? +(n / 1e3).toFixed(1) + 'K' : String(n));
 const KEY = 'sxs.roadmap';
-const DEFAULT = { k: 0, date: toNum(GLOBAL_LAUNCH) };
+const DEFAULT_START = toNum(GLOBAL_LAUNCH);
+const label = (o, lang) => o[lang] ?? o.en;
+const base = (n) => n.replace(/: Abyss$/, '');
 
-function loadAnchor() {
+/** Ngày server bắt đầu: link chia sẻ > lựa chọn đã lưu > ngày ra mắt global. Đọc được cả dạng cũ (vùng + ngày vùng mở). */
+function loadStart() {
+  const fromAnchor = (k, date) => date - (KINGDOMS[k].day - 1);
   try {
     const q = new URLSearchParams(location.search);
+    if (ISO.test(q.get('start') || '')) return toNum(q.get('start'));
     const k = KINGDOMS.findIndex((x) => x.id === q.get('rk'));
-    if (k >= 0 && /^\d{4}-\d{2}-\d{2}$/.test(q.get('rd') || '')) return { k, date: toNum(q.get('rd')) };
+    if (k >= 0 && ISO.test(q.get('rd') || '')) return fromAnchor(k, toNum(q.get('rd')));
   } catch {}
   try {
     const v = JSON.parse(localStorage.getItem(KEY));
-    if (v && KINGDOMS[v.k] && Number.isFinite(v.date)) return v;
+    if (Number.isFinite(v?.start)) return v.start;
+    if (v && KINGDOMS[v.k] && Number.isFinite(v.date)) return fromAnchor(v.k, v.date);
   } catch {}
-  return DEFAULT;
+  return DEFAULT_START;
 }
 
-/** Dùng chung cho cả trang: điểm neo (vùng + ngày vùng đó mở) và mọi mốc đã quy ra ngày. */
+/** Ngày bắt đầu, ngày mở từng vùng và mọi mốc đã quy ra ngày (kèm ngày kết thúc nếu có). */
 function useRoadmap() {
-  const [anchor, setAnchorState] = useState(loadAnchor);
-  const setAnchor = (a) => {
-    setAnchorState(a);
-    try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {}
+  const [start, setStartState] = useState(loadStart);
+  const setStart = (n) => {
+    setStartState(n);
+    try { localStorage.setItem(KEY, JSON.stringify({ start: n })); } catch {}
+    // bỏ ?start / ?rk / ?rd khỏi địa chỉ để lựa chọn mới không bị link cũ ghi đè khi tải lại
+    try {
+      const u = new URL(location.href);
+      ['start', 'rk', 'rd'].forEach((p) => u.searchParams.delete(p));
+      history.replaceState(history.state, '', u);
+    } catch {}
   };
   const today = todayNum();
-  const starts = KINGDOMS.map((k) => anchor.date + k.day - KINGDOMS[anchor.k].day);
-  let cur = 0;
+  const starts = KINGDOMS.map((k) => start + k.day - 1);
+  const ends = starts.map((s, i) => starts[i + 1] ?? s + LAST_KINGDOM_DAYS);
+  let cur = -1; // -1: server chưa mở
   starts.forEach((s, i) => { if (s <= today) cur = i; });
-  const events = useMemo(() => KINGDOMS.flatMap((k, ki) => [
-    { t: 'region', d: 1, n: k.name, season: k.season },
-    ...k.events,
-  ].map((e, j) => {
-    const date = starts[ki] + e.d - 1;
-    // Ngày của vùng chưa mở chỉ là dự kiến: độ dài vùng trên từng server khác nhau.
-    return { ...e, key: k.id + '-' + j, ki, k, date, sday: date - starts[0] + 1, approx: ki > Math.max(cur, anchor.k) };
-  })).sort((a, b) => a.date - b.date || a.ki - b.ki), [anchor.k, anchor.date, today, cur]); // eslint-disable-line react-hooks/exhaustive-deps
-  return { anchor, setAnchor, today, starts, cur, events };
+
+  const events = useMemo(() => KINGDOMS.flatMap((k, ki) => {
+    const list = [{ t: 'region', d: 1, n: k.name, season: k.season }, ...k.events];
+    const next = KINGDOMS[ki + 1];
+    return list.map((e, j) => {
+      const date = starts[ki] + e.d - 1;
+      let until = null;
+      let after = null; // nội dung thay thế khi kết thúc
+      if (e.t === 'region' || e.t === 'map') {
+        until = ends[ki];
+        after = next?.name ?? null;
+      } else if (e.t === 'dungeon' || e.t === 'gacha') {
+        const nx = list.find((x) => x.t === e.t && x.d > e.d && base(x.n) !== base(e.n));
+        until = nx ? starts[ki] + nx.d - 1 : ends[ki];
+        after = nx ? nx.n : next?.name ?? null;
+      }
+      // Ngày của vùng chưa mở chỉ là dự kiến: độ dài vùng trên từng server khác nhau.
+      return { ...e, key: k.id + '-' + j, ki, k, date, until, after, approx: ki > Math.max(cur, 0) };
+    });
+  }).sort((a, b) => a.date - b.date || a.ki - b.ki), [start, today, cur]); // eslint-disable-line react-hooks/exhaustive-deps
+  return { start, setStart, today, starts, ends, cur, events };
 }
 
 function useTr() {
@@ -90,40 +138,59 @@ function useTr() {
 }
 
 function useDate(lang) {
-  const loc = lang === 'vi' ? 'vi-VN' : 'en-GB';
-  const wd = new Intl.DateTimeFormat(loc, { weekday: 'short', timeZone: 'UTC' });
-  const month = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const p2 = (x) => String(x).padStart(2, '0');
-  const short = (n) => { const d = utc(n); return p2(d.getUTCDate()) + '/' + p2(d.getUTCMonth() + 1); };
-  const full = (n) => short(n) + '/' + utc(n).getUTCFullYear();
-  return { long: (n) => wd.format(utc(n)) + ', ' + full(n), short, full, wd: (n) => wd.format(utc(n)), month: (n) => month.format(utc(n)) };
+  return useMemo(() => {
+    const loc = lang === 'vi' ? 'vi-VN' : 'en-GB';
+    const wd = new Intl.DateTimeFormat(loc, { weekday: 'short', timeZone: 'UTC' });
+    const month = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const p2 = (x) => String(x).padStart(2, '0');
+    const short = (n) => { const d = utc(n); return p2(d.getUTCDate()) + '/' + p2(d.getUTCMonth() + 1); };
+    const full = (n) => short(n) + '/' + utc(n).getUTCFullYear();
+    return { long: (n) => wd.format(utc(n)) + ', ' + full(n), short, full, wd: (n) => wd.format(utc(n)), month: (n) => month.format(utc(n)) };
+  }, [lang]);
 }
 
-const label = (o, lang) => o[lang] ?? o.en;
+/** Trạng thái một mốc so với hôm nay: [dòng mở, dòng kết thúc, lớp CSS, chú thích]. */
+function status(e, today, t, L, F) {
+  const ap = e.approx ? '≈ ' : '';
+  const dOpen = e.date - today;
+  const why = e.until != null && L.why[e.t] ? L.why[e.t].replace('{x}', e.after ?? L.why.last) : undefined;
+  if (e.until != null && e.until <= today) return [t('ended', { date: F.short(e.until) }), null, 'past', why];
+  const open = dOpen > 1 ? t('openIn', { n: dOpen }) : dOpen === 1 ? t('openTomorrow') : dOpen === 0 ? t('openToday') : null;
+  if (e.until == null) {
+    return dOpen >= 0 ? [ap + open, t('forever'), 'soon', undefined] : [t('opened', { date: F.short(e.date) }), null, 'past', undefined];
+  }
+  const dEnd = e.until - today;
+  const end = (dEnd === 0 ? t('endToday') : t('endIn', { n: dEnd, date: F.short(e.until) }));
+  return dOpen >= 0 ? [ap + open, ap + end, 'soon', why] : [t('openSince'), ap + end, 'now', why];
+}
 
-function rel(t, n) {
-  if (n === 0) return t('today');
-  if (n === 1) return t('tomorrow');
-  return n > 0 ? t('inDays', { n }) : t('ago', { n: -n });
+function When({ e, today, t, L, F }) {
+  const [a, b, , why] = status(e, today, t, L, F);
+  return (
+    <div className='rm-rel' title={[e.approx ? t('approx') : '', why || ''].filter(Boolean).join(' ') || undefined}>
+      <b>{a}</b>{b && <small>{b}</small>}
+    </div>
+  );
 }
 
 /** Một mốc: tên, loại, Power từng độ khó, level, hệ số đồ đỏ, ghi chú. */
 function EventBody({ e, lang, t }) {
   const ty = TYPES[e.t];
+  const hasMeta = e.p || e.lv || e.x || e.req || e.note || (e.t === 'region' && (e.season > 0 || e.k.future));
   return (
     <div className='rm-body'>
       <div className='rm-title'>
         <span className='rm-type' style={{ '--c': ty.color }}>{label(ty, lang)}</span>
-        <b>{e.t === 'region' ? e.n : e.n}</b>
+        <b>{e.n}</b>
         {lang === 'vi' && e.vi && <span className='muted'> · {e.vi}</span>}
       </div>
-      {(e.p || e.lv || e.x || e.req || e.note || (e.t === 'region' && e.season)) && (
+      {hasMeta && (
         <div className='rm-meta'>
           {e.t === 'region' && e.season > 0 && <span className='rm-tag gold'>{t('season', { s: e.season })} · {e.k.sname}</span>}
           {e.t === 'region' && e.k.future && <span className='rm-tag'>{t('future')}</span>}
           {e.lv && <span className='rm-tag'>{t('lv', { l: e.lv })}</span>}
-          {e.p && e.p.map((v, i) => (v === null || v === undefined ? null : (
-            <span key={i} className={'rm-pow d' + i}>{label(DIFFS[i], lang)} <b>{v ? fmtP(v) : '—'}</b></span>
+          {e.p && e.p.map((v, i) => (v == null ? null : (
+            <span key={i} className={'rm-pow d' + i} title={v ? undefined : t('noPower')}>{label(DIFFS[i], lang)} <b>{v ? fmtP(v) : '—'}</b></span>
           )))}
           {e.x && <span className='rm-tag red'>{t('drop', { x: e.x.toFixed(1) })}</span>}
           {e.req && <span className='rm-note'>{label(e.req, lang)}</span>}
@@ -134,90 +201,44 @@ function EventBody({ e, lang, t }) {
   );
 }
 
-/** Lịch lộ trình: chọn server, tóm tắt hôm nay, lọc, xem dạng dòng thời gian hoặc lịch tháng. */
+/** Lịch lộ trình: nhập ngày server bắt đầu, tóm tắt hôm nay, lọc, xem dạng dòng thời gian hoặc lịch tháng. */
 export function Roadmap() {
   const { lang, t, L } = useTr();
   const F = useDate(lang);
-  const { anchor, setAnchor, today, starts, cur, events } = useRoadmap();
+  const { start, setStart, today, starts, ends, cur, events } = useRoadmap();
   const [off, setOff] = useState(() => new Set());
   const [view, setView] = useState(() => { try { return new URLSearchParams(location.search).get('view') === 'cal' ? 'cal' : 'list'; } catch { return 'list'; } });
   const [copied, setCopied] = useState(false);
   const shown = (e) => !off.has(e.t);
-  const dayIn = today - starts[cur] + 1;
-  const curK = KINGDOMS[cur];
-  const next = KINGDOMS[cur + 1];
-  const upcoming = events.filter((e) => e.date >= today && shown(e)).slice(0, 5);
-  const isDefault = anchor.k === DEFAULT.k && anchor.date === DEFAULT.date;
-
-  const setWhere = (k, d) => setAnchor({ k, date: today - (Math.max(1, d) - 1) });
+  const upcoming = events.filter((e) => e.date >= today && shown(e)).slice(0, 6);
   const toggle = (ty) => setOff((s) => { const n = new Set(s); if (n.has(ty)) n.delete(ty); else n.add(ty); return n; });
   const share = () => {
     const u = new URL(location.href);
-    u.searchParams.set('rk', KINGDOMS[anchor.k].id);
-    u.searchParams.set('rd', toISO(anchor.date));
-    navigator.clipboard?.writeText(u.toString()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); });
+    ['rk', 'rd', 'view'].forEach((p) => u.searchParams.delete(p));
+    u.searchParams.set('start', toISO(start));
+    const link = u.toString();
+    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1800); };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(link).then(done, () => window.prompt(t('copyFail'), link));
+    else window.prompt(t('copyFail'), link);
   };
+  const filtered = events.filter(shown);
 
   return (
     <div className='rm-tool'>
       <div className='rm-start'>
         <label className='rm-field'>
           <span>{t('open')}</span>
-          <input className='input' type='date' value={toISO(starts[0])} onChange={(e) => e.target.value && setAnchor({ k: 0, date: toNum(e.target.value) })} />
+          <input className='input' type='date' value={toISO(start)} onChange={(e) => ISO.test(e.target.value) && setStart(toNum(e.target.value))} />
         </label>
         <p className='rm-example'>{t('example')}</p>
       </div>
-      <p className='rm-or'>{t('or')}</p>
-      <div className='rm-setup'>
-        <label className='rm-field'>
-          <span>{t('where')}</span>
-          <select className='input' value={cur} onChange={(e) => setWhere(Number(e.target.value), dayIn)}>
-            {KINGDOMS.map((k, i) => <option key={k.id} value={i}>{k.name}{k.season ? ' · S' + k.season : ''}</option>)}
-          </select>
-        </label>
-        <label className='rm-field small'>
-          <span>{t('dayOf')}</span>
-          <input className='input' type='number' min='1' max='200' value={dayIn} onChange={(e) => setWhere(cur, Number(e.target.value) || 1)} />
-        </label>
-      </div>
       <div className='rm-actions'>
-        {isDefault ? <span className='muted'>{t('defaultNote', { d: F.full(DEFAULT.date) })}</span>
-          : <button type='button' className='rm-link' onClick={() => setAnchor(DEFAULT)}>{t('reset')}</button>}
+        {start === DEFAULT_START ? <span className='muted'>{t('defaultNote', { d: F.full(DEFAULT_START) })}</span>
+          : <button type='button' className='rm-link' onClick={() => setStart(DEFAULT_START)}>{t('reset')}</button>}
         <button type='button' className='rm-link' onClick={share}>{copied ? t('copied') : t('share')}</button>
       </div>
 
-      <section className='rm-now'>
-        <div className='rm-now-head'>
-          <div>
-            <small>{t('today')} · {F.long(today)}</small>
-            <div className='rm-now-name'>{curK.name}</div>
-            <span className='rm-tag gold'>{curK.season ? t('season', { s: curK.season }) + ' · ' + curK.sname : t('preSeason')}</span>
-          </div>
-          <div className='rm-now-day'>
-            <b>{t('day', { d: dayIn })}</b>
-            <small>{t('serverDay', { d: today - starts[0] + 1 })}</small>
-          </div>
-        </div>
-        {next && (
-          <>
-            <div className='rm-bar' role='progressbar' aria-valuemin={0} aria-valuemax={starts[cur + 1] - starts[cur]} aria-valuenow={dayIn}>
-              <span style={{ width: Math.min(100, (100 * dayIn) / (starts[cur + 1] - starts[cur])) + '%' }} />
-            </div>
-            <p className='muted rm-small'>{t('nextKingdom', { k: next.name, date: F.short(starts[cur + 1]), n: starts[cur + 1] - today })}</p>
-          </>
-        )}
-        <h4>{t('next')}</h4>
-        {upcoming.length ? (
-          <ul className='rm-up'>
-            {upcoming.map((e) => (
-              <li key={e.key} style={{ '--c': TYPES[e.t].color }}>
-                <span className='rm-up-when'><b>{rel(t, e.date - today)}</b><small>{F.short(e.date)}</small></span>
-                <span className='rm-up-name'>{e.n}<small>{label(TYPES[e.t], lang)}{e.ki !== cur ? ' · ' + e.k.name : ''}</small></span>
-              </li>
-            ))}
-          </ul>
-        ) : <p className='muted'>{t('nothing')}</p>}
-      </section>
+      <Now {...{ cur, today, start, starts, ends, upcoming, lang, t, L, F }} />
 
       <div className='rm-bar2'>
         <div className='rm-filters' role='group'>
@@ -228,31 +249,79 @@ export function Roadmap() {
             </button>
           ))}
         </div>
-        <div className='gth-plan rm-view' role='tablist'>
+        <div className='gth-plan rm-view' role='group'>
           {['list', 'cal'].map((v) => (
-            <button key={v} type='button' role='tab' aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => setView(v)}>{t(v)}</button>
+            <button key={v} type='button' aria-pressed={view === v} className={view === v ? 'on' : ''} onClick={() => setView(v)}>{t(v)}</button>
           ))}
         </div>
       </div>
 
       {view === 'list'
-        ? <Timeline {...{ events: events.filter(shown), starts, cur, today, lang, t, F }} />
-        : <Month {...{ events: events.filter(shown), today, lang, t, L, F }} />}
+        ? <Timeline {...{ events: filtered, starts, ends, cur, today, lang, t, L, F }} />
+        : <Month {...{ events: filtered, today, lang, t, L, F }} />}
     </div>
   );
 }
 
-function Timeline({ events, starts, cur, today, lang, t, F }) {
+/** Thẻ "Hôm nay": vùng và mùa đang ở, tiến độ vùng, các mốc sắp mở. */
+function Now({ cur, today, start, starts, ends, upcoming, lang, t, L, F }) {
+  const k = KINGDOMS[cur];
+  const dayIn = cur >= 0 ? today - starts[cur] + 1 : 0;
+  const len = cur >= 0 ? ends[cur] - starts[cur] : 0;
+  const next = KINGDOMS[cur + 1];
+  return (
+    <section className='rm-now'>
+      <div className='rm-now-head'>
+        <div>
+          <small>{t('today')} · {F.long(today)}</small>
+          <div className='rm-now-name'>{k ? k.name : t('notOpen')}</div>
+          {k ? <span className='rm-tag gold'>{k.season ? t('season', { s: k.season }) + ' · ' + k.sname : t('preSeason')}</span>
+            : <span className='rm-tag gold'>{t('notOpenIn', { n: start - today, date: F.full(start) })}</span>}
+        </div>
+        {k && (
+          <div className='rm-now-day'>
+            <b>{t('day', { d: dayIn })}</b>
+            <small>{t('serverDay', { d: today - start + 1 })}</small>
+          </div>
+        )}
+      </div>
+      {k && next && (
+        <>
+          <div className='rm-bar' role='progressbar' aria-valuemin={0} aria-valuemax={len} aria-valuenow={dayIn}>
+            <span style={{ width: Math.min(100, (100 * dayIn) / len) + '%' }} />
+          </div>
+          <p className='muted rm-small'>{t('nextKingdom', { k: next.name, date: F.short(starts[cur + 1]), n: starts[cur + 1] - today })}</p>
+        </>
+      )}
+      <h4>{t('next')}</h4>
+      {upcoming.length ? (
+        <ul className='rm-up'>
+          {upcoming.map((e) => {
+            const [a, b, , why] = status(e, today, t, L, F);
+            return (
+              <li key={e.key} style={{ '--c': TYPES[e.t].color }} title={why}>
+                <span className='rm-up-when'><b>{a}</b><small>{F.short(e.date)}</small></span>
+                <span className='rm-up-name'>{e.n}<small>{label(TYPES[e.t], lang)}{e.ki !== cur ? ' · ' + e.k.name : ''}</small>{b && <small className='rm-up-end'>{b}</small>}</span>
+              </li>
+            );
+          })}
+        </ul>
+      ) : <p className='muted'>{t('nothing')}</p>}
+    </section>
+  );
+}
+
+function Timeline({ events, starts, ends, cur, today, lang, t, L, F }) {
   return (
     <div className='rm-list'>
       {KINGDOMS.map((k, i) => {
         const list = events.filter((e) => e.ki === i);
-        const len = starts[i + 1] ? starts[i + 1] - starts[i] : null;
+        const est = i > Math.max(cur, 0);
         return (
           <details key={k.id} className={'rm-k' + (i === cur ? ' cur' : '') + (i < cur ? ' past' : '')} open={i === cur || i === cur + 1}>
             <summary>
               <span className='rm-k-name'>{k.name}<small>{k.season ? t('season', { s: k.season }) + ' · ' + k.sname : t('preSeason')}</small></span>
-              <span className='rm-k-when'>{t('opens', { date: (i > cur ? '≈ ' : '') + F.full(starts[i]) })}{len ? ' · ' + t('lasts', { n: len }) : ''}</span>
+              <span className='rm-k-when'>{t('opens', { date: (est ? '≈ ' : '') + F.full(starts[i]) })} · {(est || !starts[i + 1] ? '~' : '')}{t('lasts', { n: ends[i] - starts[i] })}</span>
             </summary>
             {(k.merge || k.unlock) && (
               <p className='rm-k-info'>
@@ -262,16 +331,16 @@ function Timeline({ events, starts, cur, today, lang, t, F }) {
             )}
             <ol className='rm-rows'>
               {list.map((e) => {
-                const dd = e.date - today;
+                const cls = status(e, today, t, L, F)[2];
                 return (
-                  <li key={e.key} className={'rm-row' + (dd < 0 ? ' past' : dd === 0 ? ' now' : '')} style={{ '--c': TYPES[e.t].color }}>
+                  <li key={e.key} className={'rm-row ' + cls} style={{ '--c': TYPES[e.t].color }}>
                     <div className='rm-when'>
                       <b>{F.short(e.date)}</b>
                       <small>{F.wd(e.date)}</small>
                       <span className='rm-dn'>{t('day', { d: e.d })}</span>
                     </div>
                     <EventBody e={e} lang={lang} t={t} />
-                    <div className='rm-rel' title={e.approx ? t('approx') : undefined}>{e.approx ? '≈ ' : ''}{rel(t, dd)}</div>
+                    <When e={e} today={today} t={t} L={L} F={F} />
                   </li>
                 );
               })}
@@ -284,11 +353,12 @@ function Timeline({ events, starts, cur, today, lang, t, F }) {
 }
 
 function Month({ events, today, lang, t, L, F }) {
-  const [m, setM] = useState(() => { const d = utc(today); return { y: d.getUTCFullYear(), m: d.getUTCMonth() }; });
+  const ym = (n) => { const d = utc(n); return { y: d.getUTCFullYear(), m: d.getUTCMonth() }; };
+  const [m, setM] = useState(() => ym(today));
   const [sel, setSel] = useState(today);
   const first = Math.round(Date.UTC(m.y, m.m, 1) / DAY);
   const last = Math.round(Date.UTC(m.y, m.m + 1, 0) / DAY);
-  const lead = (utc(first).getUTCDay() + 6) % 7;
+  const lead = (utc(first).getUTCDay() + 6) % 7; // tuần bắt đầu từ thứ Hai
   const cells = [];
   for (let n = first - lead; n <= last || cells.length % 7; n++) cells.push(n);
   const byDay = useMemo(() => {
@@ -296,7 +366,8 @@ function Month({ events, today, lang, t, L, F }) {
     for (const e of events) (map[e.date] ||= []).push(e);
     return map;
   }, [events]);
-  const move = (k) => setM(({ y, m: mm }) => { const d = new Date(Date.UTC(y, mm + k, 1)); return { y: d.getUTCFullYear(), m: d.getUTCMonth() }; });
+  const move = (k) => setM(({ y, m: mm }) => ym(Math.round(Date.UTC(y, mm + k, 1) / DAY)));
+  // Sang tháng khác: chọn sẵn hôm nay nếu nằm trong tháng, không thì ngày 1.
   useEffect(() => { if (sel < first || sel > last) setSel(first <= today && today <= last ? today : first); }, [first]); // eslint-disable-line react-hooks/exhaustive-deps
   const picked = byDay[sel] || [];
 
@@ -306,15 +377,15 @@ function Month({ events, today, lang, t, L, F }) {
         <button type='button' className='rm-nav' onClick={() => move(-1)} aria-label={t('prev')}>‹</button>
         <div className='rm-month-name'>{F.month(first)}</div>
         <button type='button' className='rm-nav' onClick={() => move(1)} aria-label={t('nextM')}>›</button>
-        <button type='button' className='rm-link' onClick={() => { const d = utc(today); setM({ y: d.getUTCFullYear(), m: d.getUTCMonth() }); setSel(today); }}>{t('thisMonth')}</button>
+        <button type='button' className='rm-link' onClick={() => { setM(ym(today)); setSel(today); }}>{t('thisMonth')}</button>
       </div>
-      <div className='rm-grid' role='grid'>
+      <div className='rm-grid'>
         {L.week.map((w) => <div key={w} className='rm-wd'>{w}</div>)}
         {cells.map((n) => {
           const list = byDay[n] || [];
           const out = n < first || n > last;
           return (
-            <button key={n} type='button' role='gridcell' aria-selected={n === sel}
+            <button key={n} type='button' aria-pressed={n === sel} aria-label={F.long(n) + (list.length ? ': ' + list.map((e) => e.n).join(', ') : '')}
               className={'rm-cell' + (out ? ' out' : '') + (n === today ? ' today' : '') + (n === sel ? ' sel' : '') + (list.length ? ' has' : '')}
               onClick={() => setSel(n)}>
               <span className='rm-num'>{utc(n).getUTCDate()}</span>
@@ -332,10 +403,10 @@ function Month({ events, today, lang, t, L, F }) {
         {picked.length ? (
           <ul className='rm-rows'>
             {picked.map((e) => (
-              <li key={e.key} className='rm-row' style={{ '--c': TYPES[e.t].color }}>
+              <li key={e.key} className={'rm-row ' + status(e, today, t, L, F)[2]} style={{ '--c': TYPES[e.t].color }}>
                 <div className='rm-when'><b>{e.k.name}</b><span className='rm-dn'>{t('day', { d: e.d })}</span></div>
                 <EventBody e={e} lang={lang} t={t} />
-                <div className='rm-rel'>{e.approx ? '≈ ' : ''}{rel(t, e.date - today)}</div>
+                <When e={e} today={today} t={t} L={L} F={F} />
               </li>
             ))}
           </ul>
@@ -363,7 +434,7 @@ const CLASSES = {
   8: 'Caelifer, Infernifer, Entropist, Omnifex',
 };
 
-/** Bảng tra cứu: điều kiện thăng chức, hoặc các mùa và độ dài vùng. */
+/** Bảng tra cứu: điều kiện thăng chức (kind="ascension"), hoặc các mùa và độ dài vùng. */
 export function RoadmapTable({ kind }) {
   const { lang } = useLang();
   const T = TT[lang] || TT.en;
