@@ -867,3 +867,45 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .topic-chips .chip { cursor: pointer; font: inherit; font-size: .85rem; }
 .quest-grid.even { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .quest-grid.even .quest { min-height: 230px; }
+
+/* Bảng Đồng hành */
+.cp-lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin-bottom: .9rem; }
+.cp-lines button { display: flex; align-items: center; gap: .55rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--muted); font-weight: 600; text-align: left; }
+.cp-lines button img { width: 30px; height: 30px; flex-shrink: 0; }
+.cp-lines button small { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cp-lines button:hover { color: var(--text); border-color: var(--line2); }
+.cp-lines button.on { color: var(--gold2); border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--panel)); }
+.cp-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .6rem; font-size: .85rem; }
+.cp-fchip { padding: .22rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font-size: .8rem; font-weight: 600; }
+.cp-fchip:hover { color: var(--text); border-color: var(--line2); }
+.cp-fchip.on { color: #10131a; border-color: var(--gold); background: var(--gold); }
+.cp-note { margin: .4rem 0 .6rem; font-size: .82rem; }
+.cp-table td { vertical-align: middle; }
+.cp-who { display: flex; align-items: center; gap: .65rem; padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
+.cp-who img { width: 46px; height: 46px; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); transition: border-color .2s, transform .2s; }
+.cp-who:hover img { border-color: var(--gold); transform: scale(1.05); }
+.cp-who span { display: flex; flex-direction: column; line-height: 1.25; }
+.cp-who small { color: var(--muted); font-size: .75rem; }
+.cp-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.cp-chip { padding: .1rem .5rem; border-radius: 6px; background: var(--bg2); color: var(--muted); font-size: .76rem; white-space: nowrap; }
+.cp-chip b { color: var(--text); font-weight: 600; }
+.cp-chip.on { background: color-mix(in srgb, var(--gold) 18%, var(--bg2)); color: var(--gold2); }
+.cp-chip.on b { color: var(--gold2); }
+.cp-gift { white-space: nowrap; color: var(--muted); }
+.cp-modal { width: 940px; }
+.cp-tags { margin-top: .2rem; }
+.cp-unlock { margin: .2rem 0 0; font-size: .8rem; }
+.cp-h { margin: 1.2rem 0 .5rem; font-size: 1.05rem; }
+.cp-stats th, .cp-stats td { white-space: nowrap; font-size: .78rem; padding: .45rem .5rem; }
+.cp-stats .key { background: color-mix(in srgb, var(--gold) 10%, transparent); color: var(--gold2); }
+.cp-stats tr.pct td:first-child { color: var(--gold2); }
+.cp-classes { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+.cp-classes button { display: flex; flex-direction: column; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); font-weight: 600; font-size: .82rem; text-align: left; }
+.cp-classes button small { font-weight: 500; font-size: .68rem; }
+.cp-classes button.on { color: var(--gold2); border-color: var(--gold); }
+.build-card.on { border-color: var(--gold); }
+.cp-desc { margin-top: .8rem; }
+@media (max-width: 640px) {
+  .cp-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cp-who img { width: 38px; height: 38px; }
+}
