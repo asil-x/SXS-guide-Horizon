@@ -17,8 +17,10 @@ const RES_ICON = {
   ore: 'tooltips/item_41300.png', fine: 'tooltips/item_41301.png', rolla: 'tooltips/Money_1.png', ess: 'tooltips/item_42200.png',
   sand: 'tooltips/item_41400.png', sandRare: 'tooltips/item_41401.png', sandEpic: 'tooltips/item_41402.png',
 };
-// Số món mặc định: trang bị luôn 5; skill 8 ô, Fantomon 4, cổ vật 20 (5 hệ x 4) chỉnh được.
-const COUNT_MAX = { skill: 8, fant: 4, relic: 20 };
+// Số món dùng cho chi phí và giới hạn: trang bị luôn 5; kỹ năng mặc định 8 ô, Fantomon 4; cổ vật là số cổ vật bạn có
+// (game cộng mọi cổ vật, không chỉ 4 món trưng bày mỗi hệ), mặc định 20.
+const COUNT_DEF = { skill: 8, fant: 4, relic: 20 };
+const COUNT_LIM = { skill: 8, fant: 4, relic: 300 };
 const num = (v) => (v === '' || v == null ? 0 : Number(v) || 0);
 
 function Cost({ cost, sysKey }) {
@@ -75,7 +77,7 @@ export function PrimostarCalc() {
 
   const S = seasonOf(D, season);
   const totals = Object.fromEntries(SYSTEMS.map((x) => [x.key, num(lv[x.key])]));
-  const count = (k) => (k === 'gear' || k === 'char' ? (k === 'gear' ? 5 : 1) : Math.max(1, num(cnt[k]) || COUNT_MAX[k]));
+  const count = (k) => (k === 'gear' || k === 'char' ? (k === 'gear' ? 5 : 1) : Math.max(1, num(cnt[k]) || COUNT_DEF[k]));
   const prevStars = num(prev);
   const res = seasonResult(D, season, totals, xpPct, prevStars);
   const toNext = Math.max(1, Math.ceil((Math.floor(res.points / S.rate + 1e-9) + 1) * S.rate - 1e-9) - res.points);
@@ -152,26 +154,49 @@ export function PrimostarCalc() {
       <section className='ps-step'>
         <h3 className='ps-h'><span>2</span>{t('ps.step2')}</h3>
         <p className='muted ps-sub'>{t('ps.step2Hint')}</p>
-        <div className='ps-systems'>
+        {/* Bố cục giống màn hình tiến độ mùa trong game: nhân vật trên cùng, trang bị / kỹ năng hai bên, Fantomon / cổ vật dưới. */}
+        <div className='ps-tree'>
           {rows.map((r) => {
             const k = r.sys.key;
             const warn = r.total > r.max ? t('ps.overMax', { m: fmt(r.max) })
               : k !== 'char' && r.total > 0 && scl < 1 ? t('ps.needScl')
                 : k !== 'char' && r.total > r.cap ? t('ps.overCap', { c: fmt(r.cap), s: scl }) : null;
             return (
-              <div key={k} className='ps-sys'>
-                <img src={asset(ICON[k])} alt='' onError={onImgError} />
-                <Field label={t('ps.sys.' + k)} hint={t('ps.sysHint.' + k, { p: r.w, f: S.floor, f2: S.floor + 2, f5: S.floor + 5, f15: S.floor + 15, rf: S.relicFloor, rf1: S.relicFloor + 1 })} value={lv[k] ?? ''} placeholder='0'
-                  onChange={(v) => setLv((x) => ({ ...x, [k]: v }))} warn={warn} />
-                {k === 'char' && <Field label={t('ps.xp')} value={xpPct} onChange={setXpPct} suffix='%' hint={t('ps.xpHint', { p: r.w })} max={100} />}
-                {COUNT_MAX[k] && (
-                  <Field label={t('ps.count.' + k)} value={cnt[k] ?? ''} placeholder={String(COUNT_MAX[k])} max={COUNT_MAX[k]}
-                    onChange={(v) => setCnt((x) => ({ ...x, [k]: v }))} hint={t('ps.countHint')} />
+              <div key={k} className={'ps-node n-' + k + (warn ? ' bad' : '')}>
+                <span className='ps-node-ico'><img src={asset(ICON[k])} alt='' onError={onImgError} /></span>
+                <label className='ps-node-name' htmlFor={'ps-in-' + k}>{t('ps.node.' + k)}</label>
+                <input id={'ps-in-' + k} className='ps-node-in' type='number' inputMode='numeric' min='0' placeholder='0' value={lv[k] ?? ''}
+                  onChange={(e) => setLv((x) => ({ ...x, [k]: e.target.value === '' ? '' : Math.max(0, Math.floor(Number(e.target.value) || 0)) }))} />
+                <span className='ps-node-pts'>{t('ps.pts', { n: fmt(res.by[k]) })}</span>
+                {k === 'char' && (
+                  <label className='ps-node-xp'>
+                    <span>+</span>
+                    <input type='number' inputMode='decimal' min='0' max='100' placeholder='0' value={xpPct}
+                      onChange={(e) => setXpPct(e.target.value === '' ? '' : Math.max(0, Math.min(100, Number(e.target.value))))} aria-label={t('ps.xp')} />
+                    <span>% {t('ps.xpShort')}</span>
+                  </label>
                 )}
+                {warn && <small className='ps-warn'>{warn}</small>}
               </div>
             );
           })}
         </div>
+        <details className='ps-help'>
+          <summary>{t('ps.helpTitle')}</summary>
+          <ul>
+            {rows.map((r) => (
+              <li key={r.sys.key}><b>{t('ps.node.' + r.sys.key)}:</b> {t('ps.sysHint.' + r.sys.key, { p: r.w, f: S.floor, f2: S.floor + 2, f5: S.floor + 5, f15: S.floor + 15, rf: S.relicFloor, rf1: S.relicFloor + 1 })}</li>
+            ))}
+            <li>{t('ps.xpHint', { p: S.w[0] })}</li>
+          </ul>
+          <p className='muted'>{t('ps.countHint')}</p>
+          <div className='ps-counts'>
+            {Object.keys(COUNT_DEF).map((k) => (
+              <Field key={k} label={t('ps.count.' + k)} value={cnt[k] ?? ''} placeholder={String(COUNT_DEF[k])} max={COUNT_LIM[k]}
+                onChange={(v) => setCnt((x) => ({ ...x, [k]: v }))} />
+            ))}
+          </div>
+        </details>
       </section>
 
       <section className='ps-step ps-result'>

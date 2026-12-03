@@ -788,6 +788,32 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .ps-pact img { width: 36px; height: 36px; object-fit: contain; }
 .ps-chip { display: inline-block; margin-left: .2rem; padding: .05rem .55rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--gold2); font-weight: 600; font-size: .8rem; }
 .ps-ok { color: var(--green); font-weight: 600; }
+/* Bước 2: 5 ô xếp như màn hình tiến độ mùa trong game */
+.ps-tree { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas: '. . c c . .' 'g g . . s s' '. f f r r .'; gap: .4rem .6rem; max-width: 640px; margin: .6rem auto .4rem; }
+.ps-node { display: flex; flex-direction: column; align-items: center; gap: .3rem; text-align: center; min-width: 0; }
+.n-char { grid-area: c; } .n-gear { grid-area: g; } .n-skill { grid-area: s; } .n-fant { grid-area: f; } .n-relic { grid-area: r; }
+.ps-node-ico { display: grid; place-items: center; width: 58px; height: 58px; margin: 10px 0 6px; border-radius: 12px; transform: rotate(45deg); background: radial-gradient(circle at 50% 45%, #fff6cf 0%, #e9d57d 55%, #b99a3e 100%); border: 2px solid #fff4c2; box-shadow: 0 0 0 3px rgba(201, 164, 92, .25), 0 6px 18px rgba(0, 0, 0, .45); }
+.ps-node-ico img { width: 40px; height: 40px; object-fit: contain; transform: rotate(-45deg); }
+.ps-node-name { font-size: .82rem; font-weight: 700; line-height: 1.25; color: var(--text); }
+.ps-node-in { width: 5.5rem; padding: .3rem .4rem; border: 1px solid var(--line2); border-radius: 10px; background: var(--bg); color: #8fe39b; font: inherit; font-size: 1.2rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.ps-node-in:focus { outline: 2px solid var(--violet); border-color: transparent; }
+.ps-node-in::placeholder { color: #8fe39b; opacity: .45; }
+.ps-node-pts { font-size: .95rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.ps-node-xp { display: flex; align-items: center; gap: .25rem; font-size: .74rem; color: var(--muted); }
+.ps-node-xp input { width: 3.4rem; padding: .15rem .3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); font: inherit; font-size: .8rem; text-align: center; }
+.ps-node.bad .ps-node-in { border-color: var(--red); }
+.ps-node .ps-warn { font-size: .72rem; line-height: 1.35; max-width: 14rem; }
+.ps-help { margin-top: .8rem; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: .85rem; }
+.ps-help summary { cursor: pointer; font-weight: 600; color: var(--gold2); }
+.ps-help ul { margin: .6rem 0; padding-left: 1.2rem; }
+.ps-help li { margin: .3rem 0; line-height: 1.5; }
+.ps-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .6rem; }
+@media (max-width: 560px) {
+  .ps-tree { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: '. c c .' 'g g s s' 'f f r r'; gap: .5rem .4rem; }
+  .ps-node-ico { width: 50px; height: 50px; }
+  .ps-node-ico img { width: 34px; height: 34px; }
+  .ps-node-name { font-size: .76rem; }
+}
 .ps-plan-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .3rem 0 .6rem; }
 .ps-plan-actions .btn[disabled] { opacity: .45; cursor: default; }
 .ps-plan-in { width: 6.5rem; padding: .4rem .6rem; font-size: .95rem; font-variant-numeric: tabular-nums; }
