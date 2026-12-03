@@ -12,7 +12,6 @@ const compact = (n) => {
   for (const [v, s] of [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']]) if (a >= v) return Number((n / v).toFixed(n / v >= 100 ? 0 : 2)) + s;
   return fmt(n);
 };
-const ICON = { char: 'tooltips/Money_61.png', gear: 'tooltips/item_41301.png', skill: 'tooltips/item_42200.png', fant: 'tooltips/item_1502.png', relic: 'treasures/treasure_61012.png' };
 const RES_ICON = {
   ore: 'tooltips/item_41300.png', fine: 'tooltips/item_41301.png', rolla: 'tooltips/Money_1.png', ess: 'tooltips/item_42200.png',
   sand: 'tooltips/item_41400.png', sandRare: 'tooltips/item_41401.png', sandEpic: 'tooltips/item_41402.png',
@@ -21,6 +20,9 @@ const RES_ICON = {
 // (game cộng mọi cổ vật, không chỉ 4 món trưng bày mỗi hệ), mặc định 20.
 const COUNT_DEF = { skill: 8, fant: 4, relic: 20 };
 const COUNT_LIM = { skill: 8, fant: 4, relic: 300 };
+// Biểu tượng gốc của màn hình tiến độ mùa và ảnh nền theo mùa (mùa chưa có ảnh dùng nền trời sao).
+const PROG = { char: 'primostar/prog-char.webp', gear: 'primostar/prog-gear.webp', skill: 'primostar/prog-skill.webp', fant: 'primostar/prog-fant.webp', relic: 'primostar/prog-relic.webp' };
+const SEASON_BG = { 1: 'primostar/bg-s1.webp', 2: 'primostar/bg-s2.png' };
 const RELIC_SLOTS = 5; // 5 ô hệ cổ vật (Lửa, Nước, Gió, Ánh sáng, Bóng tối), nâng level theo ô
 const num = (v) => (v === '' || v == null ? 0 : Number(v) || 0);
 
@@ -172,6 +174,8 @@ export function PrimostarCalc() {
         <h3 className='ps-h'><span>2</span>{t('ps.step2')}</h3>
         <p className='muted ps-sub'>{t('ps.step2Hint')}</p>
         {/* Bố cục giống màn hình tiến độ mùa trong game: nhân vật trên cùng, trang bị / kỹ năng hai bên, Fantomon / cổ vật dưới. */}
+        <div className={'ps-stage' + (SEASON_BG[season] ? ' has-bg' : '')} style={SEASON_BG[season] ? { '--stage': `url(${asset(SEASON_BG[season])})` } : undefined}>
+        <span className='ps-stage-tag'>Season {season} · {S.name}</span>
         <div className='ps-tree'>
           {rows.map((r) => {
             const k = r.sys.key;
@@ -180,7 +184,7 @@ export function PrimostarCalc() {
                 : k !== 'char' && r.total > r.cap ? t('ps.overCap', { c: fmt(r.cap), s: scl }) : null;
             return (
               <div key={k} className={'ps-node n-' + k + (warn ? ' bad' : '')}>
-                <span className='ps-node-ico'><img src={asset(ICON[k])} alt='' onError={onImgError} /></span>
+                <span className='ps-node-ico'><img src={asset(PROG[k])} alt='' onError={onImgError} /></span>
                 <label className='ps-node-name' htmlFor={'ps-in-' + k}>{t('ps.node.' + k)}</label>
                 <input id={'ps-in-' + k} className='ps-node-in' type='number' inputMode='numeric' min='0' placeholder='0' value={lv[k] ?? ''}
                   onChange={(e) => setLv((x) => ({ ...x, [k]: e.target.value === '' ? '' : Math.max(0, Math.floor(Number(e.target.value) || 0)) }))} />
@@ -197,6 +201,7 @@ export function PrimostarCalc() {
               </div>
             );
           })}
+        </div>
         </div>
         <p className='ps-fill-note'>{t('ps.fillNote')}</p>
         <details className='ps-help'>
@@ -268,72 +273,11 @@ export function PrimostarCalc() {
         )}
       </section>
 
-      <section className='ps-step'>
+      {/* Bước 4: một bảng duy nhất. Mỗi hệ: còn nâng được ngay, số level định nâng (máy điền sẵn theo kế hoạch tự chia,
+          sửa được), tổng sau khi nâng so với giới hạn, điểm thêm và tài nguyên cần. */}
+      <section className='ps-step ps-plan'>
         <h3 className='ps-h'><span>4</span>{goal > res.total ? t('ps.step4Goal', { g: fmt(goal), n: fmt(goal - res.total), p: fmt(needPts) }) : t('ps.step4')}</h3>
         {goal > 0 && goal <= res.total && <p className='ps-ok'>{t('ps.reached', { g: fmt(goal) })}</p>}
-        <div className='table-wrap'>
-          <table className='data-table ps-table'>
-            <thead>
-              <tr>
-                <th>{t('ps.col.sys')}</th>
-                <th className='num'>{t('ps.col.per')}</th>
-                <th>{t('ps.col.room')}</th>
-                <th>{t('ps.col.next')}</th>
-                {needPts > 0 && <th>{t('ps.col.goal')}</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => {
-                const k = r.sys.key;
-                // Level kế tiếp: chỉ khi còn chỗ theo giới hạn hiện tại.
-                const nextCost = r.room > 0 ? costOf(k, r.total, r.total + 1, r.n) : null;
-                let goalCell = null;
-                if (needPts > 0) {
-                  const add = Math.ceil(needPts / r.w);
-                  const end = r.total + add;
-                  if (end > r.max) {
-                    // Cả mùa cũng không đủ chỗ: chỉ nâng hệ này thì không đạt được mục tiêu.
-                    goalCell = <span className='muted'>{t('ps.tooFar', { n: fmt(add), m: fmt(r.max), r: fmt(Math.max(0, r.max - r.total)) })}</span>;
-                  } else {
-                    const scNeed = k === 'char' || end <= r.cap ? null : sclFor(D, season, k, Math.ceil(end / r.n));
-                    goalCell = (
-                      <>
-                        <b>{t('ps.plus', { n: fmt(add), to: fmt(end) })}</b>
-                        {scNeed != null && <small className='ps-warn'> {t('ps.capNote', { s: scNeed, c: scl })}</small>}
-                        <div><Cost cost={costOf(k, r.total, end, r.n)} sysKey={k} /></div>
-                      </>
-                    );
-                  }
-                }
-                return (
-                  <tr key={k}>
-                    <td><b>{name(k)}</b>{r.n > 1 && <div className='muted'>{t('ps.slots', { n: r.n })}</div>}</td>
-                    <td className='num'>+{fmt(r.w)}<div className='muted'>≈ {(r.w / S.rate).toFixed(r.w >= S.rate ? 1 : 2)} ★</div></td>
-                    <td>
-                      {r.room > 0
-                        ? <><b>+{fmt(r.room)}</b><div className='muted'>{t('ps.roomPts', { p: fmt(r.room * r.w) })}</div></>
-                        : <span className='muted'>{r.total >= r.max ? t('ps.maxed') : k !== 'char' && scl < 1 ? t('ps.needSclShort') : t('ps.atCap')}</span>}
-                    </td>
-                    <td>{nextCost ? <Cost cost={nextCost} sysKey={k} /> : <span className='muted'>—</span>}</td>
-                    {needPts > 0 && <td>{goalCell}</td>}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        {needPts > 0 && (
-          <p className={roomPts >= needPts ? 'ps-ok' : 'ps-warn-box'}>
-            {roomPts >= needPts
-              ? t('ps.roomEnough', { p: fmt(roomPts), s: fmt(Math.floor(roomPts / S.rate + 1e-9)) })
-              : t('ps.roomShort', { p: fmt(roomPts), m: fmt(needPts - roomPts), c: fmt(Math.ceil((needPts - roomPts) / S.w[0])) })}
-          </p>
-        )}
-        <p className='muted ps-note'>{t('ps.note')}</p>
-      </section>
-
-      <section className='ps-step ps-plan'>
-        <h3 className='ps-h'><span>5</span>{t('ps.step5')}</h3>
         <p className='muted ps-sub'>{needPts > 0 ? t('ps.planHint') : t('ps.planNoGoal')}</p>
         <div className='ps-plan-actions'>
           {needPts > 0 && <button type='button' className='btn' onClick={() => setPlan({})} disabled={!edited}>{t('ps.planAuto')}</button>}
@@ -342,14 +286,25 @@ export function PrimostarCalc() {
         <div className='table-wrap'>
           <table className='data-table ps-table'>
             <thead>
-              <tr><th>{t('ps.col.sys')}</th><th>{t('ps.col.add')}</th><th>{t('ps.col.newTotal')}</th><th className='num'>{t('ps.col.pts')}</th><th>{t('ps.col.cost')}</th></tr>
+              <tr>
+                <th>{t('ps.col.sys')}</th>
+                <th>{t('ps.col.add')}</th>
+                <th>{t('ps.col.newTotal')}</th>
+                <th className='num'>{t('ps.col.pts')}</th>
+                <th>{t('ps.col.cost')}</th>
+              </tr>
             </thead>
             <tbody>
               {planRows.map((r) => {
                 const k = r.sys.key;
+                // Chưa định nâng hệ này: hiện chi phí 1 level kế tiếp để tham khảo.
+                const nextCost = add[k] === 0 && r.room > 0 ? costOf(k, r.total, r.total + 1, r.n) : null;
                 return (
                   <tr key={k} className={r.problem ? 'ps-bad' : ''}>
-                    <td className='ps-pn'><b>{name(k)}</b></td>
+                    <td className='ps-pn'>
+                      <b>{name(k)}</b>
+                      <div className='muted'>{t('ps.perLevel', { p: fmt(r.w), s: (r.w / S.rate).toFixed(r.w >= S.rate ? 1 : 2) })}</div>
+                    </td>
                     <td className='ps-pi'>
                       <input className='input ps-plan-in' type='number' inputMode='numeric' min='0' aria-label={t('ps.col.add') + ' ' + name(k)}
                         value={plan[k] !== undefined ? plan[k] : auto.plan[k]}
@@ -358,10 +313,19 @@ export function PrimostarCalc() {
                     <td className='ps-pt' data-label={t('ps.col.newTotal')}>
                       {fmt(r.total)} → <b>{fmt(r.to)}</b>
                       {k !== 'char' && <div className='muted'>{t('ps.planCap', { c: fmt(r.capNew) })}</div>}
+                      <div className='muted'>
+                        {r.room > 0
+                          ? t('ps.roomLine', { n: fmt(r.room), p: fmt(r.room * r.w) })
+                          : r.total >= r.max ? t('ps.maxed') : k !== 'char' && scl < 1 ? t('ps.needSclShort') : t('ps.atCap')}
+                      </div>
                       {r.problem && <small className='ps-warn'>{r.problem}</small>}
                     </td>
                     <td className='num ps-pp' data-label={t('ps.col.pts')}>+{fmt(r.pts)}</td>
-                    <td className='ps-pc' data-label={t('ps.col.cost')}>{add[k] > 0 ? <Cost cost={r.cost} sysKey={k} /> : <span className='muted'>—</span>}</td>
+                    <td className='ps-pc' data-label={t('ps.col.cost')}>
+                      {add[k] > 0
+                        ? <Cost cost={r.cost} sysKey={k} />
+                        : nextCost ? <span className='muted ps-next'>{t('ps.nextOne')}: <Cost cost={nextCost} sysKey={k} /></span> : <span className='muted'>—</span>}
+                    </td>
                   </tr>
                 );
               })}
@@ -379,10 +343,18 @@ export function PrimostarCalc() {
             : <p className='ps-warn-box'>{!edited && auto.short > 0
               ? t('ps.planImpossible', { m: fmt(auto.short) })
               : t('ps.planShort', { m: fmt(pointsToGoal(D, season, planRes.points, goal, prevStars)), n: fmt(goal - planRes.total), g: fmt(goal) })}</p>)}
+          {needPts > 0 && (
+            <p className='muted'>
+              {roomPts >= needPts
+                ? t('ps.roomEnough', { p: fmt(roomPts), s: fmt(Math.floor(roomPts / S.rate + 1e-9)) })
+                : t('ps.roomShort', { p: fmt(roomPts), m: fmt(needPts - roomPts), c: fmt(Math.ceil((needPts - roomPts) / S.w[0])) })}
+            </p>
+          )}
           {Object.keys(planCost).length > 0 && (
             <div className='ps-plan-res'><span className='muted'>{t('ps.planRes')}:</span> <Cost cost={planCost} sysKey='char' /></div>
           )}
         </div>
+        <p className='muted ps-note'>{t('ps.note')}</p>
       </section>
     </div>
   );
