@@ -238,8 +238,6 @@ export function PrimostarCalc() {
             <p className='ps-stage-reset'>{t('ps.stage.reset')}</p>
           </div>
         </div>
-        <p className='ps-credit'>{t('ps.stage.credit')}</p>
-        <p className='ps-fill-note'>{t('ps.fillNote')}</p>
         <details className='ps-help'>
           <summary>{t('ps.helpTitle')}</summary>
           <ul>

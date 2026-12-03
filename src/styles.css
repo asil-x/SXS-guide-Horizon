@@ -1213,7 +1213,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .ps-twinkle i { animation: none; opacity: .6; } }
 .ps-credit { margin: .3rem 0 0; color: var(--muted); font-size: .68rem; text-align: right; }
 /* Khung bước 2 nhỏ gọn: giới hạn bề rộng, ô nhỏ hơn */
-.ps-stage { max-width: 600px; margin-left: auto; margin-right: auto; padding: .8rem .7rem .9rem; }
+.ps-stage { padding: .8rem .9rem .9rem; }
 .ps-stage .ps-tree { max-width: 480px; gap: .2rem .4rem; }
 .ps-stage-title b { font-size: 1.25rem; }
 .ps-stage-score b { font-size: 1.35rem; }
@@ -1227,4 +1227,16 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .ps-grade-letter { font-size: 1.9rem; }
 .ps-convert-star { width: 58px; height: 58px; }
 .ps-convert-star img { width: 40px; height: 40px; }
-.ps-credit { max-width: 600px; margin-left: auto; margin-right: auto; }
+/* Khung bước 2 trải hết bề rộng, gọn chiều cao: ô nhân vật kéo dài xuống ngang hàng trang bị / kỹ năng như trong game,
+   phần hạng tiến độ và đổi Primostar nằm cạnh nhau */
+@media (min-width: 640px) {
+  .ps-stage .ps-tree { max-width: 680px; grid-template-areas: '. . c c . .' 'g g c c s s' '. f f r r .'; row-gap: 0; }
+  .ps-stage .n-gear, .ps-stage .n-skill { align-self: end; }
+  .ps-stage-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'grade conv' 'bar star' 'reset reset'; column-gap: 1.6rem; align-items: center; margin-top: .4rem; }
+  .ps-grade { grid-area: grade; }
+  .ps-grade-bar { grid-area: bar; }
+  .ps-convert { grid-area: conv; margin: 0; }
+  .ps-convert::before, .ps-convert::after { display: none; }
+  .ps-convert-star { grid-area: star; }
+  .ps-stage-reset { grid-area: reset; margin-top: .5rem; }
+}
