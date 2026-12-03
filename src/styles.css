@@ -1128,16 +1128,6 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .ps-plan .ps-table td { vertical-align: top; }
 .ps-plan .ps-pt .muted, .ps-plan .ps-pn .muted { font-size: .76rem; line-height: 1.45; }
 
-/* ---------- Bước 1 thu gọn ---------- */
-.ps-step1 { padding: .75rem 1rem; }
-.ps-step1 .ps-h { margin-bottom: .5rem; font-size: 1rem; }
-.ps-step1 .ps-seasons { gap: .35rem; margin-bottom: .5rem; }
-.ps-step1 .ps-seasons button { padding: .22rem .6rem; border-radius: 10px; font-size: .8rem; }
-.ps-step1 .ps-seasons button small { font-size: .56rem; }
-.ps-step1 .ps-grid2 { gap: .6rem; }
-.ps-step1 .ps-field .input { padding: .4rem .65rem; font-size: .92rem; }
-.ps-step1 .ps-field small { font-size: .7rem; }
-
 /* ---------- Bước 2: khung giống màn hình tiến độ mùa trong game ---------- */
 .ps-stage { padding: .9rem .8rem 1rem; }
 .ps-stage-head { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; margin-bottom: .2rem; }
@@ -1222,8 +1212,19 @@ button { font: inherit; cursor: pointer; color: inherit; }
 @keyframes ps-twinkle { 0%, 100% { opacity: .1; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .ps-twinkle i { animation: none; opacity: .6; } }
 .ps-credit { margin: .3rem 0 0; color: var(--muted); font-size: .68rem; text-align: right; }
-/* Bước 1 gọn: chọn mùa và mục tiêu trên cùng một hàng */
-.ps-step1-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1rem; }
-.ps-step1-row .ps-seasons { flex: 1 1 22rem; margin-bottom: 0; }
-.ps-step1-row .ps-grid2 { flex: 0 1 14rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
-.ps-step1 .ps-field small { display: none; }
+/* Khung bước 2 nhỏ gọn: giới hạn bề rộng, ô nhỏ hơn */
+.ps-stage { max-width: 600px; margin-left: auto; margin-right: auto; padding: .8rem .7rem .9rem; }
+.ps-stage .ps-tree { max-width: 480px; gap: .2rem .4rem; }
+.ps-stage-title b { font-size: 1.25rem; }
+.ps-stage-score b { font-size: 1.35rem; }
+.ps-stage .ps-node-ico { width: 66px; height: 66px; margin: 10px 0 2px; }
+.ps-node-medal { width: 54px; height: 54px; }
+.ps-stage .ps-node-ico img { width: 42px; height: 42px; }
+.ps-stage .ps-node-name { font-size: .74rem; }
+.ps-stage .ps-node-in { width: 4.4rem; font-size: 1.05rem; }
+.ps-stage .ps-node-pts { font-size: .9rem; }
+.ps-stage-foot { margin-top: .7rem; }
+.ps-grade-letter { font-size: 1.9rem; }
+.ps-convert-star { width: 58px; height: 58px; }
+.ps-convert-star img { width: 40px; height: 40px; }
+.ps-credit { max-width: 600px; margin-left: auto; margin-right: auto; }

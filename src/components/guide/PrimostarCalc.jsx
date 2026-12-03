@@ -194,7 +194,6 @@ export function PrimostarCalc() {
           <div className='ps-stage-head'>
             <div className='ps-stage-title'>
               <b>S{season}. {S.name}</b>
-              <span className='ps-stage-live'><i>!</i>{t('ps.stage.ongoing')}</span>
             </div>
             <div className='ps-stage-score'><small>{t('ps.stage.rating')}</small><b>{fmt(res.points)}</b></div>
           </div>
