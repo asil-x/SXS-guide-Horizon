@@ -22,7 +22,15 @@ const COUNT_DEF = { skill: 8, fant: 4, relic: 20 };
 const COUNT_LIM = { skill: 8, fant: 4, relic: 300 };
 // Biểu tượng gốc của màn hình tiến độ mùa và ảnh nền theo mùa (mùa chưa có ảnh dùng nền trời sao).
 const PROG = { char: 'primostar/prog-char.webp', gear: 'primostar/prog-gear.webp', skill: 'primostar/prog-skill.webp', fant: 'primostar/prog-fant.webp', relic: 'primostar/prog-relic.webp' };
-const SEASON_BG = { 1: 'primostar/bg-s1.webp', 2: 'primostar/bg-s2.png' };
+const SEASON_BG = { 2: 'primostar/bg-s2.png' };
+// Season 1 không có ảnh nền gốc công khai: dựng lại bằng CSS theo màu màn hình trong game (lớp ps-theme-s1).
+const SEASON_THEME = { 1: 's1' };
+// Ngưỡng điểm của hạng tiến độ (Progression Rating) C, B, A, S, SS, SSS theo mùa (Purrwikimania; đối chiếu game: S1 hạng D 2813/3900).
+const GRADES = {
+  1: [3900, 6200, 8500, 10800, 11900, 13100], 2: [4800, 7600, 10400, 13100, 14500, 15900], 3: [9300, 14700, 20000, 25400, 28000, 30700],
+  4: [9500, 14900, 20300, 25800, 28500, 31200], 5: [10000, 15700, 21400, 27100, 30000, 32800], 6: [10600, 16600, 22700, 28800, 31800, 34900],
+};
+const GRADE_NAMES = ['C', 'B', 'A', 'S', 'SS', 'SSS'];
 const RELIC_SLOTS = 5; // 5 ô hệ cổ vật (Lửa, Nước, Gió, Ánh sáng, Bóng tối), nâng level theo ô
 const num = (v) => (v === '' || v == null ? 0 : Number(v) || 0);
 
@@ -150,12 +158,17 @@ export function PrimostarCalc() {
     planCost[key] = (planCost[key] || 0) + v;
   }
   const planGain = planRes.points - res.points;
+  // Hạng tiến độ hiện tại và ngưỡng của hạng kế tiếp.
+  const gradeList = GRADES[season] || GRADES[1];
+  const gradeIdx = gradeList.filter((g) => res.points >= g).length;
+  const grade = gradeIdx ? GRADE_NAMES[gradeIdx - 1] : 'D';
+  const gradeNext = gradeList[gradeIdx];
   const name = (k) => (k === 'char' ? t('ps.short.char') : t('ps.sys.' + k));
   const rate = String(S.rate).replace('.', t('ps.dec'));
 
   return (
     <div className='ps-tool'>
-      <section className='ps-step'>
+      <section className='ps-step ps-step1'>
         <h3 className='ps-h'><span>1</span>{t('ps.step1')}</h3>
         <div className='cr-pick tiers ps-seasons' role='tablist'>
           {D.SEASONS.map((x) => (
@@ -174,34 +187,57 @@ export function PrimostarCalc() {
         <h3 className='ps-h'><span>2</span>{t('ps.step2')}</h3>
         <p className='muted ps-sub'>{t('ps.step2Hint')}</p>
         {/* Bố cục giống màn hình tiến độ mùa trong game: nhân vật trên cùng, trang bị / kỹ năng hai bên, Fantomon / cổ vật dưới. */}
-        <div className={'ps-stage' + (SEASON_BG[season] ? ' has-bg' : '')} style={SEASON_BG[season] ? { '--stage': `url(${asset(SEASON_BG[season])})` } : undefined}>
-        <span className='ps-stage-tag'>Season {season} · {S.name}</span>
-        <div className='ps-tree'>
-          {rows.map((r) => {
-            const k = r.sys.key;
-            const warn = r.total > r.max ? t('ps.overMax', { m: fmt(r.max) })
-              : k !== 'char' && r.total > 0 && scl < 1 ? t('ps.needScl')
-                : k !== 'char' && r.total > r.cap ? t('ps.overCap', { c: fmt(r.cap), s: scl }) : null;
-            return (
-              <div key={k} className={'ps-node n-' + k + (warn ? ' bad' : '')}>
-                <span className='ps-node-ico'><img src={asset(PROG[k])} alt='' onError={onImgError} /></span>
-                <label className='ps-node-name' htmlFor={'ps-in-' + k}>{t('ps.node.' + k)}</label>
-                <input id={'ps-in-' + k} className='ps-node-in' type='number' inputMode='numeric' min='0' placeholder='0' value={lv[k] ?? ''}
-                  onChange={(e) => setLv((x) => ({ ...x, [k]: e.target.value === '' ? '' : Math.max(0, Math.floor(Number(e.target.value) || 0)) }))} />
-                <span className='ps-node-pts'>{t('ps.pts', { n: fmt(res.by[k]) })}</span>
-                {k === 'char' && (
-                  <label className='ps-node-xp'>
-                    <span>+</span>
-                    <input type='number' inputMode='decimal' min='0' max='100' placeholder='0' value={xpPct}
-                      onChange={(e) => setXpPct(e.target.value === '' ? '' : Math.max(0, Math.min(100, Number(e.target.value))))} aria-label={t('ps.xp')} />
-                    <span>% {t('ps.xpShort')}</span>
-                  </label>
-                )}
-                {warn && <small className='ps-warn'>{warn}</small>}
-              </div>
-            );
-          })}
-        </div>
+        {/* Khung giống màn hình tiến độ mùa trong game: tiêu đề mùa + điểm tiến độ, 5 ô treo trên dây, hạng tiến độ và Primostar ở dưới. */}
+        <div className={'ps-stage' + (SEASON_THEME[season] ? ' ps-theme-' + SEASON_THEME[season] : SEASON_BG[season] ? ' has-bg' : '')}
+          style={!SEASON_THEME[season] && SEASON_BG[season] ? { '--stage': `url(${asset(SEASON_BG[season])})` } : undefined}>
+          {SEASON_THEME[season] && <span className='ps-embers' aria-hidden='true'>{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</span>}
+          <div className='ps-stage-head'>
+            <div className='ps-stage-title'>
+              <b>S{season}. {S.name}</b>
+              <span className='ps-stage-live'><i>!</i>{t('ps.stage.ongoing')}</span>
+            </div>
+            <div className='ps-stage-score'><small>{t('ps.stage.rating')}</small><b>{fmt(res.points)}</b></div>
+          </div>
+          <div className='ps-tree'>
+            {rows.map((r) => {
+              const k = r.sys.key;
+              const warn = r.total > r.max ? t('ps.overMax', { m: fmt(r.max) })
+                : k !== 'char' && r.total > 0 && scl < 1 ? t('ps.needScl')
+                  : k !== 'char' && r.total > r.cap ? t('ps.overCap', { c: fmt(r.cap), s: scl }) : null;
+              return (
+                <div key={k} className={'ps-node n-' + k + (warn ? ' bad' : '')}>
+                  <span className='ps-node-ico'><span className='ps-node-medal'><img src={asset(PROG[k])} alt='' onError={onImgError} /></span></span>
+                  <label className='ps-node-name' htmlFor={'ps-in-' + k}>{t('ps.node.' + k)}</label>
+                  <input id={'ps-in-' + k} className='ps-node-in' type='number' inputMode='numeric' min='0' placeholder='0' value={lv[k] ?? ''}
+                    onChange={(e) => setLv((x) => ({ ...x, [k]: e.target.value === '' ? '' : Math.max(0, Math.floor(Number(e.target.value) || 0)) }))} />
+                  <span className='ps-node-pts'>{t('ps.pts', { n: fmt(res.by[k]) })}</span>
+                  {k === 'char' && (
+                    <label className='ps-node-xp'>
+                      <span>+</span>
+                      <input type='number' inputMode='decimal' min='0' max='100' placeholder='0' value={xpPct}
+                        onChange={(e) => setXpPct(e.target.value === '' ? '' : Math.max(0, Math.min(100, Number(e.target.value))))} aria-label={t('ps.xp')} />
+                      <span>% {t('ps.xpShort')}</span>
+                    </label>
+                  )}
+                  {warn && <small className='ps-warn'>{warn}</small>}
+                </div>
+              );
+            })}
+          </div>
+          <div className='ps-stage-foot'>
+            <div className='ps-grade'>
+              <span className='ps-grade-label'>{t('ps.stage.grade')}</span>
+              <b className={'ps-grade-letter g-' + grade}>{grade}</b>
+              <span className='ps-grade-num'>{gradeNext ? fmt(res.points) + '/' + fmt(gradeNext) : fmt(res.points)}</span>
+            </div>
+            <div className='ps-grade-bar'><span style={{ width: (gradeNext ? Math.min(100, (100 * res.points) / gradeNext) : 100) + '%' }} /></div>
+            <div className='ps-convert'><span>✦</span>{t('ps.stage.convert')}<span>✦</span></div>
+            <div className='ps-convert-star'>
+              <img src={asset('tooltips/Money_61.png')} alt='' onError={onImgError} />
+              <b>{fmt(res.stars)}</b>
+            </div>
+            <p className='ps-stage-reset'>{t('ps.stage.reset')}</p>
+          </div>
         </div>
         <p className='ps-fill-note'>{t('ps.fillNote')}</p>
         <details className='ps-help'>

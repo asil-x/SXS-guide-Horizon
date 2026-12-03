@@ -1127,3 +1127,98 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .ps-plan .ps-table th { white-space: nowrap; }
 .ps-plan .ps-table td { vertical-align: top; }
 .ps-plan .ps-pt .muted, .ps-plan .ps-pn .muted { font-size: .76rem; line-height: 1.45; }
+
+/* ---------- Bước 1 thu gọn ---------- */
+.ps-step1 { padding: .75rem 1rem; }
+.ps-step1 .ps-h { margin-bottom: .5rem; font-size: 1rem; }
+.ps-step1 .ps-seasons { gap: .35rem; margin-bottom: .5rem; }
+.ps-step1 .ps-seasons button { padding: .22rem .6rem; border-radius: 10px; font-size: .8rem; }
+.ps-step1 .ps-seasons button small { font-size: .56rem; }
+.ps-step1 .ps-grid2 { gap: .6rem; }
+.ps-step1 .ps-field .input { padding: .4rem .65rem; font-size: .92rem; }
+.ps-step1 .ps-field small { font-size: .7rem; }
+
+/* ---------- Bước 2: khung giống màn hình tiến độ mùa trong game ---------- */
+.ps-stage { padding: .9rem .8rem 1rem; }
+.ps-stage-head { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; margin-bottom: .2rem; }
+.ps-stage-title { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; }
+.ps-stage-title b { color: #fff; font-size: 1.5rem; font-weight: 800; line-height: 1.1; letter-spacing: .01em; text-shadow: 0 2px 4px rgba(0, 0, 0, .7); }
+.ps-stage-live { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem .6rem .1rem .2rem; border-radius: 999px; background: rgba(20, 22, 34, .7); color: #e9e27a; font-size: .74rem; font-weight: 700; }
+.ps-stage-live i { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #e9e27a; font-style: normal; font-size: .68rem; }
+.ps-stage-score { display: flex; align-items: center; gap: .6rem; padding: .25rem .9rem .25rem 1.4rem; clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%); background: linear-gradient(90deg, rgba(160, 200, 255, .15), rgba(160, 200, 255, .45) 40%, rgba(220, 236, 255, .55)); }
+.ps-stage-score small { color: #f2f6ff; font-size: .7rem; font-style: italic; font-weight: 700; line-height: 1.05; text-align: right; max-width: 6.5rem; }
+.ps-stage-score b { color: #fff; font-size: 1.6rem; font-style: italic; font-weight: 800; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
+.ps-stage .ps-tree { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+/* dây treo từ mép trên khung xuống từng ô */
+.ps-stage .ps-node { position: relative; z-index: 1; }
+.ps-stage .ps-node::before { content: ''; position: absolute; left: 50%; bottom: calc(100% - 40px); z-index: -1; width: 1px; height: 700px; margin: 0; background: rgba(225, 228, 240, .38); }
+/* ô hình thoi viền kem, huy hiệu tròn vàng ô liu, biểu tượng kem */
+.ps-stage .ps-node-ico { width: 80px; height: 80px; margin: 14px 0 4px; border-radius: 16px; background: linear-gradient(135deg, #fbf7df, #e6deb0); border: 2px solid #fffbea; box-shadow: 0 0 0 2px rgba(70, 58, 20, .55), 0 0 18px rgba(255, 244, 190, .25), 0 8px 20px rgba(0, 0, 0, .55); }
+.ps-node-medal { display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%; transform: rotate(-45deg); background: radial-gradient(circle at 50% 38%, #e2dc86 0%, #c2ba4e 55%, #958e33 100%); box-shadow: inset 0 0 0 2px rgba(255, 250, 215, .75), inset 0 -4px 8px rgba(80, 70, 10, .35); }
+.ps-stage .ps-node-ico img { width: 52px; height: 52px; transform: none; filter: drop-shadow(0 1px 1px rgba(60, 50, 8, .55)); }
+.ps-stage .ps-node-name { position: relative; z-index: 2; margin-top: -12px; padding: .08rem .55rem; border-radius: 6px; background: rgba(22, 22, 38, .82); color: #fff; font-size: .8rem; font-weight: 700; text-shadow: none; white-space: nowrap; }
+.ps-stage .ps-node-in { width: 5rem; padding: .15rem .3rem; border-color: rgba(255, 255, 255, .18); background: rgba(10, 12, 24, .55); color: #a9ec7a; font-size: 1.2rem; }
+.ps-stage .ps-node-in::placeholder { color: #a9ec7a; }
+.ps-stage .ps-node-pts { color: #fff; font-size: 1rem; font-weight: 800; text-shadow: 0 1px 3px #000; }
+/* phần dưới: hạng tiến độ + đổi Primostar */
+.ps-stage-foot { position: relative; z-index: 2; margin-top: 1rem; }
+.ps-grade { display: flex; align-items: baseline; gap: .7rem; }
+.ps-grade-label { color: #fff; font-size: 1.1rem; font-weight: 800; text-shadow: 0 1px 3px #000; }
+.ps-grade-letter { color: #fff; font-size: 2.3rem; font-style: italic; font-weight: 900; line-height: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, .6); }
+.ps-grade-letter.g-S, .ps-grade-letter.g-SS, .ps-grade-letter.g-SSS { color: #ffd76a; }
+.ps-grade-num { margin-left: auto; color: #fff; font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px #000; }
+.ps-grade-bar { height: 10px; margin-top: .25rem; border-radius: 3px; background: rgba(10, 10, 20, .6); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.ps-grade-bar span { display: block; height: 100%; background: linear-gradient(90deg, #f3b33d, #ffd86e); }
+.ps-convert { display: flex; align-items: center; justify-content: center; gap: .7rem; margin: .7rem 0 .4rem; color: #fff; font-size: .9rem; font-weight: 700; text-shadow: 0 1px 2px #000; }
+.ps-convert span { color: #f6c4c9; font-size: .7rem; }
+.ps-convert::before, .ps-convert::after { content: ''; flex: 1; max-width: 9rem; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 220, 225, .6)); }
+.ps-convert::after { background: linear-gradient(90deg, rgba(255, 220, 225, .6), transparent); }
+.ps-convert-star { position: relative; display: grid; place-items: center; width: 70px; height: 70px; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle, #3a2060, #1d1233); border: 3px solid #ff6f86; box-shadow: 0 0 16px rgba(255, 100, 130, .55); }
+.ps-convert-star img { width: 48px; height: 48px; object-fit: contain; }
+.ps-convert-star b { position: absolute; right: -10px; bottom: -4px; padding: 0 .35rem; border-radius: 6px; background: rgba(20, 20, 30, .85); color: #fff; font-size: .8rem; }
+.ps-stage-reset { margin: .55rem 0 0; color: #f2dfe3; font-size: .74rem; text-align: center; text-shadow: 0 1px 2px #000; }
+/* Season 1 (Witching Hours): nền dựng lại theo màu trong game, tím than ở trên, đỏ thẫm ở dưới */
+.ps-theme-s1 { background:
+  radial-gradient(55% 30% at 50% 100%, rgba(255, 82, 104, .55), transparent 72%),
+  radial-gradient(45% 30% at 12% 92%, rgba(214, 40, 78, .45), transparent 70%),
+  radial-gradient(45% 30% at 88% 92%, rgba(214, 40, 78, .45), transparent 70%),
+  radial-gradient(40% 25% at 50% 38%, rgba(120, 150, 255, .18), transparent 70%),
+  linear-gradient(180deg, #18163a 0%, #231c48 28%, #34204c 52%, #5c1f43 76%, #8d2539 100%); }
+.ps-theme-s1::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(120% 60% at 50% -10%, rgba(150, 30, 60, .35), transparent 60%), linear-gradient(180deg, transparent 70%, rgba(40, 6, 18, .45)); }
+.ps-embers { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ps-embers i { position: absolute; bottom: -12px; width: 7px; height: 7px; border-radius: 60% 0; background: linear-gradient(135deg, #ff8a9a, #e2324f); opacity: 0; animation: ps-ember 9s linear infinite; }
+.ps-embers i:nth-child(1) { left: 6%; animation-delay: 0s; }
+.ps-embers i:nth-child(2) { left: 14%; animation-delay: 2.4s; animation-duration: 11s; }
+.ps-embers i:nth-child(3) { left: 22%; animation-delay: 5.1s; width: 5px; height: 5px; }
+.ps-embers i:nth-child(4) { left: 31%; animation-delay: 1.2s; animation-duration: 10s; }
+.ps-embers i:nth-child(5) { left: 39%; animation-delay: 6.3s; }
+.ps-embers i:nth-child(6) { left: 47%; animation-delay: 3.7s; width: 9px; height: 9px; animation-duration: 12s; }
+.ps-embers i:nth-child(7) { left: 55%; animation-delay: 7.9s; }
+.ps-embers i:nth-child(8) { left: 62%; animation-delay: .8s; width: 5px; height: 5px; animation-duration: 8s; }
+.ps-embers i:nth-child(9) { left: 70%; animation-delay: 4.4s; }
+.ps-embers i:nth-child(10) { left: 77%; animation-delay: 2s; animation-duration: 11s; }
+.ps-embers i:nth-child(11) { left: 84%; animation-delay: 5.8s; width: 8px; height: 8px; }
+.ps-embers i:nth-child(12) { left: 91%; animation-delay: 3s; animation-duration: 10s; }
+.ps-embers i:nth-child(13) { left: 18%; animation-delay: 8.5s; animation-duration: 13s; }
+.ps-embers i:nth-child(14) { left: 66%; animation-delay: 9.6s; animation-duration: 12s; }
+@keyframes ps-ember {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  12% { opacity: .85; }
+  70% { opacity: .5; }
+  100% { transform: translate(40px, -340px) rotate(300deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ps-embers { display: none; } }
+@media (max-width: 560px) {
+  .ps-stage-title b { font-size: 1.15rem; }
+  .ps-stage-score { padding: .2rem .6rem .2rem 1rem; }
+  .ps-stage-score small { font-size: .6rem; max-width: 4.5rem; }
+  .ps-stage-score b { font-size: 1.2rem; }
+  .ps-stage .ps-node-ico { width: 62px; height: 62px; }
+  .ps-node-medal { width: 54px; height: 54px; }
+  .ps-stage .ps-node-ico img { width: 40px; height: 40px; }
+  .ps-stage .ps-node-name { font-size: .66rem; padding: .05rem .4rem; white-space: normal; }
+  .ps-stage .ps-node-in { width: 4.2rem; font-size: 1.05rem; }
+  .ps-grade-label { font-size: .95rem; }
+  .ps-grade-letter { font-size: 1.9rem; }
+}
