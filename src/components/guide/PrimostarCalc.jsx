@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { asset, onImgError } from '../../lib/img.js';
 import { useT } from '../../i18n/index.jsx';
 import { useSeason } from '../../lib/season.js';
-import { SYSTEMS, capOf, costTotals, pointsToGoal, seasonOf, seasonResult, tableMax } from '../../lib/primostar-calc.js';
+import { SYSTEMS, capOf, costTotals, expStep, pointsToGoal, seasonMaxOne, seasonOf, seasonResult, sclFor } from '../../lib/primostar-calc.js';
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const compact = (n) => {
@@ -87,13 +87,18 @@ export function PrimostarCalc() {
     const n = count(k);
     const w = S.w[sys.wi];
     const capOne = capOf(D, season, scl, k);
-    return {
-      sys, n, w,
-      total: totals[k],
-      cap: capOne == null ? null : capOne * n, // giới hạn tổng hiện tại theo Season Character Level
-      max: tableMax(D, season, k) * n, // tổng tối đa của mùa
-    };
+    const total = totals[k];
+    const max = seasonMaxOne(D, season, k) * n; // tổng tối đa thật của mùa
+    const cap = k === 'char' ? max : capOne == null ? 0 : Math.min(max, capOne * n); // giới hạn tổng hiện tại theo Season Character Level
+    return { sys, n, w, total, cap, max, room: Math.max(0, cap - total) };
   });
+  // Chi phí nhân vật: phần thanh EXP đã có của level đang lên được trừ ra.
+  const costOf = (k, from, to, n) => {
+    const c = costTotals(D, season, k, from, to, n);
+    if (k === 'char' && c.exp && to > from) c.exp = Math.max(0, c.exp - Math.floor((expStep(D, 'char', season, S.floor + from) * Math.min(100, num(xpPct))) / 100));
+    return c;
+  };
+  const roomPts = rows.filter((r) => r.sys.key !== 'char').reduce((a, r) => a + r.room * r.w, 0);
   const name = (k) => (k === 'char' ? t('ps.short.char') : t('ps.sys.' + k));
   const rate = String(S.rate).replace('.', t('ps.dec'));
 
@@ -121,8 +126,8 @@ export function PrimostarCalc() {
           {rows.map((r) => {
             const k = r.sys.key;
             const warn = r.total > r.max ? t('ps.overMax', { m: fmt(r.max) })
-              : k !== 'char' && r.total > 0 && r.cap == null ? t('ps.needScl')
-                : r.cap != null && r.total > r.cap ? t('ps.overCap', { c: fmt(r.cap), s: scl }) : null;
+              : k !== 'char' && r.total > 0 && scl < 1 ? t('ps.needScl')
+                : k !== 'char' && r.total > r.cap ? t('ps.overCap', { c: fmt(r.cap), s: scl }) : null;
             return (
               <div key={k} className='ps-sys'>
                 <img src={asset(ICON[k])} alt='' onError={onImgError} />
@@ -176,6 +181,7 @@ export function PrimostarCalc() {
               <tr>
                 <th>{t('ps.col.sys')}</th>
                 <th className='num'>{t('ps.col.per')}</th>
+                <th>{t('ps.col.room')}</th>
                 <th>{t('ps.col.next')}</th>
                 {needPts > 0 && <th>{t('ps.col.goal')}</th>}
               </tr>
@@ -183,24 +189,36 @@ export function PrimostarCalc() {
             <tbody>
               {rows.map((r) => {
                 const k = r.sys.key;
-                const nextCost = r.total < r.max ? costTotals(D, season, k, r.total, r.total + 1, r.n) : null;
+                // Level kế tiếp: chỉ khi còn chỗ theo giới hạn hiện tại.
+                const nextCost = r.room > 0 ? costOf(k, r.total, r.total + 1, r.n) : null;
                 let goalCell = null;
                 if (needPts > 0) {
                   const add = Math.ceil(needPts / r.w);
                   const end = r.total + add;
-                  goalCell = end > r.max
-                    ? <span className='muted'>{t('ps.tooFar', { n: fmt(add), m: fmt(r.max) })}</span>
-                    : <>
+                  if (end > r.max) {
+                    // Cả mùa cũng không đủ chỗ: chỉ nâng hệ này thì không đạt được mục tiêu.
+                    goalCell = <span className='muted'>{t('ps.tooFar', { n: fmt(add), m: fmt(r.max), r: fmt(Math.max(0, r.max - r.total)) })}</span>;
+                  } else {
+                    const scNeed = k === 'char' || end <= r.cap ? null : sclFor(D, season, k, Math.ceil(end / r.n));
+                    goalCell = (
+                      <>
                         <b>{t('ps.plus', { n: fmt(add), to: fmt(end) })}</b>
-                        {k !== 'char' && r.cap != null && end > r.cap && <small className='ps-warn'> {t('ps.capNote', { c: fmt(r.cap) })}</small>}
-                        <div><Cost cost={costTotals(D, season, k, r.total, end, r.n)} sysKey={k} /></div>
-                      </>;
+                        {scNeed != null && <small className='ps-warn'> {t('ps.capNote', { s: scNeed, c: scl })}</small>}
+                        <div><Cost cost={costOf(k, r.total, end, r.n)} sysKey={k} /></div>
+                      </>
+                    );
+                  }
                 }
                 return (
                   <tr key={k}>
                     <td><b>{name(k)}</b>{r.n > 1 && <div className='muted'>{t('ps.slots', { n: r.n })}</div>}</td>
                     <td className='num'>+{fmt(r.w)}<div className='muted'>≈ {(r.w / S.rate).toFixed(r.w >= S.rate ? 1 : 2)} ★</div></td>
-                    <td>{nextCost ? <Cost cost={nextCost} sysKey={k} /> : <span className='muted'>{t('ps.maxed')}</span>}</td>
+                    <td>
+                      {r.room > 0
+                        ? <><b>+{fmt(r.room)}</b><div className='muted'>{t('ps.roomPts', { p: fmt(r.room * r.w) })}</div></>
+                        : <span className='muted'>{r.total >= r.max ? t('ps.maxed') : k !== 'char' && scl < 1 ? t('ps.needSclShort') : t('ps.atCap')}</span>}
+                    </td>
+                    <td>{nextCost ? <Cost cost={nextCost} sysKey={k} /> : <span className='muted'>—</span>}</td>
                     {needPts > 0 && <td>{goalCell}</td>}
                   </tr>
                 );
@@ -208,6 +226,13 @@ export function PrimostarCalc() {
             </tbody>
           </table>
         </div>
+        {needPts > 0 && (
+          <p className={roomPts >= needPts ? 'ps-ok' : 'ps-warn-box'}>
+            {roomPts >= needPts
+              ? t('ps.roomEnough', { p: fmt(roomPts), s: fmt(Math.floor(roomPts / S.rate + 1e-9)) })
+              : t('ps.roomShort', { p: fmt(roomPts), m: fmt(needPts - roomPts), c: fmt(Math.ceil((needPts - roomPts) / S.w[0])) })}
+          </p>
+        )}
         <p className='muted ps-note'>{t('ps.note')}</p>
       </section>
     </div>

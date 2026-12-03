@@ -103,6 +103,26 @@ export function capOf(D, season, scl, key) {
   return row[{ gear: 0, skill: 1, fant: 2, relic: 3 }[key]];
 }
 
+const LIMIT_IDX = { gear: 0, skill: 1, fant: 2, relic: 3 };
+
+/**
+ * Season Level tối đa thật của MỘT món trong mùa: với trang bị / skill / Fantomon / cổ vật là cap ở mốc
+ * Season Character Level cuối cùng (bảng limit của game); với nhân vật là độ dài bảng EXP vượt sàn.
+ */
+export function seasonMaxOne(D, season, key) {
+  const S = seasonOf(D, season);
+  if (key === 'char') return tableMax(D, season, key);
+  const T = D.TIERS[S.tier];
+  return Math.min(T.limit[T.limit.length - 1][LIMIT_IDX[key]], tableMax(D, season, key));
+}
+
+/** Season Character Level nhỏ nhất để mỗi món được lên tới `perItem` level mùa; null nếu cả mùa không đủ. */
+export function sclFor(D, season, key, perItem) {
+  const T = D.TIERS[seasonOf(D, season).tier];
+  for (let s = 1; s <= T.limit.length; s++) if (T.limit[s - 1][LIMIT_IDX[key]] >= perItem) return s;
+  return null;
+}
+
 /** EXP để nhân vật ('char') hoặc Fantomon ('fant') lên từ level tuyệt đối L tới L+1. */
 export const expStep = (D, kind, season, L) => stepCost(D, season, kind, L).exp || 0;
 

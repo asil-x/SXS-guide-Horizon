@@ -788,6 +788,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .ps-pact img { width: 36px; height: 36px; object-fit: contain; }
 .ps-chip { display: inline-block; margin-left: .2rem; padding: .05rem .55rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--gold2); font-weight: 600; font-size: .8rem; }
 .ps-ok { color: var(--green); font-weight: 600; }
+.ps-warn-box { padding: .6rem .8rem; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--red) 45%, var(--line)); background: color-mix(in srgb, var(--red) 8%, transparent); color: #f2b2ae; font-size: .9rem; }
 .ps-table td { vertical-align: top; }
 .ps-table td .muted { font-size: .75rem; }
 .ps-cost { display: inline-flex; flex-wrap: wrap; gap: .25rem .7rem; }
