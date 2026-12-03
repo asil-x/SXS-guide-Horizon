@@ -22,9 +22,8 @@ const COUNT_DEF = { skill: 8, fant: 4, relic: 20 };
 const COUNT_LIM = { skill: 8, fant: 4, relic: 300 };
 // Biểu tượng gốc của màn hình tiến độ mùa và ảnh nền theo mùa (mùa chưa có ảnh dùng nền trời sao).
 const PROG = { char: 'primostar/prog-char.webp', gear: 'primostar/prog-gear.webp', skill: 'primostar/prog-skill.webp', fant: 'primostar/prog-fant.webp', relic: 'primostar/prog-relic.webp' };
-const SEASON_BG = { 2: 'primostar/bg-s2.png' };
-// Season 1 không có ảnh nền gốc công khai: dựng lại bằng CSS theo màu màn hình trong game (lớp ps-theme-s1).
-const SEASON_THEME = { 1: 's1' };
+// Nền khung bước 2 cho mọi mùa: cụm sao Westerlund 2 ("Celestial Fireworks", NASA/Hubble, phạm vi công cộng).
+const SPACE_BG = 'primostar/space.jpg';
 // Ngưỡng điểm của hạng tiến độ (Progression Rating) C, B, A, S, SS, SSS theo mùa (Purrwikimania; đối chiếu game: S1 hạng D 2813/3900).
 const GRADES = {
   1: [3900, 6200, 8500, 10800, 11900, 13100], 2: [4800, 7600, 10400, 13100, 14500, 15900], 3: [9300, 14700, 20000, 25400, 28000, 30700],
@@ -170,6 +169,7 @@ export function PrimostarCalc() {
     <div className='ps-tool'>
       <section className='ps-step ps-step1'>
         <h3 className='ps-h'><span>1</span>{t('ps.step1')}</h3>
+        <div className='ps-step1-row'>
         <div className='cr-pick tiers ps-seasons' role='tablist'>
           {D.SEASONS.map((x) => (
             <button key={x.s} type='button' role='tab' aria-selected={x.s === season} className={x.s === season ? 'on' : ''} onClick={() => setSeason(x.s)} title={x.name}>
@@ -181,6 +181,7 @@ export function PrimostarCalc() {
           {season > 1 && <Field label={t('ps.prev')} hint={t('ps.prevHint')} value={prev} onChange={setPrev} placeholder='0' />}
           <Field label={t('ps.target')} hint={t('ps.targetHint')} value={target} onChange={setTarget} />
         </div>
+        </div>
       </section>
 
       <section className='ps-step'>
@@ -188,9 +189,8 @@ export function PrimostarCalc() {
         <p className='muted ps-sub'>{t('ps.step2Hint')}</p>
         {/* Bố cục giống màn hình tiến độ mùa trong game: nhân vật trên cùng, trang bị / kỹ năng hai bên, Fantomon / cổ vật dưới. */}
         {/* Khung giống màn hình tiến độ mùa trong game: tiêu đề mùa + điểm tiến độ, 5 ô treo trên dây, hạng tiến độ và Primostar ở dưới. */}
-        <div className={'ps-stage' + (SEASON_THEME[season] ? ' ps-theme-' + SEASON_THEME[season] : SEASON_BG[season] ? ' has-bg' : '')}
-          style={!SEASON_THEME[season] && SEASON_BG[season] ? { '--stage': `url(${asset(SEASON_BG[season])})` } : undefined}>
-          {SEASON_THEME[season] && <span className='ps-embers' aria-hidden='true'>{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</span>}
+        <div className='ps-stage ps-space' style={{ '--stage': `url(${asset(SPACE_BG)})` }}>
+          <span className='ps-twinkle' aria-hidden='true'>{Array.from({ length: 18 }, (_, i) => <i key={i} />)}</span>
           <div className='ps-stage-head'>
             <div className='ps-stage-title'>
               <b>S{season}. {S.name}</b>
@@ -239,6 +239,7 @@ export function PrimostarCalc() {
             <p className='ps-stage-reset'>{t('ps.stage.reset')}</p>
           </div>
         </div>
+        <p className='ps-credit'>{t('ps.stage.credit')}</p>
         <p className='ps-fill-note'>{t('ps.fillNote')}</p>
         <details className='ps-help'>
           <summary>{t('ps.helpTitle')}</summary>

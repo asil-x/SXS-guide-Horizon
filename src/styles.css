@@ -1178,38 +1178,6 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .ps-convert-star img { width: 48px; height: 48px; object-fit: contain; }
 .ps-convert-star b { position: absolute; right: -10px; bottom: -4px; padding: 0 .35rem; border-radius: 6px; background: rgba(20, 20, 30, .85); color: #fff; font-size: .8rem; }
 .ps-stage-reset { margin: .55rem 0 0; color: #f2dfe3; font-size: .74rem; text-align: center; text-shadow: 0 1px 2px #000; }
-/* Season 1 (Witching Hours): nền dựng lại theo màu trong game, tím than ở trên, đỏ thẫm ở dưới */
-.ps-theme-s1 { background:
-  radial-gradient(55% 30% at 50% 100%, rgba(255, 82, 104, .55), transparent 72%),
-  radial-gradient(45% 30% at 12% 92%, rgba(214, 40, 78, .45), transparent 70%),
-  radial-gradient(45% 30% at 88% 92%, rgba(214, 40, 78, .45), transparent 70%),
-  radial-gradient(40% 25% at 50% 38%, rgba(120, 150, 255, .18), transparent 70%),
-  linear-gradient(180deg, #18163a 0%, #231c48 28%, #34204c 52%, #5c1f43 76%, #8d2539 100%); }
-.ps-theme-s1::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(120% 60% at 50% -10%, rgba(150, 30, 60, .35), transparent 60%), linear-gradient(180deg, transparent 70%, rgba(40, 6, 18, .45)); }
-.ps-embers { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.ps-embers i { position: absolute; bottom: -12px; width: 7px; height: 7px; border-radius: 60% 0; background: linear-gradient(135deg, #ff8a9a, #e2324f); opacity: 0; animation: ps-ember 9s linear infinite; }
-.ps-embers i:nth-child(1) { left: 6%; animation-delay: 0s; }
-.ps-embers i:nth-child(2) { left: 14%; animation-delay: 2.4s; animation-duration: 11s; }
-.ps-embers i:nth-child(3) { left: 22%; animation-delay: 5.1s; width: 5px; height: 5px; }
-.ps-embers i:nth-child(4) { left: 31%; animation-delay: 1.2s; animation-duration: 10s; }
-.ps-embers i:nth-child(5) { left: 39%; animation-delay: 6.3s; }
-.ps-embers i:nth-child(6) { left: 47%; animation-delay: 3.7s; width: 9px; height: 9px; animation-duration: 12s; }
-.ps-embers i:nth-child(7) { left: 55%; animation-delay: 7.9s; }
-.ps-embers i:nth-child(8) { left: 62%; animation-delay: .8s; width: 5px; height: 5px; animation-duration: 8s; }
-.ps-embers i:nth-child(9) { left: 70%; animation-delay: 4.4s; }
-.ps-embers i:nth-child(10) { left: 77%; animation-delay: 2s; animation-duration: 11s; }
-.ps-embers i:nth-child(11) { left: 84%; animation-delay: 5.8s; width: 8px; height: 8px; }
-.ps-embers i:nth-child(12) { left: 91%; animation-delay: 3s; animation-duration: 10s; }
-.ps-embers i:nth-child(13) { left: 18%; animation-delay: 8.5s; animation-duration: 13s; }
-.ps-embers i:nth-child(14) { left: 66%; animation-delay: 9.6s; animation-duration: 12s; }
-@keyframes ps-ember {
-  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
-  12% { opacity: .85; }
-  70% { opacity: .5; }
-  100% { transform: translate(40px, -340px) rotate(300deg); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .ps-embers { display: none; } }
 @media (max-width: 560px) {
   .ps-stage-title b { font-size: 1.15rem; }
   .ps-stage-score { padding: .2rem .6rem .2rem 1rem; }
@@ -1223,3 +1191,39 @@ button { font: inherit; cursor: pointer; color: inherit; }
   .ps-grade-label { font-size: .95rem; }
   .ps-grade-letter { font-size: 1.9rem; }
 }
+
+/* Nền vũ trụ cho khung bước 2 (ảnh NASA/Hubble) + sao nhấp nháy */
+.ps-stage.ps-space { background: #070a18; }
+.ps-stage.ps-space::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--stage) center / cover no-repeat; filter: brightness(.62) saturate(1.1); }
+.ps-stage.ps-space::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(75% 60% at 50% 45%, rgba(6, 8, 20, .1), rgba(6, 8, 20, .55)), linear-gradient(180deg, rgba(6, 8, 20, .35), transparent 22%, transparent 70%, rgba(6, 8, 20, .55)); }
+.ps-twinkle { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ps-twinkle i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px rgba(190, 210, 255, .8); opacity: .15; animation: ps-twinkle 3.2s ease-in-out infinite; }
+.ps-twinkle i::before, .ps-twinkle i::after { content: ''; position: absolute; left: 50%; top: 50%; background: rgba(230, 238, 255, .8); transform: translate(-50%, -50%); }
+.ps-twinkle i::before { width: 14px; height: 1px; }
+.ps-twinkle i::after { width: 1px; height: 14px; }
+.ps-twinkle i:nth-child(1) { left: 8%; top: 14%; animation-delay: .2s; }
+.ps-twinkle i:nth-child(2) { left: 22%; top: 36%; animation-delay: 1.4s; }
+.ps-twinkle i:nth-child(3) { left: 35%; top: 9%; animation-delay: 2.1s; animation-duration: 4s; }
+.ps-twinkle i:nth-child(4) { left: 47%; top: 52%; animation-delay: .9s; }
+.ps-twinkle i:nth-child(5) { left: 61%; top: 22%; animation-delay: 2.7s; animation-duration: 3.8s; }
+.ps-twinkle i:nth-child(6) { left: 74%; top: 44%; animation-delay: 1.1s; }
+.ps-twinkle i:nth-child(7) { left: 88%; top: 18%; animation-delay: .5s; animation-duration: 4.4s; }
+.ps-twinkle i:nth-child(8) { left: 93%; top: 63%; animation-delay: 1.9s; }
+.ps-twinkle i:nth-child(9) { left: 15%; top: 70%; animation-delay: 3s; }
+.ps-twinkle i:nth-child(10) { left: 30%; top: 86%; animation-delay: .7s; animation-duration: 3.6s; }
+.ps-twinkle i:nth-child(11) { left: 54%; top: 78%; animation-delay: 2.4s; }
+.ps-twinkle i:nth-child(12) { left: 69%; top: 90%; animation-delay: 1.6s; animation-duration: 4.2s; }
+.ps-twinkle i:nth-child(13) { left: 82%; top: 80%; animation-delay: .3s; }
+.ps-twinkle i:nth-child(14) { left: 4%; top: 48%; animation-delay: 2.9s; animation-duration: 3.4s; }
+.ps-twinkle i:nth-child(15) { left: 42%; top: 30%; animation-delay: 3.5s; width: 2px; height: 2px; }
+.ps-twinkle i:nth-child(16) { left: 58%; top: 64%; animation-delay: 1.2s; width: 2px; height: 2px; }
+.ps-twinkle i:nth-child(17) { left: 26%; top: 58%; animation-delay: 2.2s; width: 2px; height: 2px; }
+.ps-twinkle i:nth-child(18) { left: 78%; top: 6%; animation-delay: .1s; width: 2px; height: 2px; }
+@keyframes ps-twinkle { 0%, 100% { opacity: .1; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .ps-twinkle i { animation: none; opacity: .6; } }
+.ps-credit { margin: .3rem 0 0; color: var(--muted); font-size: .68rem; text-align: right; }
+/* Bước 1 gọn: chọn mùa và mục tiêu trên cùng một hàng */
+.ps-step1-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1rem; }
+.ps-step1-row .ps-seasons { flex: 1 1 22rem; margin-bottom: 0; }
+.ps-step1-row .ps-grid2 { flex: 0 1 14rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.ps-step1 .ps-field small { display: none; }
