@@ -1,6 +1,6 @@
 // Máy tính Primostar: nhập đúng các số trong tab Progression của game (Season Level từng hệ), ra số Primostar cuối mùa,
 // mốc Astral Pact và cần nâng thêm bao nhiêu để đạt mục tiêu. Phép tính: src/lib/primostar-calc.js; số liệu: src/lib/primostar-data.js.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { asset, onImgError } from '../../lib/img.js';
 import { useT } from '../../i18n/index.jsx';
 import { useSeason } from '../../lib/season.js';
@@ -21,6 +21,7 @@ const RES_ICON = {
 // (game cộng mọi cổ vật, không chỉ 4 món trưng bày mỗi hệ), mặc định 20.
 const COUNT_DEF = { skill: 8, fant: 4, relic: 20 };
 const COUNT_LIM = { skill: 8, fant: 4, relic: 300 };
+const RELIC_SLOTS = 5; // 5 ô hệ cổ vật (Lửa, Nước, Gió, Ánh sáng, Bóng tối), nâng level theo ô
 const num = (v) => (v === '' || v == null ? 0 : Number(v) || 0);
 
 function Cost({ cost, sysKey }) {
@@ -71,8 +72,15 @@ export function PrimostarCalc() {
   const [cnt, setCnt] = useState({});
   const [xpPct, setXpPct] = useState('');
   const [plan, setPlan] = useState({}); // số level dự định nâng thêm của từng hệ; khoá chưa có = theo máy tự chia
+  const [pactOpen, setPactOpen] = useState(false);
+  const pactNextRef = useRef(null);
 
   useEffect(() => { import('../../lib/primostar-data.js').then(setD); }, []);
+  // Mở danh sách mốc Astral Pact: cuộn khung danh sách tới mốc kế tiếp.
+  useEffect(() => {
+    const el = pactNextRef.current;
+    if (pactOpen && el) el.parentElement.scrollTop = el.offsetTop - el.parentElement.offsetTop - 40;
+  }, [pactOpen]);
   if (!D) return <div className='loading'>{t('loading')}</div>;
 
   const S = seasonOf(D, season);
@@ -85,6 +93,9 @@ export function PrimostarCalc() {
   const reachedIdx = D.PACT.findIndex((p) => p[0] > res.total);
   const reached = reachedIdx < 0 ? D.PACT.length : reachedIdx;
   const next = D.PACT[reached];
+  const effName = (e) => (t('ps.eff.' + e) === 'ps.eff.' + e ? e : t('ps.eff.' + e));
+  // Tổng chỉ số đã nhận từ các mốc Astral Pact đã mở, theo từng loại.
+  const pactGot = Object.entries(D.PACT.slice(0, reached).reduce((a, p) => ({ ...a, [p[1]]: (a[p[1]] || 0) + p[2] }), {}));
 
   const goal = num(target);
   const needPts = goal > res.total ? pointsToGoal(D, season, res.points, goal, prevStars) : 0;
@@ -102,6 +113,12 @@ export function PrimostarCalc() {
   });
   // Chi phí nhân vật: phần thanh EXP đã có của level đang lên được trừ ra.
   const costOf = (k, from, to, n) => {
+    if (k === 'relic') {
+      // Cổ vật nâng theo 5 ô hệ: nâng 1 hệ lên 1 level thì mọi cổ vật của hệ đó cùng lên. Điểm tính theo từng cổ vật
+      // (n = số cổ vật đang có), nên 1 level của một ô hệ ≈ n / 5 level mùa cổ vật. Chi phí tính theo ô hệ.
+      const per = Math.max(1, n) / RELIC_SLOTS;
+      return costTotals(D, season, k, Math.round(from / per), Math.max(Math.round(from / per) + (to > from ? 1 : 0), Math.ceil(to / per - 1e-9)), RELIC_SLOTS);
+    }
     const c = costTotals(D, season, k, from, to, n);
     if (k === 'char' && c.exp && to > from) c.exp = Math.max(0, c.exp - Math.floor((expStep(D, 'char', season, S.floor + from) * Math.min(100, num(xpPct))) / 100));
     return c;
@@ -181,6 +198,7 @@ export function PrimostarCalc() {
             );
           })}
         </div>
+        <p className='ps-fill-note'>{t('ps.fillNote')}</p>
         <details className='ps-help'>
           <summary>{t('ps.helpTitle')}</summary>
           <ul>
@@ -218,13 +236,36 @@ export function PrimostarCalc() {
         </div>
         <div className='ps-pact'>
           <img src={asset('tooltips/Money_61.png')} alt='' onError={onImgError} />
-          <div>
+          <div className='ps-pact-text'>
             <b>{t('ps.pact', { n: reached })}</b>
             {next
-              ? <div>{t('ps.pactNext', { n: reached + 1, need: fmt(next[0] - res.total), at: fmt(next[0]) })} <span className='ps-chip'>{t('ps.eff.' + next[1]) === 'ps.eff.' + next[1] ? next[1] : t('ps.eff.' + next[1])} +{next[2] / 100}%</span></div>
+              ? <div>{t('ps.pactNext', { n: reached + 1, need: fmt(next[0] - res.total), at: fmt(next[0]) })} <span className='ps-chip'>{effName(next[1])} +{next[2] / 100}%</span></div>
               : <div>{t('ps.pactMax')}</div>}
           </div>
+          <button type='button' className='ps-pact-toggle' aria-expanded={pactOpen} onClick={() => setPactOpen((x) => !x)}>
+            <span>{t(pactOpen ? 'ps.pactHide' : 'ps.pactAll')}</span><i aria-hidden='true'>›</i>
+          </button>
         </div>
+        {pactOpen && (
+          <div className='ps-pact-panel'>
+            {pactGot.length > 0 && (
+              <div className='ps-pact-got'>
+                <span className='muted'>{t('ps.pactGot')}:</span>
+                {pactGot.map(([e, v]) => <span key={e} className='ps-chip'>{effName(e)} +{v / 100}%</span>)}
+              </div>
+            )}
+            <ol className='ps-pact-list'>
+              {D.PACT.map((p, i) => (
+                <li key={i} ref={i === reached ? pactNextRef : undefined} className={i < reached ? 'got' : i === reached ? 'next' : ''}>
+                  <span className='n'>{i + 1}</span>
+                  <span className='need'>{fmt(p[0])} ★</span>
+                  <span className='eff'>{effName(p[1])} +{p[2] / 100}%</span>
+                  {i === reached && <span className='left'>{t('ps.pactLeft', { n: fmt(p[0] - res.total) })}</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </section>
 
       <section className='ps-step'>

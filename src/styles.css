@@ -786,6 +786,28 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .ps-bar-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
 .ps-pact { display: flex; gap: .8rem; align-items: center; margin-top: 1rem; padding: .7rem .9rem; border-radius: 12px; background: var(--panel); font-size: .88rem; }
 .ps-pact img { width: 36px; height: 36px; object-fit: contain; }
+.ps-pact-text { flex: 1; min-width: 0; }
+.ps-pact-toggle { display: inline-flex; align-items: center; gap: .35rem; flex-shrink: 0; padding: .4rem .7rem; border: 1px solid var(--line2); border-radius: 999px; background: var(--bg2); color: var(--gold2); font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.ps-pact-toggle:hover { border-color: var(--gold); }
+.ps-pact-toggle i { font-style: normal; font-size: 1.15rem; line-height: 1; transition: transform .2s; }
+.ps-pact-toggle[aria-expanded='true'] i { transform: rotate(90deg); }
+.ps-pact-panel { margin-top: .5rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.ps-pact-got { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-bottom: .6rem; font-size: .8rem; }
+.ps-pact-list { list-style: none; margin: 0; padding: 0 !important; max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.ps-pact-list li { display: grid; grid-template-columns: 3rem 6.5rem minmax(0, 1fr) auto; gap: .6rem; align-items: center; margin: 0 !important; padding: .35rem .6rem; border-radius: 8px; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.ps-pact-list li .n { color: var(--muted); }
+.ps-pact-list li .need { font-weight: 600; }
+.ps-pact-list li .left { font-size: .75rem; color: var(--gold2); }
+.ps-pact-list li.got { opacity: .55; }
+.ps-pact-list li.got .n::after { content: ' ✓'; color: var(--green); }
+.ps-pact-list li.next { background: color-mix(in srgb, var(--gold) 14%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+.ps-fill-note { margin: .2rem auto .2rem; max-width: 640px; text-align: center; font-size: .8rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .ps-pact { flex-wrap: wrap; }
+  .ps-pact-toggle { width: 100%; justify-content: center; }
+  .ps-pact-list li { grid-template-columns: 2.4rem 5.4rem minmax(0, 1fr); }
+  .ps-pact-list li .left { grid-column: 2 / -1; }
+}
 .ps-chip { display: inline-block; margin-left: .2rem; padding: .05rem .55rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--gold2); font-weight: 600; font-size: .8rem; }
 .ps-ok { color: var(--green); font-weight: 600; }
 /* Bước 2: 5 ô xếp như màn hình tiến độ mùa trong game */
