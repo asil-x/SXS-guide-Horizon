@@ -1153,9 +1153,10 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .ps-stage .ps-node { position: relative; z-index: 1; }
 .ps-stage .ps-node::before { content: ''; position: absolute; left: 50%; bottom: calc(100% - 40px); z-index: -1; width: 1px; height: 700px; margin: 0; background: rgba(225, 228, 240, .38); }
 /* ô hình thoi viền kem, huy hiệu tròn vàng ô liu, biểu tượng kem */
-.ps-stage .ps-node-ico { width: 80px; height: 80px; margin: 14px 0 4px; border-radius: 16px; background: linear-gradient(135deg, #fbf7df, #e6deb0); border: 2px solid #fffbea; box-shadow: 0 0 0 2px rgba(70, 58, 20, .55), 0 0 18px rgba(255, 244, 190, .25), 0 8px 20px rgba(0, 0, 0, .55); }
-.ps-node-medal { display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%; transform: rotate(-45deg); background: radial-gradient(circle at 50% 38%, #e2dc86 0%, #c2ba4e 55%, #958e33 100%); box-shadow: inset 0 0 0 2px rgba(255, 250, 215, .75), inset 0 -4px 8px rgba(80, 70, 10, .35); }
-.ps-stage .ps-node-ico img { width: 52px; height: 52px; transform: none; filter: drop-shadow(0 1px 1px rgba(60, 50, 8, .55)); }
+/* Giống ô trong game: hình thoi nền tối viền xám trắng (2 lớp), huy hiệu tròn vàng chanh-ô liu viền sáng, biểu tượng kem nét ô liu */
+.ps-stage .ps-node-ico { width: 80px; height: 80px; margin: 14px 0 4px; border-radius: 14px; background: linear-gradient(135deg, rgba(46, 48, 74, .94), rgba(24, 24, 42, .94)); border: 2px solid #e6e6ef; box-shadow: inset 0 0 0 3px rgba(24, 24, 42, .95), inset 0 0 0 4px rgba(230, 230, 239, .5), 0 0 14px rgba(0, 0, 0, .45), 0 8px 18px rgba(0, 0, 0, .5); }
+.ps-node-medal { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; transform: rotate(-45deg); background: radial-gradient(circle at 50% 40%, #e4dd5a 0%, #ccc43c 52%, #a8a02a 100%); box-shadow: inset 0 0 0 2.5px #f1eba6, inset 0 -5px 10px rgba(90, 80, 10, .35), 0 0 0 2px rgba(20, 20, 30, .7); }
+.ps-stage .ps-node-ico img { width: 50px; height: 50px; transform: none; filter: sepia(1) saturate(1.9) hue-rotate(8deg) brightness(1.08) drop-shadow(0 1px 1px rgba(70, 60, 8, .6)); }
 .ps-stage .ps-node-name { position: relative; z-index: 2; margin-top: -12px; padding: .08rem .55rem; border-radius: 6px; background: rgba(22, 22, 38, .82); color: #fff; font-size: .8rem; font-weight: 700; text-shadow: none; white-space: nowrap; }
 .ps-stage .ps-node-in { width: 5rem; padding: .15rem .3rem; border-color: rgba(255, 255, 255, .18); background: rgba(10, 12, 24, .55); color: #a9ec7a; font-size: 1.2rem; }
 .ps-stage .ps-node-in::placeholder { color: #a9ec7a; }
@@ -1215,7 +1216,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
   .ps-stage-score small { font-size: .6rem; max-width: 4.5rem; }
   .ps-stage-score b { font-size: 1.2rem; }
   .ps-stage .ps-node-ico { width: 62px; height: 62px; }
-  .ps-node-medal { width: 54px; height: 54px; }
+  .ps-node-medal { width: 50px; height: 50px; }
   .ps-stage .ps-node-ico img { width: 40px; height: 40px; }
   .ps-stage .ps-node-name { font-size: .66rem; padding: .05rem .4rem; white-space: normal; }
   .ps-stage .ps-node-in { width: 4.2rem; font-size: 1.05rem; }
