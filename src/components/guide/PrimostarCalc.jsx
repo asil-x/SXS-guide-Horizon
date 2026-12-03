@@ -161,7 +161,7 @@ export function PrimostarCalc() {
             return (
               <div key={k} className='ps-sys'>
                 <img src={asset(ICON[k])} alt='' onError={onImgError} />
-                <Field label={t('ps.sys.' + k)} hint={t('ps.sysHint.' + k, { p: r.w })} value={lv[k] ?? ''} placeholder='0'
+                <Field label={t('ps.sys.' + k)} hint={t('ps.sysHint.' + k, { p: r.w, f: S.floor, f2: S.floor + 2, f5: S.floor + 5, f15: S.floor + 15, rf: S.relicFloor, rf1: S.relicFloor + 1 })} value={lv[k] ?? ''} placeholder='0'
                   onChange={(v) => setLv((x) => ({ ...x, [k]: v }))} warn={warn} />
                 {k === 'char' && <Field label={t('ps.xp')} value={xpPct} onChange={setXpPct} suffix='%' hint={t('ps.xpHint', { p: r.w })} max={100} />}
                 {COUNT_MAX[k] && (
