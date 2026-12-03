@@ -16,11 +16,13 @@ const KEY_LEVELS = [50, 100];
 
 const fmt = (s, v) => (s.pct ? '+' + Math.round(v) / 100 + '%' : '+' + Math.round(v).toLocaleString('en-US'));
 
-/** Bảng đồng hành theo nhánh class. */
-export function CompanionTable() {
+/** Bảng đồng hành theo nhánh class. db: bản cho phần Dữ liệu (thêm tab Tất cả, ô tìm tên, lọc theo quà). */
+export function CompanionTable({ db = false }) {
   const { t } = useLang();
   const [D, setD] = useState(null);
-  const [line, setLine] = useState('Sage');
+  const [line, setLine] = useState(db ? 'All' : 'Sage');
+  const [q, setQ] = useState('');
+  const [gift, setGift] = useState('');
   const [stat, setStat] = useState('');
   const [sel, setSel] = useState(null);
   useEffect(() => {
@@ -30,7 +32,7 @@ export function CompanionTable() {
       // link chia sẻ: ?c=<id> mở thẳng đồng hành đó
       const id = Number(new URLSearchParams(location.search).get('c'));
       const c = id && data.comps.find((x) => x.id === id);
-      if (c) { setLine(c.line); setSel(c); }
+      if (c) { if (!db) setLine(c.line); setSel(c); }
     });
   }, []);
   const pick = (c) => {
@@ -41,7 +43,14 @@ export function CompanionTable() {
   };
 
   const pctStats = useMemo(() => (D ? D.stats.filter((s) => s.pct) : []), [D]);
-  const inLine = useMemo(() => (D ? D.comps.filter((c) => c.line === line) : []), [D, line]);
+  const inLine = useMemo(() => {
+    if (!D) return [];
+    const k = q.trim().toLowerCase();
+    return D.comps.filter((c) => (line === 'All' || c.line === line) && (!gift || c.like === gift)
+      && (!k || c.name.toLowerCase().includes(k) || String(c.kingdom || '').toLowerCase().includes(k)));
+  }, [D, line, q, gift]);
+  const gifts = useMemo(() => (D ? [...new Set(D.comps.map((c) => c.like).filter(Boolean))].sort() : []), [D]);
+  const tabs = db ? [{ key: 'All', icon: 'logo.webp' }, ...LINES] : LINES;
   // chỉ số % có xuất hiện ở nhánh đang xem (để làm nút lọc)
   const lineStats = useMemo(() => pctStats.filter((s) => inLine.some((c) => (c.curve[s.k] || []).some((v) => v > 0))), [pctStats, inLine]);
   const rows = useMemo(() => {
@@ -60,16 +69,26 @@ export function CompanionTable() {
 
   return (
     <div className='cp-tool'>
-      <div className='cp-lines' role='tablist'>
-        {LINES.map((l) => (
+      <div className={'cp-lines' + (db ? ' five' : '')} role='tablist'>
+        {tabs.map((l) => (
           <button key={l.key} type='button' role='tab' aria-selected={l.key === line} className={l.key === line ? 'on' : ''} onClick={() => { setLine(l.key); setStat(''); }}>
             <img src={asset(l.icon)} alt='' onError={onImgError} />
-            <span>{l.key}</span>
-            <small>{D.comps.filter((c) => c.line === l.key).length}</small>
+            <span>{l.key === 'All' ? t('cp.all') : l.key}</span>
+            <small>{l.key === 'All' ? D.comps.length : D.comps.filter((c) => c.line === l.key).length}</small>
           </button>
         ))}
       </div>
 
+      {db && (
+        <div className='toolbar cp-search'>
+          <input className='input' placeholder={t('cp.search')} value={q} onChange={(e) => setQ(e.target.value)} />
+          <select className='select' value={gift} onChange={(e) => setGift(e.target.value)}>
+            <option value=''>{t('cp.allGifts')}</option>
+            {gifts.map((g) => <option key={g} value={g}>{g}</option>)}
+          </select>
+          <span className='muted'>{t('db.count', { a: rows.length, b: D.comps.length })}</span>
+        </div>
+      )}
       <div className='cp-filter'>
         <span className='muted'>{t('cp.filter')}</span>
         <button type='button' className={'cp-fchip' + (!stat ? ' on' : '')} onClick={() => setStat('')}>{t('cp.all')}</button>
@@ -92,7 +111,7 @@ export function CompanionTable() {
                 <td>
                   <button type='button' className='cp-who' onClick={() => pick(c)} title={t('cp.open')}>
                     <img src={asset(c.face)} alt='' loading='lazy' onError={onImgError} />
-                    <span><b>{c.name}</b><small>{c.kingdom}</small></span>
+                    <span><b>{c.name}</b><small>{line === 'All' ? c.line + ' · ' : ''}{c.kingdom}</small></span>
                   </button>
                 </td>
                 {KEY_LEVELS.map((lv) => <td key={lv}><div className='cp-chips'>{chips(c, idx(lv))}</div></td>)}

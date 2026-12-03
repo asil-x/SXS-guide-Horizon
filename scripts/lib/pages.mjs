@@ -18,7 +18,7 @@ const DB_FULL = { 'destiny-fruit': { title: 'Tỉ lệ rơi Destiny Fruit', desc
 const DB_DESC = {
   skills: 'Tra cứu skill của mọi class: mô tả, nguyên tố, độ hiếm.',
   fantomons: 'Tra cứu Fantomon: chỉ số, skill và cách nuôi.',
-  companions: 'Tra cứu đồng hành: quà thích, skill theo rank.',
+  companions: 'Tra cứu 90 đồng hành: chỉ số Affinity theo level, quà thích và skill khi chiến đấu theo từng class.',
   items: 'Tra cứu vật phẩm và nguồn kiếm.',
   relics: 'Tra cứu cổ vật: chỉ số theo level và sao, bộ và nơi rơi.',
 };

@@ -8,9 +8,12 @@ import RelicInspector from '../components/db/RelicInspector.jsx';
 import SkillInspector from '../components/db/SkillInspector.jsx';
 import FantomonInspector from '../components/db/FantomonInspector.jsx';
 import FruitRates from '../components/db/FruitRates.jsx';
+import { CompanionTable } from '../components/guide/CompanionTable.jsx';
+
+const CompanionInspector = () => <div className='guide-body'><CompanionTable db /></div>;
 
 // Loại dữ liệu có trang tra cứu riêng (dữ liệu tự tải trong component).
-const CUSTOM = { relics: RelicInspector, skills: SkillInspector, fantomons: FantomonInspector, 'destiny-fruit': FruitRates };
+const CUSTOM = { relics: RelicInspector, skills: SkillInspector, fantomons: FantomonInspector, 'destiny-fruit': FruitRates, companions: CompanionInspector };
 
 
 const PAGE = 120;
