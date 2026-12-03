@@ -25,7 +25,7 @@ const SCORE = [
   ['Season 3', '100', '14', '5', '6', '26', '13', '65'],
   ['Season 4', '100', '17', '5', '11', '28', '7', '120'],
   ['Season 5', '100', '18', '6', '12', '30', '4', '150'],
-  ['Season 6', '100', '13', '4', '5', '18', '3', '200'],
+  ['Season 6', '100', '20', '6', '12', '35', '2.6', '200'],
 ];
 
 const SHOPS = [
@@ -85,7 +85,7 @@ export default function Page() {
       <p>Two takeaways from the table:</p>
       <ul>
         <li><strong>Relics give the most points</strong> per level in every season, followed by gear. Skills give the least.</li>
-        <li>The conversion factor drops sharply each season (100 → 3), so later seasons give far more Primostar than earlier ones. That is also why Astral Pact milestones climb so fast.</li>
+        <li>The conversion factor drops sharply each season (100 → 2.6), so later seasons give far more Primostar than earlier ones. That is also why Astral Pact milestones climb so fast.</li>
       </ul>
       <p>Season Level can only be bought at the season’s highest tier (e.g. Ethereal III in Season 6), and unlocks gradually with your Season Character Level.</p>
 

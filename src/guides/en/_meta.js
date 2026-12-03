@@ -16,7 +16,7 @@ export default {
   'sword-x-staff-how-to-play-sage': { title: 'How to play Sage', desc: 'Healing, summons and support.', short: 'Sage' },
   'sword-x-staff-how-to-play-sorcerer': { title: 'How to play Sorcerer', desc: 'Area magic and crowd control.', short: 'Sorcerer' },
   'sword-x-staff-exp-calculator': { title: 'EXP calculator', desc: 'How much EXP your character or Fantomon needs to reach a level, and how long it takes in the Bed.', short: 'EXP calculator' },
-  'sword-x-staff-primostar-calculator': { title: 'Primostar calculator', desc: 'Enter your current levels, see how many Primostars you get this season and what to raise to reach your goal.', short: 'Primostar calculator' },
+  'sword-x-staff-primostar-calculator': { title: 'Primostar calculator', desc: 'Copy the 5 numbers from the Progression tab, see how many Primostars you get this season and what to raise to reach your goal.', short: 'Primostar calculator' },
   'sword-x-staff-roadmap': { title: 'Server roadmap & unlock calendar', desc: 'Enter your server start date to see when every kingdom, Daily Dungeon (with Power per difficulty), Class Ascension, season map and Aeonic Gacha opens.', short: 'Server roadmap' },
   'sword-x-staff-season-primostar': { title: 'Season, Primostar & Astral Pact: what you keep each season', desc: 'Primostar, Astral Pact, Kingdom Shop and an end-of-season checklist.', short: 'Season & Primostar' },
   'sword-x-staff-wheel-of-destiny-priority': { title: 'Wheel of Destiny priority', desc: 'Which slots to prioritize on the Wheel of Destiny.' },

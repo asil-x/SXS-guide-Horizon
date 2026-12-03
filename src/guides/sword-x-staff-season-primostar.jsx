@@ -36,7 +36,7 @@ const SCORE = [
   ['Season 3', '100', '14', '5', '6', '26', '13', '65'],
   ['Season 4', '100', '17', '5', '11', '28', '7', '120'],
   ['Season 5', '100', '18', '6', '12', '30', '4', '150'],
-  ['Season 6', '100', '13', '4', '5', '18', '3', '200'],
+  ['Season 6', '100', '20', '6', '12', '35', '2,6', '200'],
 ];
 
 const SHOPS = [
@@ -96,7 +96,7 @@ export default function Page() {
       <p>Hai điều rút ra từ bảng:</p>
       <ul>
         <li><strong>Cổ vật cho nhiều điểm nhất</strong> trên mỗi level ở mọi mùa, sau đó là trang bị. Skill cho ít nhất.</li>
-        <li>Hệ số quy đổi giảm mạnh qua từng mùa (100 → 3), nên Primostar ở mùa sau nhiều hơn hẳn mùa trước. Đây là lý do mốc Astral Pact cũng tăng rất nhanh.</li>
+        <li>Hệ số quy đổi giảm mạnh qua từng mùa (100 → 2,6), nên Primostar ở mùa sau nhiều hơn hẳn mùa trước. Đây là lý do mốc Astral Pact cũng tăng rất nhanh.</li>
       </ul>
       <p>Season Level chỉ mua được ở bậc cao nhất của mùa (vd. Ethereal III ở Season 6), và mở dần theo Season Character Level của bạn.</p>
 

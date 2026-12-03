@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { asset, onImgError } from '../../lib/img.js';
 import { useLang, useT } from '../../i18n/index.jsx';
 import { useSeason } from '../../lib/season.js';
-import { expStep, seasonOf, tableMax } from '../../lib/primostar-calc.js';
+import { absMax, expStep, seasonOf } from '../../lib/primostar-calc.js';
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const compact = (n) => {
@@ -71,7 +71,7 @@ export function ExpCalc() {
 
   const S = seasonOf(D, season);
   const sysKey = kind === 'pet' ? 'fant' : 'char';
-  const top = tableMax(D, season, sysKey);
+  const top = absMax(D, season, sysKey);
   const a = Math.min(Math.max(1, Number(from) || 1), top);
   const b = Math.min(Math.max(a, Number(to) || Math.min(a + 1, top)), top);
   const steps = [];
