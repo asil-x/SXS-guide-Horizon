@@ -123,6 +123,38 @@ export function sclFor(D, season, key, perItem) {
   return null;
 }
 
+/**
+ * Kế hoạch kết hợp tự động để thêm `need` điểm: lấp phần còn trống trong giới hạn của Season Character Level
+ * (hệ nhiều điểm mỗi level trước, để tổng số level cần nâng ít nhất); thiếu thì lên thêm 1 Season Character Level
+ * (được điểm và mở thêm giới hạn) rồi lấp tiếp. totals/counts theo hệ. Trả về { plan, short } (short > 0: cả mùa không đủ).
+ */
+export function autoPlan(D, season, totals, counts, need) {
+  const S = seasonOf(D, season);
+  const plan = { char: 0, gear: 0, skill: 0, fant: 0, relic: 0 };
+  let rest = need;
+  const order = SYSTEMS.filter((x) => x.key !== 'char').sort((a, b) => S.w[b.wi] - S.w[a.wi]);
+  const charMax = tableMax(D, season, 'char');
+  for (let guard = 0; rest > 0 && guard < 1000; guard++) {
+    const scl = (totals.char || 0) + plan.char;
+    for (const x of order) {
+      if (rest <= 0) break;
+      const k = x.key, w = S.w[x.wi], n = Math.max(1, counts[k] || x.slots);
+      const capOne = capOf(D, season, scl, k);
+      const cap = capOne == null ? 0 : Math.min(seasonMaxOne(D, season, k), capOne) * n;
+      const room = cap - (totals[k] || 0) - plan[k];
+      if (room <= 0) continue;
+      const take = Math.min(room, Math.ceil(rest / w));
+      plan[k] += take;
+      rest -= take * w;
+    }
+    if (rest <= 0) break;
+    if ((totals.char || 0) + plan.char >= charMax) break; // hết chỗ cả nhân vật
+    plan.char += 1;
+    rest -= S.w[0];
+  }
+  return { plan, short: Math.max(0, rest) };
+}
+
 /** EXP để nhân vật ('char') hoặc Fantomon ('fant') lên từ level tuyệt đối L tới L+1. */
 export const expStep = (D, kind, season, L) => stepCost(D, season, kind, L).exp || 0;
 

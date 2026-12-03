@@ -788,6 +788,27 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .ps-pact img { width: 36px; height: 36px; object-fit: contain; }
 .ps-chip { display: inline-block; margin-left: .2rem; padding: .05rem .55rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--gold2); font-weight: 600; font-size: .8rem; }
 .ps-ok { color: var(--green); font-weight: 600; }
+.ps-plan-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .3rem 0 .6rem; }
+.ps-plan-actions .btn[disabled] { opacity: .45; cursor: default; }
+.ps-plan-in { width: 6.5rem; padding: .4rem .6rem; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.ps-table tr.ps-bad td { background: color-mix(in srgb, var(--red) 6%, transparent); }
+.ps-plan-sum { display: flex; flex-direction: column; gap: .6rem; margin-top: .8rem; padding: .9rem 1rem; border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); }
+.ps-plan-sum b { color: var(--gold2); font-size: 1.05rem; }
+.ps-plan-sum p { margin: 0; }
+.ps-plan-res { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+@media (max-width: 640px) {
+  /* Bảng kế hoạch thành thẻ: tên + ô nhập trên một hàng, các số liệu xuống dưới có nhãn. */
+  .ps-plan .table-wrap > table { min-width: 0; }
+  .ps-plan table, .ps-plan tbody { display: block; }
+  .ps-plan thead { display: none; }
+  .ps-plan tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .8rem; padding: .7rem .8rem; border-bottom: 1px solid var(--line); }
+  .ps-plan td { display: block; padding: 0 !important; border: 0 !important; background: none !important; text-align: left !important; }
+  .ps-plan td.ps-pn { align-self: center; }
+  .ps-plan td.ps-pt, .ps-plan td.ps-pc { grid-column: 1 / -1; }
+  .ps-plan td.ps-pp { grid-column: 1 / -1; }
+  .ps-plan td[data-label]::before { content: attr(data-label) ': '; color: var(--muted); font-size: .78rem; }
+  .ps-plan tr.ps-bad { background: color-mix(in srgb, var(--red) 6%, transparent); }
+}
 .ps-warn-box { padding: .6rem .8rem; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--red) 45%, var(--line)); background: color-mix(in srgb, var(--red) 8%, transparent); color: #f2b2ae; font-size: .9rem; }
 .ps-table td { vertical-align: top; }
 .ps-table td .muted { font-size: .75rem; }

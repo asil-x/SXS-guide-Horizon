@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { asset, onImgError } from '../../lib/img.js';
 import { useT } from '../../i18n/index.jsx';
 import { useSeason } from '../../lib/season.js';
-import { SYSTEMS, capOf, costTotals, expStep, pointsToGoal, seasonMaxOne, seasonOf, seasonResult, sclFor } from '../../lib/primostar-calc.js';
+import { SYSTEMS, autoPlan, capOf, costTotals, expStep, pointsToGoal, seasonMaxOne, seasonOf, seasonResult, sclFor } from '../../lib/primostar-calc.js';
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const compact = (n) => {
@@ -27,13 +27,18 @@ function Cost({ cost, sysKey }) {
   if (!keys.length) return <span className='muted'>—</span>;
   return (
     <span className='ps-cost'>
-      {keys.map((k) => (
-        <span key={k} className='ps-res' title={t('ps.res.' + (k === 'exp' ? sysKey + 'Exp' : k))}>
-          {RES_ICON[k] && <img src={asset(RES_ICON[k])} alt='' onError={onImgError} />}
-          {compact(cost[k])}{k === 'exp' && ' EXP'}
-          {k === 'exp' && sysKey === 'fant' && <small> ≈ {compact(cost[k] / 2000)} Deluxe Treats</small>}
-        </span>
-      ))}
+      {keys.map((k) => {
+        // exp của một hệ (sysKey), hoặc charExp / fantExp khi cộng nhiều hệ lại
+        const sk = k === 'charExp' ? 'char' : k === 'fantExp' ? 'fant' : sysKey;
+        const isExp = k === 'exp' || k === 'charExp' || k === 'fantExp';
+        return (
+          <span key={k} className='ps-res' title={t('ps.res.' + (isExp ? sk + 'Exp' : k))}>
+            {RES_ICON[k] && <img src={asset(RES_ICON[k])} alt='' onError={onImgError} />}
+            {compact(cost[k])}{isExp && (sk === 'char' ? ' EXP' : ' EXP Fantomon')}
+            {isExp && sk === 'fant' && <small> ≈ {compact(cost[k] / 2000)} Deluxe Treats</small>}
+          </span>
+        );
+      })}
     </span>
   );
 }
@@ -63,6 +68,7 @@ export function PrimostarCalc() {
   const [lv, setLv] = useState({});
   const [cnt, setCnt] = useState({});
   const [xpPct, setXpPct] = useState('');
+  const [plan, setPlan] = useState({}); // số level dự định nâng thêm của từng hệ; khoá chưa có = theo máy tự chia
 
   useEffect(() => { import('../../lib/primostar-data.js').then(setD); }, []);
   if (!D) return <div className='loading'>{t('loading')}</div>;
@@ -99,6 +105,30 @@ export function PrimostarCalc() {
     return c;
   };
   const roomPts = rows.filter((r) => r.sys.key !== 'char').reduce((a, r) => a + r.room * r.w, 0);
+
+  // ---- Kế hoạch kết hợp: máy tự chia để đạt mục tiêu, người dùng sửa được từng hệ ----
+  const counts = Object.fromEntries(rows.map((r) => [r.sys.key, r.n]));
+  const auto = autoPlan(D, season, totals, counts, needPts);
+  const edited = SYSTEMS.some((x) => plan[x.key] !== undefined);
+  const add = Object.fromEntries(SYSTEMS.map((x) => [x.key, plan[x.key] !== undefined ? num(plan[x.key]) : auto.plan[x.key]]));
+  const newScl = scl + add.char;
+  const planRows = rows.map((r) => {
+    const k = r.sys.key;
+    const to = r.total + add[k];
+    const capOne = capOf(D, season, newScl, k);
+    const capNew = k === 'char' ? r.max : capOne == null ? 0 : Math.min(r.max, capOne * r.n);
+    const problem = to > r.max ? t('ps.planOverMax', { m: fmt(r.max) })
+      : k !== 'char' && to > capNew ? t('ps.planNeedScl', { s: sclFor(D, season, k, Math.ceil(to / r.n)) ?? '—', c: newScl }) : null;
+    return { ...r, to, capNew, problem, pts: add[k] * r.w, cost: add[k] > 0 ? costOf(k, r.total, to, r.n) : {} };
+  });
+  const planTotals = Object.fromEntries(planRows.map((r) => [r.sys.key, r.to]));
+  const planRes = seasonResult(D, season, planTotals, add.char > 0 ? 0 : xpPct, prevStars);
+  const planCost = {};
+  for (const r of planRows) for (const [res2, v] of Object.entries(r.cost)) {
+    const key = res2 === 'exp' ? r.sys.key + 'Exp' : res2;
+    planCost[key] = (planCost[key] || 0) + v;
+  }
+  const planGain = planRes.points - res.points;
   const name = (k) => (k === 'char' ? t('ps.short.char') : t('ps.sys.' + k));
   const rate = String(S.rate).replace('.', t('ps.dec'));
 
@@ -234,6 +264,59 @@ export function PrimostarCalc() {
           </p>
         )}
         <p className='muted ps-note'>{t('ps.note')}</p>
+      </section>
+
+      <section className='ps-step ps-plan'>
+        <h3 className='ps-h'><span>5</span>{t('ps.step5')}</h3>
+        <p className='muted ps-sub'>{needPts > 0 ? t('ps.planHint') : t('ps.planNoGoal')}</p>
+        <div className='ps-plan-actions'>
+          {needPts > 0 && <button type='button' className='btn' onClick={() => setPlan({})} disabled={!edited}>{t('ps.planAuto')}</button>}
+          <button type='button' className='btn' onClick={() => setPlan(Object.fromEntries(SYSTEMS.map((x) => [x.key, 0])))}>{t('ps.planClear')}</button>
+        </div>
+        <div className='table-wrap'>
+          <table className='data-table ps-table'>
+            <thead>
+              <tr><th>{t('ps.col.sys')}</th><th>{t('ps.col.add')}</th><th>{t('ps.col.newTotal')}</th><th className='num'>{t('ps.col.pts')}</th><th>{t('ps.col.cost')}</th></tr>
+            </thead>
+            <tbody>
+              {planRows.map((r) => {
+                const k = r.sys.key;
+                return (
+                  <tr key={k} className={r.problem ? 'ps-bad' : ''}>
+                    <td className='ps-pn'><b>{name(k)}</b></td>
+                    <td className='ps-pi'>
+                      <input className='input ps-plan-in' type='number' inputMode='numeric' min='0' aria-label={t('ps.col.add') + ' ' + name(k)}
+                        value={plan[k] !== undefined ? plan[k] : auto.plan[k]}
+                        onChange={(e) => setPlan((x) => ({ ...x, [k]: e.target.value === '' ? '' : Math.max(0, Math.floor(Number(e.target.value) || 0)) }))} />
+                    </td>
+                    <td className='ps-pt' data-label={t('ps.col.newTotal')}>
+                      {fmt(r.total)} → <b>{fmt(r.to)}</b>
+                      {k !== 'char' && <div className='muted'>{t('ps.planCap', { c: fmt(r.capNew) })}</div>}
+                      {r.problem && <small className='ps-warn'>{r.problem}</small>}
+                    </td>
+                    <td className='num ps-pp' data-label={t('ps.col.pts')}>+{fmt(r.pts)}</td>
+                    <td className='ps-pc' data-label={t('ps.col.cost')}>{add[k] > 0 ? <Cost cost={r.cost} sysKey={k} /> : <span className='muted'>—</span>}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div className='ps-plan-sum'>
+          <div>
+            <b>{t('ps.planSum', { p: fmt(planGain), s: fmt(planRes.stars) })}</b>
+            {season > 1 && <span> {t('ps.planSumTotal', { t: fmt(planRes.total) })}</span>}
+            <div className='muted'>{t('ps.planScl', { s: newScl })}</div>
+          </div>
+          {goal > 0 && (planRes.total >= goal
+            ? <p className='ps-ok'>{t('ps.planOk', { g: fmt(goal) })}</p>
+            : <p className='ps-warn-box'>{!edited && auto.short > 0
+              ? t('ps.planImpossible', { m: fmt(auto.short) })
+              : t('ps.planShort', { m: fmt(pointsToGoal(D, season, planRes.points, goal, prevStars)), n: fmt(goal - planRes.total), g: fmt(goal) })}</p>)}
+          {Object.keys(planCost).length > 0 && (
+            <div className='ps-plan-res'><span className='muted'>{t('ps.planRes')}:</span> <Cost cost={planCost} sysKey='char' /></div>
+          )}
+        </div>
       </section>
     </div>
   );
