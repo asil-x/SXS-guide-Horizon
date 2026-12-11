@@ -39,10 +39,10 @@ export default function App() {
   const tierList = guidesIn('guide').find((g) => g.slug === 'sword-x-staff-class-tier-list');
   const menus = [
     { label: t('nav.build'), items: [...guidesIn('class').map(item), ...(tierList ? [item(tierList)] : [])] },
-    { label: t('nav.guides'), items: guidesIn('guide').map(item) },
+    { label: t('nav.guides'), items: guidesIn('guide').filter((g) => g.slug !== 'sword-x-staff-codes').map(item) }, // Gift Code đã có nút riêng
     { label: t('nav.tools'), items: guidesIn('tool').map((g) => ({ ...item(g), label: g.title })) },
     { label: t('nav.data'), items: DB_KINDS.map((d) => ({ to: '/db/' + d.key, label: t('db.' + d.key), icon: d.icon })) },
-  ];
+  ].filter((m) => m.items.length);
   const inMenu = (m) => m.items.some((i) => i.to === pathname);
 
   return (

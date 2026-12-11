@@ -11,6 +11,12 @@ const metas = import.meta.glob('../guides/*/_meta.js', { eager: true, import: 'd
 
 export const CATEGORIES = [{ key: 'class' }, { key: 'guide' }, { key: 'tool' }];
 
+// Đang viết lại Build + Hướng dẫn: tạm ẩn chúng (link cũ hiện thông báo), chỉ giữ Công cụ, Gift Code và Dữ liệu.
+// Đổi thành false để hiện lại toàn bộ.
+export const MAINTENANCE = true;
+const KEEP_SLUGS = new Set(['sword-x-staff-codes']);
+export const isHidden = (g) => MAINTENANCE && g.category !== 'tool' && !KEEP_SLUGS.has(g.slug);
+
 const catIndex = (g) => {
   const i = CATEGORIES.findIndex((c) => c.key === g.category);
   return i < 0 ? CATEGORIES.length : i;
@@ -42,10 +48,12 @@ export function guidesFor(lang) {
 export function useGuides() {
   const { lang } = useLang();
   return useMemo(() => {
-    const list = guidesFor(lang);
+    const all = guidesFor(lang);
+    const list = all.filter((g) => !isHidden(g));
     return {
       GUIDES: list,
-      getGuide: (slug) => list.find((g) => g.slug === slug),
+      // bài đang ẩn vẫn trả về (kèm hidden) để trang bài hiện thông báo thay vì 404
+      getGuide: (slug) => { const g = all.find((x) => x.slug === slug); return g && isHidden(g) ? { ...g, hidden: true } : g; },
       guidesIn: (category) => list.filter((g) => g.category === category),
     };
   }, [lang]);

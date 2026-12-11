@@ -5,6 +5,7 @@ import { useGuides } from '../lib/site.js';
 import { asset, cssUrl, onImgError } from '../lib/img.js';
 import { useLang } from '../i18n/index.jsx';
 import NotFound from './NotFound.jsx';
+import Maintenance from '../components/Maintenance.jsx';
 
 const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -84,6 +85,7 @@ export default function Guide() {
   }, [g]);
 
   if (!g) return <NotFound />;
+  if (g.hidden) return <Maintenance title={g.title} />;
   const siblings = guidesIn(g.category);
   const idx = siblings.findIndex((x) => x.slug === g.slug);
   const prev = siblings[idx - 1];
