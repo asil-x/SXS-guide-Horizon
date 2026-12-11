@@ -950,20 +950,12 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .quest-grid.even { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .quest-grid.even .quest { min-height: 230px; }
 
-/* Bảo trì: thông báo + game chạy nhảy */
+/* Bảo trì: thông báo đang cập nhật */
 .maint { margin: 1.2rem 0 1.6rem; padding: 1.4rem 1.5rem; border: 1px solid var(--line2); border-left: 4px solid var(--gold); border-radius: var(--radius); background: color-mix(in srgb, var(--gold) 6%, var(--panel)); }
 .maint h2 { margin: 0 0 .4rem; }
 .maint p { margin: .3rem 0 .8rem; color: var(--text); }
-.maint .maint-play { margin-top: 1rem; color: var(--muted); font-size: .9rem; }
 .maint-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .maint-page { max-width: 820px; margin: 2rem auto; }
-.runner { position: relative; margin-top: .5rem; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, #0c111b, #121a28); overflow: hidden; cursor: pointer; user-select: none; touch-action: manipulation; }
-.runner canvas { display: block; }
-.runner-score { position: absolute; top: .55rem; right: .8rem; display: flex; gap: .9rem; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; color: var(--muted); }
-.runner-score b { color: var(--gold2); }
-.runner-msg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; pointer-events: none; text-align: center; }
-.runner-msg b { padding: .35rem .9rem; border-radius: 999px; background: rgba(8, 11, 18, .75); color: var(--gold2); }
-.runner-msg small { color: var(--muted); }
 
 /* Bảng Đồng hành */
 .cp-lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin-bottom: .9rem; }

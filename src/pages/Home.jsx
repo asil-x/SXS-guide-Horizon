@@ -66,8 +66,6 @@ export default function Home() {
         </section>
       ) : (
         <>
-          {MAINTENANCE && <Maintenance home />}
-
           <section className='block'>
             <div className='block-head'><h2>{t('home.roadmap')}</h2><span className='muted'>{t('home.roadmap.desc')}</span></div>
             <RoadmapMini />
@@ -87,6 +85,8 @@ export default function Home() {
               </div>
             </section>
           )}
+
+          {MAINTENANCE && <Maintenance home />}
 
           {!MAINTENANCE && <>
           <section className='block'>

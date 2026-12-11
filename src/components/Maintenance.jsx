@@ -1,8 +1,7 @@
-// Thông báo "đang cập nhật lại hướng dẫn" (trang chủ và các bài đang tạm ẩn) kèm game chạy nhảy cho đỡ chán.
+// Thông báo "đang cập nhật lại hướng dẫn" (trang chủ và các bài đang tạm ẩn).
 import { Link } from 'react-router-dom';
 import { useT } from '../i18n/index.jsx';
 import { useGuides } from '../lib/site.js';
-import RunnerGame from './RunnerGame.jsx';
 
 export default function Maintenance({ home = false, title }) {
   const t = useT();
@@ -18,8 +17,6 @@ export default function Maintenance({ home = false, title }) {
           <Link className='btn primary' to='/'>{t('mt.home')}</Link>
         </div>
       )}
-      <p className='maint-play'>{t('mt.play')}</p>
-      <RunnerGame />
     </section>
   );
 }
