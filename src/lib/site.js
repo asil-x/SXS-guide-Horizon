@@ -14,7 +14,7 @@ export const CATEGORIES = [{ key: 'class' }, { key: 'guide' }, { key: 'tool' }];
 // Đang viết lại Build + Hướng dẫn: tạm ẩn chúng (link cũ hiện thông báo), chỉ giữ Công cụ, Gift Code và Dữ liệu.
 // Đổi thành false để hiện lại toàn bộ.
 export const MAINTENANCE = true;
-const KEEP_SLUGS = new Set(['sword-x-staff-codes']);
+const KEEP_SLUGS = new Set(['sword-x-staff-codes', 'sword-x-staff-grand-treasure-hunt']); // bài đã mở lại
 export const isHidden = (g) => MAINTENANCE && g.category !== 'tool' && !KEEP_SLUGS.has(g.slug);
 
 const catIndex = (g) => {

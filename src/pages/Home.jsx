@@ -86,6 +86,13 @@ export default function Home() {
             </section>
           )}
 
+          {MAINTENANCE && guides.length > 0 && (
+            <section className='block'>
+              <div className='block-head'><h2>{t('cat.' + CATEGORIES[1].key)}</h2><span className='muted'>{t('cat.' + CATEGORIES[1].key + '.desc')}</span></div>
+              <div className='quest-grid even'>{guides.map((g, i) => <GuideCard key={g.slug} g={g} index={i + 1} />)}</div>
+            </section>
+          )}
+
           {MAINTENANCE && <Maintenance home />}
 
           {!MAINTENANCE && <>
