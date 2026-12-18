@@ -1,44 +1,89 @@
-import { Alert, Img, Tab, Tabs, Tip } from '../../components/guide';
+import { Link } from 'react-router-dom';
+import { Alert, Tip } from '../../components/guide';
+
+const NODES = [
+  ['Raw Ore', '12 × (8–12) ≈ 120', '1,200', '2,280', '~1.35 Iron Hammer swings'],
+  ['Chrono Sand', '10 × (8–12) ≈ 100', '1,000', '1,900', '~1.3 Sand Shovel swings'],
+  ['Rolla', '12 × (80–120) ≈ 1,200', '12,000', '22,800', '~1.35 Gold Pickaxe swings'],
+  ['Monster (Battle Essence)', '150', '1,500', '2,850', '~1.35 Worn Knuckles swings'],
+];
 
 export default function Page() {
   return (
     <>
-      <p><Img src="guides/stamina-screen.webp" alt="sword x staff stamina screen" /></p>
+      <p><Tip>Stamina</Tip> is spent mining nodes and fighting monsters on the world map (Blessed Lands), <strong>5 Stamina each time</strong>. It yields the same four resources as the Material Realms, so in practice it's a free batch of Realm tools every day.</p>
 
-      <h2 id="where-to-spend-stamina">Where to spend Stamina</h2>
-      <p><Tip>Stamina</Tip> in Sword x Staff is only used to gather resources on the map. That is handy, since it basically means extra free resources.</p>
-      <Alert type="blue" title="How you use it changes by season">
-        <p>Each season changes how you should spend <Tip>Stamina</Tip>, depending on what you need at the time.</p>
-        <p>Use this guide as a reference and always optimize for your own needs.</p>
+      <h2 id="income">How much you get per day</h2>
+      <ul>
+        <li>Regenerates 5 per hour (120 a day), up to 300. It fills in 60 hours, so missing a day is fine, but leaving it more than two and a half days wastes some.</li>
+        <li>The free 2-hour AFK Speedup each day: +10.</li>
+        <li>Fantasia Ascent and Vista Dispatch (opens in Season 3): 40 a day between them.</li>
+        <li>Each <Tip>Temporal Crystal</Tip> adds 2 hours of Stamina (+10), along with 2 hours of Bed and Cart.</li>
+      </ul>
+      <p>That's about 150–170 a day, or <strong>30–34 nodes</strong>. The daily task "spend 30 Stamina" also pays 5 <Tip>Worn Knuckles</Tip>.</p>
+
+      <hr />
+
+      <h2 id="nodes">What each node gives</h2>
+      <p>Every node is multiplied by your promotion factor, the same as the Material Realms (Champion I is ×10, Master I ×19).</p>
+      <table className="data-table">
+        <thead>
+          <tr><th>Node</th><th>Base (×1)</th><th>Champion I</th><th>Master I</th><th>Worth about</th></tr>
+        </thead>
+        <tbody>
+          {NODES.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{i === 0 ? <strong>{c}</strong> : c}</td>)}</tr>)}
+        </tbody>
+      </table>
+      <p>A 5-Stamina node is worth about 1.3–1.4 swings of the matching tool, and that ratio is nearly the same for all four. 34 nodes a day come to roughly 45 tools, more than buying the 2 cheap purchases of all four tools (40 tools, 480 <Tip>Dawnium</Tip>; see the <Link to="/guides/sword-x-staff-where-to-spend-dawnium">Dawnium guide</Link>).</p>
+
+      <Alert type="gold" title="What that means">
+        <p>Since every node type is worth the same in tools, the only question is <strong>what you're shortest on</strong>. Use Stamina to patch that gap, and spend Dawnium on tools evenly across all four.</p>
       </Alert>
-      <p>In my opinion, the best early-game use of stamina is simply getting more <Tip>Rolla</Tip>. It is used <em>EVERYWHERE</em> in the game, and early on it is usually what most players get stuck on.</p>
-      <p>You can use <Tip>Rolla</Tip> to buy more items in the daily shop, and refresh the shop to restock everything, up to 10 times a day.</p>
-      <p><Img src="guides/where-to-spend-dawnium.webp" alt="sword x staff daily shop cart" /></p>
-      <p><strong>F2P players should refresh at least 3 times a day</strong> and buy most (ideally all) of the resources in the daily shop.</p>
-      <p>If you care about the season leaderboard, you can focus on <Tip>Raw Ore</Tip> and <Tip>Chrono Sand</Tip>.</p>
 
       <hr />
 
-      <h2 id="resource-nodes">Resource nodes</h2>
-      <p>While farming resources you will find bigger nodes that give more resources.</p>
-      <Tabs>
-        <Tab label="Big nodes">
-          <p><Img src="guides/big-nodes.webp" alt="sword x staff resource big nodes" /></p>
-          <p>You can share them in chat with other players (or your guild) to farm together, with a weekly limit.</p>
-        </Tab>
-        <Tab label="Special nodes">
-          <p><Img src="guides/special-nodes.webp" alt="sword x staff resource special nodes" /></p>
-          <p>Besides the main resources, you can also farm special nodes for gems and cooking ingredients.</p>
-          <p>The daily limit for these is unclear, but you can sell them at the auction house for <Tip>Dawnium</Tip>, which is quite profitable.</p>
-        </Tab>
-      </Tabs>
+      <h2 id="what-to-farm">What to farm</h2>
+      <h3 id="early">Before seasons and early game: Rolla</h3>
+      <p><Tip>Rolla</Tip> goes everywhere: enhancement, gear ascension, shops. The Vendor Booth's General tab sells <Tip>Raw Ore</Tip>, <Tip>Chrono Sand</Tip>, <Tip>Battle Essence</Tip> and <Tip>Basic Treats</Tip> for Rolla (each list gets a random 0–40% cut, and refreshing costs Rolla too). So Rolla converts into everything else, just at a worse rate than mining it directly.</p>
+
+      <h3 id="season">During a season: whichever Season Level you're chasing</h3>
+      <ul>
+        <li><strong>Relics:</strong> every relic Season Level needs both <Tip>Chrono Sand</Tip> and Rolla. In Season 2 the first one (relic 13 → 14) costs 33,750 Chrono Sand and 60,750 Rolla. At Champion I a Sand node gives 1,000, so one level takes about 34 nodes, a full day of Stamina.</li>
+        <li><strong>Gear:</strong> <Tip>Raw Ore</Tip> for enhancement.</li>
+        <li><strong>Skills:</strong> fight monsters for <Tip>Battle Essence</Tip>.</li>
+      </ul>
+      <p>In end-of-season Primostar terms (Season 2): each relic Season Level scores 33 points, gear 18, Fantomon 8, skill 7 (character level 100). To see which is worth most for your account, use the <Link to="/guides/sword-x-staff-season-primostar">Season & Primostar guide</Link>.</p>
 
       <hr />
 
-      <h2 id="setting-up-auto">Setting up auto</h2>
-      <p>The first time you tap a node to farm it manually, just press the auto button that appears above the chat box.</p>
-      <p><Img src="guides/auto-farm.webp" alt="sword x staff resource auto farm" /></p>
-      <p>It lets you choose how much stamina to spend on that resource, and your character will gather it automatically.</p>
+      <h2 id="grand-ore-mine">Grand Ore Mines</h2>
+      <p>While you mine, a Grand Ore Mine of the same kind sometimes appears and pays twice a normal node. Purrwikimania estimates about 5% per node, and the game has a guarantee (if it counts Stamina, at least one every 15 nodes).</p>
+      <p>Whoever finds one can share an invite in chat. Everyone gets <strong>50 extra mining attempts a week</strong> reserved for invited Grand Ore Mines. A guild that shares them often, plus clicking invites until you've used all 50 each week, is free resources.</p>
+
+      <hr />
+
+      <h2 id="gathering">Map gathering: daily limits</h2>
+      <p>Besides Stamina nodes, each kingdom has gathering spots that refill over time and are shared with everyone on the same map:</p>
+      <table className="data-table">
+        <thead>
+          <tr><th>Kind</th><th>Per day</th><th>Gives</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Gem Mines (from Loong Haven)</td><td>5</td><td>T1 gems; a large mine can give T2 the first time</td></tr>
+          <tr><td>Refined Ore</td><td>4</td><td>110–130 <Tip>Refined Ore</Tip></td></tr>
+          <tr><td>Rare ingredients</td><td>20</td><td>Dishes with temporary stats</td></tr>
+          <tr><td>Epic ingredients</td><td>10</td><td>Dishes with permanent stats</td></tr>
+          <tr><td>Legendary ingredients</td><td>5</td><td>Dishes with permanent stats</td></tr>
+        </tbody>
+      </table>
+      <p>Gems aren't season-bound (see the <Link to="/guides/sword-x-staff-gems">Gems guide</Link>), and Epic and Legendary ingredients give permanent stats, so take the full daily limit when you have time. Sell whatever you don't use at the Auction House for Dawnium.</p>
+
+      <hr />
+
+      <h2 id="auto">Setting up auto</h2>
+      <p>The first time you tap a node yourself, an auto button appears above the chat box. It lets you choose how much Stamina to spend on that resource, and your character goes mining on its own.</p>
+
+      <p className="muted">Sources: Stamina, node, Vendor Booth and gathering-map figures read from game data via Purrwikimania (Primostar planner, Material Realms, Gathering map).</p>
     </>
   );
 }
