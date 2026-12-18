@@ -68,3 +68,18 @@ export const GUARDIAN = [
     { label: 'Counter Sage', techniques: [LS, 'Leap Attack', SWB, SS], charms: [DA, BM, 'Reflective Armor', SP] },
   ] },
 ];
+
+const SE = 'Shadow Erosion', LM = 'Linked Misfortune', SV = 'Shadow Vengeance', MB = 'Mantra of Blessings', NB = "Night's Blessing";
+
+// T4 Dominator
+export const DOMINATOR = [
+  { name: 'PvP', sets: [
+    { label: 'Decoy Clone', techniques: ['Decoy Clone', 'Mana Blast', 'Dark Bullet', 'Shadow Impact'], charms: [MB, SE, LM, SV] },
+    { label: 'Soul Pact', techniques: ['Frenzy Totem', 'Dark Bullet', 'Dark Starburst', 'Shadow of Termination'], charms: ['Soul Pact Resonance', SE, LM, SV] },
+  ] },
+  { name: 'PvE', sets: [
+    { label: 'Semi', techniques: ['Void Blessing', 'Rejuvenating Rain', 'Mana Blast', 'Shadow Impact'], charms: [LM, SE, MB, 'Healing Mastery'] },
+    { label: 'Solo', techniques: ['Dark Bullet', 'Dark Starburst', 'Mana Blast', 'Shadow of Termination'], charms: [NB, LM, SE, SV] },
+    { label: 'AoE', techniques: ['Weakening Hex', 'Abyssal Hand', 'Mana Blast', 'Shadow Impact'], charms: [NB, LM, SE, 'Mana Surge'] },
+  ] },
+];

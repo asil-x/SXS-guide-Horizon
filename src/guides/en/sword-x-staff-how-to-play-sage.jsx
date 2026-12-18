@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { DOMINATOR } from '../../components/guide/horizonBuilds.js';
 
 export default function Page() {
   return (
@@ -70,26 +71,9 @@ export default function Page() {
           <Tab label="Dominator" icon="skills/classes/dominator.png">
             <p>Dominator (Season 2) has <Tip>Dark Starburst</Tip> (3 Dark hits on one target), <Tip>Decoy Clone</Tip> (a clone linked to one enemy: whatever HP it loses, the enemy loses as True DMG), <Tip>Rejuvenating Rain</Tip> and <Tip>Mantra of Blessings</Tip> (a damage buff on the highest-ATK ally).</p>
             <Tabs>
-              <Tab label="Erosion meta (top players)">
-                <Build techniques={['Mana Blast', 'Dark Starburst', 'Dark Bullet', 'Shadow of Termination']} charms={['Linked Misfortune', 'Shadow Erosion', "Night's Blessing", 'Shadow Vengeance']} />
-                <p>4 of 16 top Jade Tide Dominators run exactly these techniques; <Tip>Linked Misfortune</Tip> is in 12 of 16. Variant: <Tip>Abyssal Hand</Tip> (inflicts Slow) instead of <Tip>Dark Bullet</Tip>. <strong>Pet: <Tip>Nyxarchon</Tip></strong> (9 of 16 use it).</p>
-              </Tab>
-              <Tab label="Healer (top players)">
-                <Build techniques={['Frenzy Totem', 'Radiant Restoration', 'Void Blessing', 'Waterling Summon']} charms={['Healing Mastery', 'Mantra of Blessings', 'Overhealing', 'Resurrection']} />
-                <p>The set of the rank 2 Dominator on Jade Tide, a support healer. Two summons act on turn 1, <Tip>Mantra of Blessings</Tip> buffs the team's main DPS and <Tip>Resurrection</Tip> saves one death.</p>
-                <p>If you have the highest ATK in the team, or another Sage already brings Mantra, swap it for <Tip>Shadow Vengeance</Tip>: Mantra only hits the highest-ATK ally and only the highest-rank copy applies.</p>
-              </Tab>
-              <Tab label="AoE Erosion">
-                <Build techniques={['Mana Blast', 'Dark Starburst', 'Dark Bullet', 'Shadow Impact']} charms={['Linked Misfortune', 'Shadow Erosion', 'Mantra of Blessings', 'Aberrancy']} />
-                <p>For crowded stages. <Tip>Aberrancy</Tip> cuts damage from debuffed attackers, and AoE Erosion debuffs nearly everything.</p>
-              </Tab>
-              <Tab label="PvP 1v1">
-                <Build techniques={['Abyssal Hand', 'Dark Starburst', 'Dark Bullet', 'Shadow of Termination']} charms={['Linked Misfortune', 'Shadow Erosion', 'Mantra of Blessings', 'Shadow Vengeance']} />
-                <p>A simple burst set: spread Erosion, slow with <Tip>Abyssal Hand</Tip>, detonate with <Tip>Shadow of Termination</Tip>.</p>
-              </Tab>
-              <Tab label="PvP 4v4 support">
-                <Build techniques={['Void Blessing', 'Decoy Clone', 'Waterling Summon', 'Rejuvenating Rain']} charms={['Aberrancy', 'Shadow Vengeance', 'Mantra of Blessings', 'Resurrection']} />
-                <p>Dominator's highest-voted 4v4 support loadout, close to the rank 19 Dominator's set on Jade Tide. <Tip>Decoy Clone</Tip> deals True DMG through shields and reflects.</p>
+              <Tab label="Horizon build">
+                <p>Horizon's own builds for each mode. Pick a mode below:</p>
+                <BuildSet groups={DOMINATOR} />
               </Tab>
             </Tabs>
           </Tab>

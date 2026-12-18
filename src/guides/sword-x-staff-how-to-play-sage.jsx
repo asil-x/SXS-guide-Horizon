@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { DOMINATOR } from '../components/guide/horizonBuilds.js';
 
 export const meta = {
   title: 'Hướng dẫn chơi Sage',
@@ -80,26 +81,9 @@ export default function Page() {
           <Tab label="Dominator" icon="skills/classes/dominator.png">
             <p>Dominator (Season 2) có <Tip>Dark Starburst</Tip> (3 hit Bóng tối đơn mục tiêu), <Tip>Decoy Clone</Tip> (phân thân nối với một kẻ địch, phân thân mất bao nhiêu HP thì kẻ địch mất bấy nhiêu dưới dạng True DMG), <Tip>Rejuvenating Rain</Tip> và <Tip>Mantra of Blessings</Tip> (buff sát thương cho đồng minh có ATK cao nhất).</p>
             <Tabs>
-              <Tab label="Meta Erosion (top server)">
-                <Build techniques={['Mana Blast', 'Dark Starburst', 'Dark Bullet', 'Shadow of Termination']} charms={['Linked Misfortune', 'Shadow Erosion', "Night's Blessing", 'Shadow Vengeance']} />
-                <p>4/16 Dominator top Jade Tide dùng y hệt bộ technique này; <Tip>Linked Misfortune</Tip> có ở 12/16 người. Biến thể: <Tip>Abyssal Hand</Tip> (gây Slow) thay <Tip>Dark Bullet</Tip>. <strong>Pet: <Tip>Nyxarchon</Tip></strong> (9/16 người dùng).</p>
-              </Tab>
-              <Tab label="Healer (top server)">
-                <Build techniques={['Frenzy Totem', 'Radiant Restoration', 'Void Blessing', 'Waterling Summon']} charms={['Healing Mastery', 'Mantra of Blessings', 'Overhealing', 'Resurrection']} />
-                <p>Bộ của Dominator hạng 2 Jade Tide, một healer hỗ trợ. Hai vật triệu hồi hành động ngay lượt đầu, <Tip>Mantra of Blessings</Tip> buff DPS chính của đội, <Tip>Resurrection</Tip> cứu một người chết.</p>
-                <p>Nếu bạn là người có ATK cao nhất đội, hoặc đã có Sage khác mang Mantra, đổi nó sang <Tip>Shadow Vengeance</Tip>: Mantra chỉ áp lên người ATK cao nhất và chỉ bản cao nhất có hiệu lực.</p>
-              </Tab>
-              <Tab label="Erosion vùng">
-                <Build techniques={['Mana Blast', 'Dark Starburst', 'Dark Bullet', 'Shadow Impact']} charms={['Linked Misfortune', 'Shadow Erosion', 'Mantra of Blessings', 'Aberrancy']} />
-                <p>Cho màn đông quái. <Tip>Aberrancy</Tip> giảm sát thương nhận từ kẻ địch đang dính debuff, mà Erosion vùng gần như rải debuff lên tất cả.</p>
-              </Tab>
-              <Tab label="PvP 1v1">
-                <Build techniques={['Abyssal Hand', 'Dark Starburst', 'Dark Bullet', 'Shadow of Termination']} charms={['Linked Misfortune', 'Shadow Erosion', 'Mantra of Blessings', 'Shadow Vengeance']} />
-                <p>Bộ burst đơn giản: rải Erosion, làm chậm bằng <Tip>Abyssal Hand</Tip>, kích nổ bằng <Tip>Shadow of Termination</Tip>.</p>
-              </Tab>
-              <Tab label="PvP 4v4 hỗ trợ">
-                <Build techniques={['Void Blessing', 'Decoy Clone', 'Waterling Summon', 'Rejuvenating Rain']} charms={['Aberrancy', 'Shadow Vengeance', 'Mantra of Blessings', 'Resurrection']} />
-                <p>Loadout hỗ trợ 4v4 được bình chọn cao nhất cho Dominator, gần giống bộ của Dominator hạng 19 Jade Tide. <Tip>Decoy Clone</Tip> gây True DMG xuyên khiên và phản đòn.</p>
+              <Tab label="Horizon build">
+                <p>Bộ Horizon tự build cho từng chế độ. Chọn chế độ bên dưới:</p>
+                <BuildSet groups={DOMINATOR} />
               </Tab>
             </Tabs>
           </Tab>
