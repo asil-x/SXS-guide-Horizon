@@ -14,7 +14,7 @@ export const meta = {
 export default function Page() {
   return (
     <>
-      <p>Crucible of Hieromon là trận đánh boss <strong>Thánh Thú</strong> (Hieromon) mỗi ngày. Đây là <strong>cuộc đua sát thương</strong>: điểm của bạn chính là tổng sát thương gây ra. Mỗi ngày game mở một tier, quyết định bạn gặp con Thánh Thú nào, ở level và rank nào.</p>
+      <p>Crucible of Hieromon là trận đánh boss <strong>Thánh Thú</strong> (Hieromon) mỗi ngày. Đây là <strong>cuộc đua sát thương</strong>: điểm của bạn chính là tổng sát thương gây ra. Thánh Thú đổi mỗi tuần, còn tier quyết định level và rank của nó. Mỗi trận tối đa <strong>10 hiệp</strong>, nên điều quan trọng là dồn được bao nhiêu sát thương trong khoảng đó.</p>
       <p>Bài này tổng hợp cả 6 Thánh Thú từ dữ liệu game: chúng đánh bằng hệ gì, yếu hệ gì, có cơ chế gì đáng sợ và nên đánh từng con thế nào.</p>
 
       <hr />
@@ -29,6 +29,7 @@ export default function Page() {
         <li><strong>Đánh đúng hệ yếu.</strong> Ba con Storm Griffin, Flamoenix và Yamata no Orochi nhận thêm 20% sát thương từ hệ yếu và giảm 20% từ hệ của chính nó.</li>
         <li><strong>Dưới 50% máu là cuồng nộ.</strong> Cả 6 con đều mạnh lên (thêm SPD, sát thương, có con đổi cả bộ skill) khi xuống dưới 50% HP lần đầu.</li>
         <li><strong>Càng mất máu càng trâu.</strong> Nội tại Mettle of Trial cho thêm 1 tầng tăng chỉ số mỗi 5% HP mất đi, tối đa 10 tầng. Nửa sau trận luôn khó hơn nửa đầu.</li>
+        <li><strong>Món ăn riêng cho Crucible:</strong> Emerald Noodles (công thức của Loong Haven) cho SPD +10% trong 1 trận Crucible. SPD cao hơn nghĩa là nhiều lượt hơn trong 10 hiệp.</li>
         <li><strong>Đòn phản ứng theo sát thương nhận vào.</strong> Hầu hết các con có nội tại tung đòn diện rộng mỗi khi nhận đủ 15% max HP sát thương cộng dồn. Đánh càng nhanh thì càng hay bị phản.</li>
       </ul>
 

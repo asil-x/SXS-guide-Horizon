@@ -32,6 +32,7 @@ const KEEP_SLUGS = new Set([
   'sword-x-staff-destiny-fruits',
   'sword-x-staff-class-change',
   'sword-x-staff-class-tier-list',
+  'sword-x-staff-crucible-of-hieromon',
 ]);
 export const isHidden = (g) => MAINTENANCE && g.category !== 'tool' && !KEEP_SLUGS.has(g.slug);
 

@@ -3,7 +3,7 @@ import { CrucibleLadder, Hieromon } from '../../components/guide';
 export default function Page() {
   return (
     <>
-      <p>The Crucible of Hieromon is a daily boss fight. It is a <strong>damage race</strong>: your score is the total damage you deal. Each day the game opens one tier, which decides which Hieromon you face and at what level and rank.</p>
+      <p>The Crucible of Hieromon is a boss fight against a <strong>Hieromon</strong>. It is a <strong>damage race</strong>: your score is the total damage you deal. The Hieromon changes every week, and the tier decides its level and rank. Each fight lasts at most <strong>10 rounds</strong>, so what matters is how much damage you pack into them.</p>
       <p>This guide covers all 6 Hieromons from the game data: what element they attack with, what they are weak to, which mechanics to watch out for, and how to fight each one.</p>
 
       <hr />
@@ -18,6 +18,7 @@ export default function Page() {
         <li><strong>Hit their weakness.</strong> Storm Griffin, Flamoenix and Yamata no Orochi take 20% more damage from their weak element and 20% less from their own.</li>
         <li><strong>Below 50% HP they rage.</strong> All 6 get stronger (more SPD and damage, some switch their whole skill set) the first time they drop below 50% HP.</li>
         <li><strong>They get tougher as they lose HP.</strong> The Mettle of Trial passive grants 1 stat boost stack for every 5% HP lost, up to 10 stacks. The second half of the fight is always harder than the first.</li>
+        <li><strong>A dish just for the Crucible:</strong> Emerald Noodles (a Loong Haven recipe) gives SPD +10% for 1 Crucible battle. More SPD means more turns inside the 10 rounds.</li>
         <li><strong>Reactive attacks based on damage taken.</strong> Most of them have a passive that unleashes an area attack every time they take 15% of their max HP in cumulative damage. The faster you deal damage, the more often they hit back.</li>
       </ul>
 
