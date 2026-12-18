@@ -1,143 +1,109 @@
+import { Link } from 'react-router-dom';
 import { Alert, Img, Tip } from '../../components/guide';
 
 export default function Page() {
   return (
     <>
-      <p>The Daily Dungeon is one of the most important things to do every day, since it is <strong>the main source of gear and gear shards</strong> for growing your account.</p>
-      <p>You get 2 free runs a day. Extra runs cost <Tip>Dawnium</Tip> (2 a day, 100 and 150), and <strong>you really should buy both every day</strong> if you want your gear to keep up.</p>
+      <p>Daily Dungeons are the main source of gear. Each kingdom has 3–5 dungeons that open day by day, each with several difficulties, and the season's best gear (with sets and high Season Level) only drops in the later dungeons and higher difficulties.</p>
+      <p>You get 2 free runs a day and can buy 2 more with <Tip>Dawnium</Tip> (100 and 150). If you have spare Dawnium, buying both every day is the best Dawnium-to-gear trade.</p>
       <p><Img src="guides/daily-dungeon-sxs.webp" alt="sword x staff daily dungeon" /></p>
 
       <hr />
 
-      <h2 id="rewards">Rewards</h2>
-      <p>The main rewards from the Daily Dungeon are <strong>gear, gear shards and <Tip>Raw Ore</Tip></strong>. 100 shards craft a gear piece of your choice, which you can also sell at the auction house for <Tip>Dawnium</Tip>.</p>
-      <Alert title="About gear shards">
-        <p>Once a new dungeon opens, shards from the old dungeon can only be dismantled, not sold. <strong>Do not hoard a pile of old shards.</strong></p>
-      </Alert>
-      <p>Dungeon tile types and their rewards:</p>
-      <table className="data-table">
-        <tbody>
-          <tr><td>Gold Chest</td><td>Epic or Legendary gear + <Tip>Raw Ore</Tip></td></tr>
-          <tr><td>Silver Chest</td><td>Rare gear + <Tip>Raw Ore</Tip></td></tr>
-          <tr><td>Empty tile</td><td><Tip>Raw Ore</Tip> (that is all)</td></tr>
-        </tbody>
-      </table>
-      <p>Gear quality tiers unlock as you progress:</p>
-      <table className="data-table">
-        <tbody>
-          <tr><td>Legendary and below</td><td>Available from the start</td></tr>
-          <tr><td>Mythic</td><td>Mecha Summit</td></tr>
-          <tr><td>Divine</td><td>Aquorigin Shrine Hard</td></tr>
-        </tbody>
-      </table>
-
-      <hr />
-
-      <h2 id="ranking">Rating</h2>
-      <p>Your rating (S, A, B…) depends only on <strong>how far you get in the dungeon</strong>, not on which tiles you pick along the way.</p>
-      <Alert type="red" title="Kill the boss = S rank">
-        <p>If you defeat the boss you are guaranteed an S rank, no matter which route you took. <strong>Always aim for that.</strong></p>
-      </Alert>
-      <p>Your final rating directly affects the quality of the final chest, which decides:</p>
-      <ul>
-        <li>How many shards you get</li>
-        <li>The chance of a full gear piece dropping</li>
-      </ul>
-      <p>So optimizing your route to reach the boss matters more than picking the “safest” or “hardest” tiles.</p>
-
-      <hr />
-
-      <h2 id="boosting-drops">Boosting rewards</h2>
-      <p>Two stats decide how much extra you get from the dungeon. They sound similar but affect <strong>two different rewards</strong>:</p>
-      <ul>
-        <li><strong>2× Rating Reward Rate</strong>: the chance that <strong>the rating chest pays out twice</strong>. The reward screen marks the second chest as a bonus.</li>
-        <li><strong>Gear Drop Ascension Rate</strong> (some lines say Promotion Rate): raises the chance that <strong>gear dropped in rooms</strong> is upgraded one quality tier.</li>
-      </ul>
-
-      <h3 id="one-run">What one dungeon run pays out</h3>
-      <p>Every Elite room, Boss room and final boss drops <strong>1 gear piece</strong>. When claimed, each piece gets one attempt to upgrade a tier, even with zero Ascension:</p>
-      <table className="data-table">
-        <thead><tr><th>Upgrade</th><th className="num">Base rate per room</th></tr></thead>
-        <tbody>
-          <tr><td>Rare → Epic</td><td className="num">30% (Verdantglade: 10%)</td></tr>
-          <tr><td>Epic → Legendary</td><td className="num">20% (Verdantglade: 5%)</td></tr>
-          <tr><td>Legendary → Mythic</td><td className="num">0.5%</td></tr>
-        </tbody>
-      </table>
-      <p>At the end of the run you get <strong>1 rating chest</strong> based on your rating. Example: Gate of Genesis on Hard, S rank:</p>
-      <table className="data-table">
-        <thead><tr><th>Reward</th><th>You get</th></tr></thead>
-        <tbody>
-          <tr><td>Elite rooms</td><td>1 Rare piece, 30% to become Epic</td></tr>
-          <tr><td>Boss and final boss (2 rooms)</td><td>1 Legendary piece, 0.5% to become Mythic</td></tr>
-          <tr><td>Rating chest</td><td>96.1%: 10 Mythic shards · 2.8%: 1 Mythic piece · 1.1%: 1 Divine piece</td></tr>
-        </tbody>
-      </table>
-      <p>Converted (100 shards = 1 Mythic piece of your choice), the chest gives about <strong>0.135 Mythic-or-better pieces per run</strong>, while the two upgrade attempts in the boss rooms are only worth about 0.01. <strong>Endgame gear comes from the chest, not the rooms.</strong></p>
-
-      <h3 id="which-stat">Which stat to prioritize</h3>
-      <p>Extra Mythic-or-better pieces after 100 runs of Gate of Genesis Hard, S rank:</p>
+      <h2 id="season-2">Season 2 dungeons (Loong Haven)</h2>
+      <p>Days count from the day Loong Haven opens on your server. The numbers are the <strong>Power</strong> each difficulty needs.</p>
       <div className="table-wrap">
         <table className="data-table">
-          <thead><tr><th>Source</th><th className="num">2× Rating</th><th className="num">Ascension</th><th className="num">2× is better by</th></tr></thead>
+          <thead><tr><th>Dungeon</th><th>Opens</th><th className="num">Normal</th><th className="num">Hard</th><th className="num">Nightmare</th><th className="num">Purgatory</th><th>Drops (set)</th></tr></thead>
           <tbody>
-            <tr><td>1 all-dungeon line (2× +5%, Ascension +10%)</td><td className="num">+0.68</td><td className="num">+0.1</td><td className="num">6.8×</td></tr>
-            <tr><td>1 kingdom line (2× +10%, Ascension +20%)</td><td className="num">+1.35</td><td className="num">+0.2</td><td className="num">6.8×</td></tr>
-            <tr><td>Max Astral Pact (2× +50%, Ascension +75%)</td><td className="num">+6.75</td><td className="num">+0.75</td><td className="num">9×</td></tr>
+            <tr><td>Demonseal Gorge</td><td>Day 1</td><td className="num">None</td><td className="num">2.35M</td><td className="num">–</td><td className="num">–</td><td>Jade (no set)</td></tr>
+            <tr><td>Warlord's Rest</td><td>Day 14, needs Lv 130</td><td className="num">3.55M</td><td className="num">5M</td><td className="num">6M</td><td className="num">–</td><td>Ink: Assimilation, Indomitable</td></tr>
+            <tr><td>Cloudcrest Temple</td><td>Day 27</td><td className="num">6.2M</td><td className="num">7.7M</td><td className="num">9.8M</td><td className="num">–</td><td>Cloud: Cratering, Ephemeral</td></tr>
+            <tr><td>Bladeshire</td><td>Day 40</td><td className="num">10M</td><td className="num">12.5M</td><td className="num">15.8M</td><td className="num">–</td><td>Crimson: Pursuit, Masterful</td></tr>
+            <tr><td>Celestship</td><td>Day 53</td><td className="num">16.5M</td><td className="num">20M</td><td className="num">24.5M</td><td className="num">40M</td><td>Qilin's: Immolation, Cold; Celestial: Chanting Prelude</td></tr>
           </tbody>
         </table>
       </div>
-      <Alert type="red" title="Verdict: 2× Rating Reward always wins">
-        <p>A 2× line has half the percentage of an Ascension line but brings back <strong>about 7 times more gear</strong>, because it doubles the whole chest instead of just two 0.5% attempts. <strong>From Nightmare difficulty up, drop Ascension entirely</strong>: chests there pay Divine gear, while Ascension only upgrades room drops to Mythic.</p>
+      <p>Each set's effects and which class it suits are in the class guides: <Link to="/guides/sword-x-staff-how-to-play-duelist">Duelist</Link>, <Link to="/guides/sword-x-staff-how-to-play-knight">Knight</Link>, <Link to="/guides/sword-x-staff-how-to-play-sorcerer">Sorcerer</Link>, <Link to="/guides/sword-x-staff-how-to-play-sage">Sage</Link>.</p>
+      <Alert type="red" title="Season 1 gear loses its power in Season 2">
+        <p>Most of a dungeon piece's stats sit in its <strong>Season Level</strong>, which only counts while the piece belongs to the season the server is in. In Season 2 a Hellhold weapon (Season Level 90) drops from about 18,900 main ATK to about 2,000, while a Jade weapon from Demonseal Gorge (level 130) already has about 4,460. Replace your gear from day 1 of Season 2. Enhancement (+N) belongs to the slot, so it is kept.</p>
       </Alert>
-      <p className="muted">Note: both rolls happen on the server. The math above treats Ascension as <em>multiplying</em> the base rate (rate = base × (1 + Ascension)). This matches what players have observed but has not been confirmed by the game.</p>
 
-      <h3 id="gear-stats">Stat lines on gear</h3>
-      <p>These are special lines found on Epic gear and above. Each dungeon uses the <strong>general line</strong> plus <strong>the line named after its kingdom</strong>. Lines for other kingdoms do nothing.</p>
+      <h3 id="unlock">How a difficulty unlocks</h3>
+      <ul>
+        <li><strong>Power</strong> at the number in the table. It is checked each time you queue, so you need it on the day you run too.</li>
+        <li><strong>An S rating on the difficulty below</strong> in the same dungeon: Hard needs S on Normal, Nightmare needs S on Hard, Purgatory needs S on Nightmare.</li>
+        <li>The dungeon's region on the kingdom map must be a <strong>Blessed Land</strong> (statue activated or exploration at 100%).</li>
+        <li>Each kingdom's second dungeon needs a character level (Warlord's Rest needs Lv 130).</li>
+        <li>From Champion I, a rank above the dungeon's rank skips the Power line (the game calls it <em>Rank Overpower</em>).</li>
+        <li>While the server runs <strong>Nexus Surge</strong>, each day counts twice toward the newest kingdom's timers.</li>
+      </ul>
+
+      <hr />
+
+      <h2 id="rewards">What one run pays</h2>
+      <ul>
+        <li><strong>Room drops:</strong> every Elite, Boss and final boss room drops 1 piece. On claim, each piece gets one roll to move up a quality: Rare → Epic 30%, Epic → Legendary 20%, Legendary → Mythic only 0.5%.</li>
+        <li><strong>Rating chest:</strong> one chest at the end of the run, by your grade. On higher difficulties it pays Mythic shards with a chance of a whole Mythic or Divine piece.</li>
+        <li><strong>Gear shards:</strong> 100 shards trade for a piece of your choice. When a new dungeon opens, the old dungeon's shards can only be salvaged, so do not hoard them.</li>
+      </ul>
+      <p>Example, Gate of Genesis Hard at S: the chest pays 96.1% 10 Mythic shards, 2.8% one Mythic piece, 1.1% one Divine piece, about <strong>0.135 Mythic-or-better pieces per run</strong>. The two boss-room upgrade rolls are worth about 0.01. <strong>Endgame gear comes from the chest, not the rooms.</strong></p>
+
+      <h3 id="ranking">The S rating</h3>
+      <p>Your grade depends only on how far you get, not on which tiles you pick on the way. Killing the boss is always an S. Since the chest is the valuable part, route to reach the boss rather than picking "safe" or "loot" tiles.</p>
+
+      <hr />
+
+      <h2 id="boosting-drops">Boosting rewards: 2× Rating Reward or Ascension</h2>
+      <ul>
+        <li><strong>2× Rating Reward Rate:</strong> the chance the rating chest is paid twice.</li>
+        <li><strong>Gear Drop Ascension Rate</strong> (some lines say Promotion Rate): raises the chance a room drop moves up a quality.</li>
+      </ul>
+      <p>Extra Mythic-or-better pieces after 100 runs of Gate of Genesis Hard at S:</p>
       <div className="table-wrap">
         <table className="data-table">
-          <thead><tr><th>Line</th><th className="num">2× Rating Reward</th><th className="num">Gear Drop Ascension</th></tr></thead>
+          <thead><tr><th>Source</th><th className="num">2× Rating</th><th className="num">Ascension</th><th className="num">2× better by</th></tr></thead>
           <tbody>
-            <tr><td>Dungeon (every dungeon)</td><td className="num">+5%</td><td className="num">+10%</td></tr>
-            <tr><td>Verdantglade, Cinder Ridge, Aqualis</td><td className="num">+5%</td><td className="num">+10%</td></tr>
-            <tr><td>Loong Haven, Aethyris</td><td className="num">+5% or +10%</td><td className="num">+10% or +20%</td></tr>
-            <tr><td>Harpadia, Ignis</td><td className="num">+10%</td><td className="num">+20%</td></tr>
+            <tr><td>1 older-kingdom line (2× +5%, Ascension +10%)</td><td className="num">+0.68</td><td className="num">+0.1</td><td className="num">6.8×</td></tr>
+            <tr><td>1 newer-kingdom line (2× +10%, Ascension +20%)</td><td className="num">+1.35</td><td className="num">+0.2</td><td className="num">6.8×</td></tr>
+            <tr><td>Astral Pact level 200 (2× +50%, Ascension +75%)</td><td className="num">+6.75</td><td className="num">+0.75</td><td className="num">9×</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Order of priority:</p>
-      <ol>
-        <li>Build <strong>a separate farming set</strong>, with the 2× line for the kingdom you are farming on every piece that can roll it.</li>
-        <li>Then the general 2× line (+5%).</li>
-        <li>Star up the <strong>Lucky Statue</strong> relic if you have it.</li>
-        <li>Only keep Ascension lines on pieces with nothing better, and <strong>never put them on combat gear</strong>.</li>
-        <li>Always play for the S rank: the bigger the chest, the more 2× is worth.</li>
-      </ol>
-      <p>Do not worry about a farming set until you are strong enough to wear it and still get an S rank.</p>
+      <p>A 2× line has half the percent of an Ascension line but brings nearly <strong>7 times</strong> more gear, because it doubles the whole chest. From Nightmare up, skip Ascension entirely: the chest pays Divine gear there, while Ascension only lifts room drops to Mythic.</p>
+      <p className="muted"><small>Both rolls happen on the server. The math above reads Ascension as multiplying the base chance, which matches player observation but is not confirmed by the game.</small></p>
 
-      <hr />
+      <h3 id="lines">Gear lines</h3>
+      <p>Each dungeon only uses the line named after its own kingdom. Another kingdom's line does nothing.</p>
+      <div className="table-wrap">
+        <table className="data-table">
+          <thead><tr><th>Kingdom</th><th className="num">2× Rating Reward</th><th className="num">Ascension</th><th>Which pieces can roll it</th></tr></thead>
+          <tbody>
+            <tr><td>Verdantglade, Cinder Ridge, Aqualis</td><td className="num">+5%</td><td className="num">+10%</td><td>Most slots, Epic and up</td></tr>
+            <tr><td>Loong Haven onward</td><td className="num">+10%</td><td className="num">+20%</td><td><strong>Off-hands only</strong>, Mythic and Divine (Orb, Spellbook, Shield, Gloves)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Alert type="blue" title="From Season 2 there is only one slot for dungeon lines">
+        <p>In Season 1 you could build a whole farming set with 2× on every piece. From Loong Haven gear, only Mythic and Divine off-hands can roll it, so keep one off-hand with <strong>[Loong Haven Dungeon] 2× Rating Reward Rate</strong> and swap it in before your runs.</p>
+      </Alert>
 
-      <h3 id="lucky-statue-relic">Lucky Statue relic</h3>
-      <p><Img src="guides/lucky-statue.webp" alt="sword x staff lucky-statue" /></p>
-      <p>This relic comes from the Grand Treasure Hunt event. It gives <strong>+10% 2× Rating Reward Rate at 0 stars, rising to +40% at 6 stars</strong>, and there is no Ascension version.</p>
-      <p>Remember to equip it before your daily runs, then you can take it off afterwards.</p>
-
-      <hr />
-
-      <h3 id="seasonal-upgrades">Astral Pact (seasonal upgrades)</h3>
-      <p><Img src="guides/season-upgrade.webp" alt="sword x staff astral pact" /></p>
-      <p>Astral Pact is unlocked with Primostar and works in <strong>every dungeon</strong>, stacking with the stats on your gear:</p>
+      <h3 id="other-sources">Other 2× sources</h3>
       <ul>
-        <li><strong>2× Rating Reward</strong>: +2% at milestone 6 and every 8 milestones after, up to <strong>+50%</strong> at milestone 198.</li>
-        <li><strong>Gear Drop Ascension</strong>: +3% at milestone 2 and every 8 milestones after, up to <strong>+75%</strong> at milestone 194.</li>
+        <li><strong><Tip>Lucky Statue</Tip></strong> (relic from Grand Treasure Hunt): +10% 2× Rating Reward at 0 stars, up to +40% at 6 stars. Equip it before your runs and take it off after.</li>
+        <li><strong>Astral Pact</strong> (unlocked with Primostar, kept across seasons): 2× Rating Reward +2% at level 6, +50% at level 200, up to +70% at level 278. Ascension +3% at level 2, +75% at level 200, up to +255% at level 518. Works in every dungeon.</li>
       </ul>
-      <p>See also the Season, Primostar &amp; Astral Pact guide.</p>
+      <p><Img src="guides/lucky-statue.webp" alt="sword x staff lucky statue" /></p>
 
       <hr />
 
-      <h2 id="season-end">End of season: save your attempts</h2>
-      <p>You can hold up to <strong>4 attempts</strong>. One day before the season ends, stop claiming dungeon rewards. The daily reset adds 2 more, so you enter the new season with <strong>6 attempts</strong>, right when new-season gear is worth the most. Rewards claimed through Reward Retrieval also benefit from both stats above.</p>
+      <h2 id="season-end">End of season: bank your claims</h2>
+      <p>You can bank up to <strong>4 reward claims</strong>. One day before the season ends, stop claiming dungeon rewards; the daily reset adds 2, so you start the new season with 6 claims. That is exactly when to use them: old-season gear just lost its Season Level, and the first new-season dungeon's Jade gear is already much stronger.</p>
+      <p>Rewards retrieved through Reward Retrieval still get both 2× Rating Reward and Ascension.</p>
 
+      <hr />
+
+      <p className="muted"><small>Data: dungeon requirements, opening days, chest tables, upgrade chances and dungeon gear lines from the game data on Purrwikimania. Updated December 2026.</small></p>
     </>
   );
 }
