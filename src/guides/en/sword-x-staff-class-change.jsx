@@ -3,7 +3,7 @@ import { Alert, ClassChange, Tip } from '../../components/guide';
 export default function Page() {
   return (
     <>
-      <p>Changing class <strong>does not lose your skills</strong>. Every skill you own is converted into a skill of the new class, and <strong>keeps both its rank and level</strong>. So moving from Knight to Duelist (or even from the Warrior line to the Mage line) does not mean grinding from scratch.</p>
+      <p>Changing class <strong>does not lose your skills</strong>. Every skill you own is converted into a skill of the new class, and <strong>keeps both its rank and level</strong>. So moving from Knight to Duelist (or even from the Warrior line to the Mage line) does not mean grinding from scratch. Class change unlocks at <strong>level 100</strong>.</p>
       <p>The question is which skill becomes which. The game uses a fixed matching rule, so if you understand it you will know in advance where your high-rank skills can land and pick the best option.</p>
 
       <hr />
@@ -26,7 +26,7 @@ export default function Page() {
       </table>
 
       <h3 id="plans">3 options to choose from</h3>
-      <p>When you start a class change, the game generates <strong>3 options</strong> and you pick 1. The game tries to make the 3 options differ in where the skills <em>you own</em> end up, so you almost always have a real choice.</p>
+      <p>When you start a class change, the game generates <strong>3 options</strong> and you pick 1. The game tries to make the 3 options differ in where the skills <em>you own</em> end up, (it rerolls up to 50 times to get there), so you almost always have a real choice.</p>
       <Alert title="Tip for choosing">
         <p>Do not just look at the big picture. Find your <strong>2 to 3 highest-rank skills</strong> (usually the ones you poured the most resources into) and pick the option that turns them into skills your new build actually uses. Where the remaining low-rank skills land matters much less.</p>
       </Alert>
@@ -42,7 +42,7 @@ export default function Page() {
       <h3 id="cost">Cost and timing</h3>
       <ul>
         <li><strong>Free once every 168 hours</strong> (7 days). Otherwise you need a class change item.</li>
-        <li>You can <strong>cancel within 8 hours</strong> and everything is restored. Very useful if you switch to try a new build and it does not suit you.</li>
+        <li>You can <strong>cancel within 8 hours</strong> and everything is restored. Very useful if you switch to try a new build and it does not suit you: use the free change, play a few Arena or dungeon fights within the 8 hours, and cancel if it is not working.</li>
       </ul>
       <Alert type="red" title="Note">
         <p>Since you only get one free change a week, <strong>check all 3 options carefully before confirming</strong>. If none of them work, close it and wait for next time rather than rushing and spending items to fix it.</p>

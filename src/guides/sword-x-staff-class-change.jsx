@@ -14,7 +14,7 @@ export const meta = {
 export default function Page() {
   return (
     <>
-      <p>Đổi class <strong>không làm mất skill</strong>. Mỗi skill bạn đang có sẽ được đổi thành một skill của class mới, và <strong>giữ nguyên rank lẫn level</strong>. Nhờ vậy, chuyển từ Knight sang Duelist (hay thậm chí từ nhánh Warrior sang nhánh Mage) không có nghĩa là phải cày lại từ đầu.</p>
+      <p>Đổi class <strong>không làm mất skill</strong>. Mỗi skill bạn đang có sẽ được đổi thành một skill của class mới, và <strong>giữ nguyên rank lẫn level</strong>. Nhờ vậy, chuyển từ Knight sang Duelist (hay thậm chí từ nhánh Warrior sang nhánh Mage) không có nghĩa là phải cày lại từ đầu. Tính năng đổi class mở ở <strong>cấp 100</strong>.</p>
       <p>Vấn đề là skill nào thành skill nào. Game có một quy tắc ghép cố định, nên nếu hiểu nó, bạn sẽ biết trước skill rank cao của mình có thể rơi vào đâu và chọn phương án đổi tốt nhất.</p>
 
       <hr />
@@ -37,7 +37,7 @@ export default function Page() {
       </table>
 
       <h3 id="plans">3 phương án để chọn</h3>
-      <p>Khi bắt đầu đổi class, game tạo sẵn <strong>3 phương án</strong> và bạn chọn 1. Game cố gắng làm cho 3 phương án khác nhau ở chỗ skill <em>bạn đang sở hữu</em> sẽ đi đâu, nên hầu như lúc nào bạn cũng có lựa chọn.</p>
+      <p>Khi bắt đầu đổi class, game tạo sẵn <strong>3 phương án</strong> và bạn chọn 1. Game cố gắng làm cho 3 phương án khác nhau ở chỗ skill <em>bạn đang sở hữu</em> sẽ đi đâu, (game quay lại tối đa 50 lần để đạt điều đó), nên hầu như lúc nào bạn cũng có lựa chọn.</p>
       <Alert title="Mẹo chọn phương án">
         <p>Đừng chỉ nhìn tổng thể. Hãy tìm <strong>2 đến 3 skill rank cao nhất</strong> của bạn (thường là skill bạn đã đổ nhiều tài nguyên nhất) và chọn phương án biến chúng thành skill mà build mới thật sự dùng. Các skill rank thấp còn lại có rơi vào đâu cũng không quan trọng bằng.</p>
       </Alert>
@@ -53,7 +53,7 @@ export default function Page() {
       <h3 id="cost">Chi phí và thời gian</h3>
       <ul>
         <li><strong>Miễn phí 1 lần mỗi 168 giờ</strong> (7 ngày). Ngoài lần đó phải dùng vật phẩm đổi class.</li>
-        <li>Có thể <strong>huỷ trong vòng 8 giờ</strong>, mọi thứ sẽ được trả lại như cũ. Rất hữu ích nếu bạn đổi để thử build mới rồi thấy không hợp.</li>
+        <li>Có thể <strong>huỷ trong vòng 8 giờ</strong>, mọi thứ sẽ được trả lại như cũ. Rất hữu ích nếu bạn đổi để thử build mới rồi thấy không hợp: dùng lượt miễn phí, đánh thử vài trận Arena hoặc dungeon trong 8 giờ, không hợp thì huỷ.</li>
       </ul>
       <Alert type="red" title="Lưu ý">
         <p>Vì chỉ được miễn phí mỗi tuần một lần, hãy <strong>kiểm tra kỹ 3 phương án trước khi xác nhận</strong>. Nếu không có phương án nào ổn, đóng lại và đợi lần sau còn hơn là đổi vội rồi tốn vật phẩm để sửa.</p>
