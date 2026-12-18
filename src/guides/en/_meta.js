@@ -8,7 +8,7 @@ export default {
   'sword-x-staff-companions': { title: 'Companions', desc: 'Every companion by class line, their stats at key levels, favorite gifts and combat skills.' },
   'sword-x-staff-destiny-fruits': { title: 'Destiny Fruit: how to spend it well', desc: 'Where Destiny Fruit is worth spending, and why to save it for the Lucky Bingo event.' },
   'sword-x-staff-fantomon-guide': { title: 'Fantomon guide', desc: 'Which pet for which class, how pet stats reach your character, Aptitude order, evolution and Synchro.' },
-  'sword-x-staff-food-guide': { title: 'Why food matters', desc: 'Dishes that give temporary and permanent stats.' },
+  'sword-x-staff-food-guide': { title: 'Food: permanent stats and buffs', desc: 'Over 60 dishes add permanent stats per meal. The fade per meal, why to eat many different dishes, Season 2 dishes, mode buffs and healing food.' },
   'sword-x-staff-gems': { title: 'Gems: which ones, where to socket, how to merge', desc: 'The 8 gems scale with base stats, sockets, sockets per season, combining T6+ with Forge Energy, where gems come from.', short: 'Gems' },
   'sword-x-staff-grand-treasure-hunt': { title: 'Grand Treasure Hunt event', desc: 'How the event works, what to buy, and a weekly schedule of which weeks to take or skip.' },
   'sword-x-staff-how-to-play-duelist': { title: 'How to play Duelist', desc: 'The melee DPS branch: class path by season, stats to stack, builds per tier, Season 2 sets, gems, Fantomon.' },
