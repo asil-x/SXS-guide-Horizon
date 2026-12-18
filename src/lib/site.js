@@ -11,10 +11,9 @@ const metas = import.meta.glob('../guides/*/_meta.js', { eager: true, import: 'd
 
 export const CATEGORIES = [{ key: 'class' }, { key: 'guide' }, { key: 'tool' }];
 
-// Đang viết lại Build + Hướng dẫn: tạm ẩn chúng (link cũ hiện thông báo), chỉ giữ Công cụ, Gift Code và Dữ liệu.
-// Đổi thành false để hiện lại toàn bộ.
-export const MAINTENANCE = true;
-// Bài đã viết lại và mở lại. Khi mọi bài đã xong, đặt MAINTENANCE = false.
+// Chế độ bảo trì: true = tạm ẩn Build + Hướng dẫn (link cũ hiện thông báo), chỉ giữ Công cụ, Gift Code, Dữ liệu và các bài trong KEEP_SLUGS.
+export const MAINTENANCE = false;
+// Bài đã viết lại và mở lại (khi MAINTENANCE = true, chỉ các bài này còn hiện).
 const KEEP_SLUGS = new Set([
   'sword-x-staff-codes',
   'sword-x-staff-grand-treasure-hunt',
@@ -34,6 +33,7 @@ const KEEP_SLUGS = new Set([
   'sword-x-staff-class-tier-list',
   'sword-x-staff-crucible-of-hieromon',
   'sword-x-staff-wheel-of-destiny-priority',
+  'sword-x-staff-companions',
 ]);
 export const isHidden = (g) => MAINTENANCE && g.category !== 'tool' && !KEEP_SLUGS.has(g.slug);
 
