@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 
 export default function Page() {
   return (
@@ -231,20 +231,9 @@ export default function Page() {
           <li><strong>Damage Knight</strong> (Templar meta, PvP): add ATK %, DMG Boost % and <em>Gains X% of DEF as ATK</em> to turn DEF into damage.</li>
         </ul>
       </Part>
-      <Part id="sets" title="Season 2 gear sets" desc="Which sets to farm, and where" icon="tooltips/item_2216.png">
-        <p>Season 1 gear loses its Season Level when the server moves to Season 2 and ends up weaker than the basic gear from the first Season 2 dungeon, so replace it as the dungeons open:</p>
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead><tr><th>Dungeon (opens)</th><th>Set</th><th>2 pieces</th><th>4 pieces</th></tr></thead>
-            <tbody>
-              <tr><td>Demonseal Gorge (day 1)</td><td>Jade</td><td colSpan={2}>No set bonus, but level-130 gear already beats Season 1 gear</td></tr>
-              <tr><td>Warlord's Rest (day 14)</td><td>Assimilation</td><td>DMG RES +4%, DEF +20%</td><td>25% chance of Auto Protection when taking Technique damage</td></tr>
-              <tr><td>Cloudcrest Temple (day 27)</td><td>Ephemeral</td><td>DEF +20%, HP +20%</td><td>12% chance to teleport when hit</td></tr>
-              <tr><td>Celestship (day 53)</td><td>Cold</td><td>Block Rate +8%, HP +20%</td><td>16% chance to freeze the attacker</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Tanks should take <strong>Assimilation</strong> first, then move to <strong>Cold</strong> (Block Rate + HP, freezes attackers) once Celestship opens. Ephemeral has good stats but the teleport pulls a tank out of position, so it only suits solo play. A damage Knight can use Indomitable or Cratering like a Duelist.</p>
+      <Part id="sets" title="Gear sets by season" desc="Which sets to farm each season" icon="tooltips/item_2216.png">
+        <p>Last season's gear loses its <strong>Season Level</strong> when the server moves on, so it falls behind even the plain drops of the new season's first dungeon. Swap piece by piece as each dungeon opens. Pick a season:</p>
+        <SeasonSets cls="knight" />
       </Part>
       <Part id="gems" title="Gems" desc="Which gem goes on which piece" icon="tooltips/item_529.png">
         <p>Gems add a percent of your base stat (level, rank, class). Season 1 allows 1 socket per piece, Season 2 allows 2.</p>

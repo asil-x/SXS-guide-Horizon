@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Hướng dẫn chơi Sorcerer',
-  desc: 'Nhánh pháp sư sát thương: Affinity và Mastery, chọn hệ, lộ trình class, build từng tier, set đồ S2, gem, Fantomon.',
+  desc: 'Nhánh pháp sư sát thương: Affinity và Mastery, chọn hệ, lộ trình class, build từng tier, set đồ theo mùa, gem, Fantomon.',
   order: 3,
   short: 'Sorcerer',
   category: 'class',
@@ -245,20 +245,9 @@ export default function Page() {
           <li>Một dòng thủ (HP % hoặc DMG RES %) cho trang bị nào chưa có dòng tốt, vì Sorcerer rất mỏng.</li>
         </ul>
       </Part>
-      <Part id="sets" title="Set đồ Season 2" desc="Set nào đáng săn, ở đâu" icon="tooltips/item_2216.png">
-        <p>Đồ Season 1 mất Season Level khi server sang Season 2, yếu hơn cả đồ thường của Demonseal Gorge. Các set Season 2 đáng săn:</p>
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead><tr><th>Dungeon (ngày mở)</th><th>Set</th><th>2 món</th><th>4 món</th></tr></thead>
-            <tbody>
-              <tr><td>Warlord's Rest (ngày 14)</td><td>Indomitable</td><td>DMG Boost +4%, ATK +20%</td><td>Khiên cứu mạng lần đầu nhận đòn chí tử</td></tr>
-              <tr><td>Bladeshire (ngày 40)</td><td>Masterful</td><td>Crit Rate +8%, SPD +20%</td><td>23% làm mới hồi chiêu và dùng lại phép vừa dùng</td></tr>
-              <tr><td>Bladeshire (ngày 40)</td><td>Pursuit</td><td>Accuracy +8%, SPD +20%</td><td>22.5% gây Chi Explosion khi technique gây sát thương</td></tr>
-              <tr><td>Celestship (ngày 53)</td><td>Chanting Prelude</td><td>Crit Rate +8%, Crit DMG +12%</td><td>Giảm 1 lượt hồi chiêu của phép hồi lâu nhất</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><strong>Indomitable</strong> là set đầu tiên vừa có sát thương vừa có mạng thứ hai, rất hợp Sorcerer mỏng máu. Về sau <strong>Masterful</strong> mạnh nhất cho pháp sư: <Tip>Divine Wrath</Tip> hay <Tip>Wind's Delight</Tip> được dùng lại ngay là thêm một lượt sát thương lớn.</p>
+      <Part id="sets" title="Set đồ theo mùa" desc="Set nên săn ở từng mùa" icon="tooltips/item_2216.png">
+        <p>Đồ mùa trước mất <strong>Season Level</strong> khi server sang mùa mới, nên yếu hơn cả đồ thường của dungeon đầu mùa sau. Thay dần theo thứ tự dungeon mở. Chọn mùa:</p>
+        <SeasonSets cls="sorcerer" />
       </Part>
       <Part id="gems" title="Gem" desc="Gem nào gắn vào món nào" icon="tooltips/item_529.png">
         <p>Gem cộng % chỉ số gốc (level, bậc, class). Season 1 dùng 1 ô mỗi món, Season 2 dùng 2 ô.</p>

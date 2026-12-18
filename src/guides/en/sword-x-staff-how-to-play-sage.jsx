@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 
 export default function Page() {
   return (
@@ -239,18 +239,9 @@ export default function Page() {
           <li>Flat lines (Crit Rate, Crit RES, Bonus Healing without %): convert them to % with the table above and keep them only if they beat the % line in the same slot.</li>
         </ul>
       </Part>
-      <Part id="sets" title="Season 2 gear sets" desc="Which sets to farm, and where" icon="tooltips/item_2216.png">
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead><tr><th>Dungeon (opens)</th><th>Set</th><th>2 pieces</th><th>4 pieces</th><th>For</th></tr></thead>
-            <tbody>
-              <tr><td>Warlord's Rest (day 14)</td><td>Indomitable</td><td>DMG Boost +4%, ATK +20%</td><td>A life-saving shield the first time you take lethal damage</td><td>Erosion</td></tr>
-              <tr><td>Cloudcrest Temple (day 27)</td><td>Ephemeral</td><td>DEF +20%, HP +20%</td><td>12% chance to teleport when hit</td><td>Healer</td></tr>
-              <tr><td>Celestship (day 53)</td><td>Cold</td><td>Block Rate +8%, HP +20%</td><td>16% chance to freeze the attacker</td><td>Healer</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Healers should pick sets with <strong>HP +20%</strong>: tankier and bigger heals at once, since heals scale with Max HP. Ephemeral also helps a backline healer escape divers. Season 1 gear loses its Season Level in Season 2, so switch to Jade gear from Demonseal Gorge right away.</p>
+      <Part id="sets" title="Gear sets by season" desc="Which sets to farm each season" icon="tooltips/item_2216.png">
+        <p>Last season's gear loses its <strong>Season Level</strong> when the server moves on, so it falls behind even the plain drops of the new season's first dungeon. Swap piece by piece as each dungeon opens. Pick a season:</p>
+        <SeasonSets cls="sage" />
       </Part>
       <Part id="gems" title="Gems" desc="Which gem goes on which piece" icon="tooltips/item_529.png">
         <ul>

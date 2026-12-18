@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Hướng dẫn chơi Knight',
-  desc: 'Nhánh tank: chặn đòn, khiên theo DEF, phản đòn. Lộ trình class, chỉ số, build từng tier, set đồ S2, gem, Fantomon.',
+  desc: 'Nhánh tank: chặn đòn, khiên theo DEF, phản đòn. Lộ trình class, chỉ số, build từng tier, set đồ theo mùa, gem, Fantomon.',
   order: 2,
   short: 'Knight',
   category: 'class',
@@ -241,20 +241,9 @@ export default function Page() {
           <li><strong>Knight gây sát thương</strong> (Templar meta, PvP): thêm ATK %, DMG Boost %, dòng <em>Gains X% of DEF as ATK</em> để biến DEF thành sát thương.</li>
         </ul>
       </Part>
-      <Part id="sets" title="Set đồ Season 2" desc="Set nào đáng săn, ở đâu" icon="tooltips/item_2216.png">
-        <p>Đồ Season 1 mất Season Level khi server sang Season 2 và trở nên yếu hơn đồ thường của dungeon đầu Season 2, nên thay dần theo thứ tự dungeon mở:</p>
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead><tr><th>Dungeon (ngày mở)</th><th>Set</th><th>2 món</th><th>4 món</th></tr></thead>
-            <tbody>
-              <tr><td>Demonseal Gorge (ngày 1)</td><td>Jade</td><td colSpan={2}>Không có set, nhưng đồ lv 130 đã mạnh hơn đồ Season 1</td></tr>
-              <tr><td>Warlord's Rest (ngày 14)</td><td>Assimilation</td><td>DMG RES +4%, DEF +20%</td><td>25% kích hoạt Auto Protection khi nhận sát thương technique</td></tr>
-              <tr><td>Cloudcrest Temple (ngày 27)</td><td>Ephemeral</td><td>DEF +20%, HP +20%</td><td>12% dịch chuyển đi khi bị đánh</td></tr>
-              <tr><td>Celestship (ngày 53)</td><td>Cold</td><td>Block Rate +8%, HP +20%</td><td>16% đóng băng người đánh mình</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Tank nên lấy <strong>Assimilation</strong> trước, rồi chuyển sang <strong>Cold</strong> (Block Rate + HP, đóng băng người đánh) khi Celestship mở. Ephemeral có chỉ số tốt nhưng hiệu ứng dịch chuyển làm tank rời vị trí, chỉ hợp khi chơi một mình. Knight thiên sát thương có thể dùng set Indomitable hoặc Cratering như Duelist.</p>
+      <Part id="sets" title="Set đồ theo mùa" desc="Set nên săn ở từng mùa" icon="tooltips/item_2216.png">
+        <p>Đồ mùa trước mất <strong>Season Level</strong> khi server sang mùa mới, nên yếu hơn cả đồ thường của dungeon đầu mùa sau. Thay dần theo thứ tự dungeon mở. Chọn mùa:</p>
+        <SeasonSets cls="knight" />
       </Part>
       <Part id="gems" title="Gem" desc="Gem nào gắn vào món nào" icon="tooltips/item_529.png">
         <p>Gem cộng % chỉ số gốc (level, bậc, class). Season 1 dùng 1 ô mỗi món, Season 2 dùng 2 ô.</p>

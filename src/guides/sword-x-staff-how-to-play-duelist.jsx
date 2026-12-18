@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Hướng dẫn chơi Duelist',
-  desc: 'Nhánh DPS cận chiến: lộ trình class theo mùa, chỉ số nên dồn, build từng tier, set đồ S2, gem, Fantomon.',
+  desc: 'Nhánh DPS cận chiến: lộ trình class theo mùa, chỉ số nên dồn, build từng tier, set đồ theo mùa, gem, Fantomon.',
   order: 1,
   short: 'Duelist',
   category: 'class',
@@ -271,21 +271,9 @@ export default function Page() {
           <li>Mastery đúng loại (Physical ở tier 1–3, Elemental từ tier 4).</li>
         </ul>
       </Part>
-      <Part id="sets" title="Set đồ Season 2" desc="Set nào đáng săn, ở đâu" icon="tooltips/item_2216.png">
-        <p>Đồ Season 1 mất <strong>Season Level</strong> (hệ số nhân lớn nhất trên món đồ) khi server sang Season 2, nên đồ Hellhold sẽ yếu hơn cả đồ thường của dungeon đầu Season 2. Thay dần theo thứ tự dungeon mở:</p>
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead><tr><th>Dungeon (ngày mở)</th><th>Set</th><th>2 món</th><th>4 món</th></tr></thead>
-            <tbody>
-              <tr><td>Demonseal Gorge (ngày 1)</td><td>Jade</td><td colSpan={2}>Không có set, nhưng đồ lv 130 đã mạnh hơn đồ Season 1</td></tr>
-              <tr><td>Warlord's Rest (ngày 14)</td><td>Indomitable</td><td>DMG Boost +4%, ATK +20%</td><td>Kích hoạt khiên cứu mạng lần đầu nhận đòn chí tử</td></tr>
-              <tr><td>Cloudcrest Temple (ngày 27)</td><td>Cratering</td><td>ATK +20%, SPD +20%</td><td>45% gây thêm đòn Assault mỗi khi tiếp đất (hợp skill nhảy)</td></tr>
-              <tr><td>Bladeshire (ngày 40)</td><td>Masterful</td><td>Crit Rate +8%, SPD +20%</td><td>23% làm mới hồi chiêu và dùng lại skill vừa dùng</td></tr>
-              <tr><td>Celestship (ngày 53)</td><td>Chanting Prelude</td><td>Crit Rate +8%, Crit DMG +12%</td><td>Giảm 1 lượt hồi chiêu của skill hồi lâu nhất</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Với Duelist, <strong>Indomitable</strong> là set đầu tiên đáng săn. Về sau <strong>Masterful</strong> và <strong>Cratering</strong> mạnh nhất: <Tip>Doom Blade</Tip>, <Tip>Flash Fire</Tip>, <Tip>Darkness Descends</Tip> đều là skill nhảy, kích hoạt Cratering rất đều.</p>
+      <Part id="sets" title="Set đồ theo mùa" desc="Set nên săn ở từng mùa" icon="tooltips/item_2216.png">
+        <p>Đồ mùa trước mất <strong>Season Level</strong> khi server sang mùa mới, nên yếu hơn cả đồ thường của dungeon đầu mùa sau. Thay dần theo thứ tự dungeon mở. Chọn mùa:</p>
+        <SeasonSets cls="duelist" />
       </Part>
       <Part id="gems" title="Gem" desc="Gem nào gắn vào món nào" icon="tooltips/item_529.png">
         <p>Gem cộng <strong>% của chỉ số gốc</strong> (từ level, bậc và class, chưa tính đồ). Gem mở từ Lv 100; Season 1 dùng được 1 ô mỗi món, <strong>Season 2 được 2 ô</strong>. Ghép T1 → T5 miễn phí và không bao giờ trượt, từ T6 phải ghép ở Gem-Smith và có thể trượt.</p>

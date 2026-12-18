@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 
 export default function Page() {
   return (
@@ -235,20 +235,9 @@ export default function Page() {
           <li>One defensive line (HP % or DMG RES %) on any piece without a good line, because Sorcerer is very fragile.</li>
         </ul>
       </Part>
-      <Part id="sets" title="Season 2 gear sets" desc="Which sets to farm, and where" icon="tooltips/item_2216.png">
-        <p>Season 1 gear loses its Season Level when the server moves to Season 2 and becomes weaker than even the basic Demonseal Gorge gear. The Season 2 sets worth farming:</p>
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead><tr><th>Dungeon (opens)</th><th>Set</th><th>2 pieces</th><th>4 pieces</th></tr></thead>
-            <tbody>
-              <tr><td>Warlord's Rest (day 14)</td><td>Indomitable</td><td>DMG Boost +4%, ATK +20%</td><td>A life-saving shield the first time you take lethal damage</td></tr>
-              <tr><td>Bladeshire (day 40)</td><td>Masterful</td><td>Crit Rate +8%, SPD +20%</td><td>23% chance to reset the cooldown and cast again</td></tr>
-              <tr><td>Bladeshire (day 40)</td><td>Pursuit</td><td>Accuracy +8%, SPD +20%</td><td>22.5% chance of a Chi Explosion when a Technique deals damage</td></tr>
-              <tr><td>Celestship (day 53)</td><td>Chanting Prelude</td><td>Crit Rate +8%, Crit DMG +12%</td><td>−1 turn on the longest cooldown in your loadout</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><strong>Indomitable</strong> is the first set with both damage and a second life, a good fit for a fragile Sorcerer. Later <strong>Masterful</strong> is the strongest caster set: an instant recast of <Tip>Divine Wrath</Tip> or <Tip>Wind's Delight</Tip> is another big turn of damage.</p>
+      <Part id="sets" title="Gear sets by season" desc="Which sets to farm each season" icon="tooltips/item_2216.png">
+        <p>Last season's gear loses its <strong>Season Level</strong> when the server moves on, so it falls behind even the plain drops of the new season's first dungeon. Swap piece by piece as each dungeon opens. Pick a season:</p>
+        <SeasonSets cls="sorcerer" />
       </Part>
       <Part id="gems" title="Gems" desc="Which gem goes on which piece" icon="tooltips/item_529.png">
         <p>Gems add a percent of your base stat (level, rank, class). Season 1 allows 1 socket per piece, Season 2 allows 2.</p>

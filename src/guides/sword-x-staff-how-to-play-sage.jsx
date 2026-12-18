@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Hướng dẫn chơi Sage',
-  desc: 'Nhánh hồi máu và Erosion: cách tính lượng hồi, DoT, triệu hồi, lộ trình class, build từng tier, set đồ S2, gem, Fantomon.',
+  desc: 'Nhánh hồi máu và Erosion: cách tính lượng hồi, DoT, triệu hồi, lộ trình class, build từng tier, set đồ theo mùa, gem, Fantomon.',
   order: 4,
   short: 'Sage',
   category: 'class',
@@ -249,18 +249,9 @@ export default function Page() {
           <li>Dòng số cố định (Crit Rate, Crit RES, Bonus Healing không có %): quy ra % bằng bảng ở trên, chỉ giữ khi vẫn cao hơn dòng % cùng ô.</li>
         </ul>
       </Part>
-      <Part id="sets" title="Set đồ Season 2" desc="Set nào đáng săn, ở đâu" icon="tooltips/item_2216.png">
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead><tr><th>Dungeon (ngày mở)</th><th>Set</th><th>2 món</th><th>4 món</th><th>Hợp với</th></tr></thead>
-            <tbody>
-              <tr><td>Warlord's Rest (ngày 14)</td><td>Indomitable</td><td>DMG Boost +4%, ATK +20%</td><td>Khiên cứu mạng lần đầu nhận đòn chí tử</td><td>Erosion</td></tr>
-              <tr><td>Cloudcrest Temple (ngày 27)</td><td>Ephemeral</td><td>DEF +20%, HP +20%</td><td>12% dịch chuyển đi khi bị đánh</td><td>Healer</td></tr>
-              <tr><td>Celestship (ngày 53)</td><td>Cold</td><td>Block Rate +8%, HP +20%</td><td>16% đóng băng người đánh mình</td><td>Healer</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Healer nên chọn set có <strong>HP +20%</strong>: vừa trâu hơn vừa hồi nhiều hơn, vì lượng hồi tính theo Max HP. Ephemeral còn giúp healer đứng sau thoát khỏi kẻ áp sát. Đồ Season 1 mất Season Level khi sang Season 2, nên thay ngay từ đồ Jade của Demonseal Gorge.</p>
+      <Part id="sets" title="Set đồ theo mùa" desc="Set nên săn ở từng mùa" icon="tooltips/item_2216.png">
+        <p>Đồ mùa trước mất <strong>Season Level</strong> khi server sang mùa mới, nên yếu hơn cả đồ thường của dungeon đầu mùa sau. Thay dần theo thứ tự dungeon mở. Chọn mùa:</p>
+        <SeasonSets cls="sage" />
       </Part>
       <Part id="gems" title="Gem" desc="Gem nào gắn vào món nào" icon="tooltips/item_529.png">
         <ul>

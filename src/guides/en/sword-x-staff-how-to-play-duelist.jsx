@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 
 export default function Page() {
   return (
@@ -261,21 +261,9 @@ export default function Page() {
           <li>The right Mastery (Physical for tiers 1–3, Elemental from tier 4).</li>
         </ul>
       </Part>
-      <Part id="sets" title="Season 2 gear sets" desc="Which sets to farm, and where" icon="tooltips/item_2216.png">
-        <p>Season 1 gear loses its <strong>Season Level</strong> (the biggest multiplier on a piece) once the server moves to Season 2, so Hellhold gear ends up weaker than even the basic gear from the first Season 2 dungeon. Replace it as the dungeons open:</p>
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead><tr><th>Dungeon (opens)</th><th>Set</th><th>2 pieces</th><th>4 pieces</th></tr></thead>
-            <tbody>
-              <tr><td>Demonseal Gorge (day 1)</td><td>Jade</td><td colSpan={2}>No set bonus, but level-130 gear already beats Season 1 gear</td></tr>
-              <tr><td>Warlord's Rest (day 14)</td><td>Indomitable</td><td>DMG Boost +4%, ATK +20%</td><td>A life-saving shield the first time you take lethal damage</td></tr>
-              <tr><td>Cloudcrest Temple (day 27)</td><td>Cratering</td><td>ATK +20%, SPD +20%</td><td>45% chance of an extra Assault on landing (great with leaps)</td></tr>
-              <tr><td>Bladeshire (day 40)</td><td>Masterful</td><td>Crit Rate +8%, SPD +20%</td><td>23% chance to reset the cooldown and cast again</td></tr>
-              <tr><td>Celestship (day 53)</td><td>Chanting Prelude</td><td>Crit Rate +8%, Crit DMG +12%</td><td>−1 turn on the longest cooldown in your loadout</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>For Duelist, <strong>Indomitable</strong> is the first set worth farming. Later, <strong>Masterful</strong> and <strong>Cratering</strong> are the strongest: <Tip>Doom Blade</Tip>, <Tip>Flash Fire</Tip> and <Tip>Darkness Descends</Tip> are all leaps, so Cratering procs constantly.</p>
+      <Part id="sets" title="Gear sets by season" desc="Which sets to farm each season" icon="tooltips/item_2216.png">
+        <p>Last season's gear loses its <strong>Season Level</strong> when the server moves on, so it falls behind even the plain drops of the new season's first dungeon. Swap piece by piece as each dungeon opens. Pick a season:</p>
+        <SeasonSets cls="duelist" />
       </Part>
       <Part id="gems" title="Gems" desc="Which gem goes on which piece" icon="tooltips/item_529.png">
         <p>Gems add a <strong>percent of your base stat</strong> (level, rank and class, before gear). Gems open at Lv 100; Season 1 allows 1 socket per piece, <strong>Season 2 allows 2</strong>. Combining T1 → T5 is free and never fails; from T6 you combine at the Gem-Smith and can fail.</p>
