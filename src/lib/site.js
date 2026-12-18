@@ -25,6 +25,7 @@ const KEEP_SLUGS = new Set([
   'sword-x-staff-daily-dungeon',
   'sword-x-staff-season-primostar',
   'sword-x-staff-gems',
+  'sword-x-staff-fantomon-guide',
 ]);
 export const isHidden = (g) => MAINTENANCE && g.category !== 'tool' && !KEEP_SLUGS.has(g.slug);
 

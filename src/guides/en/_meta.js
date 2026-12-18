@@ -7,7 +7,7 @@ export default {
   'sword-x-staff-daily-dungeon': { title: 'Daily Dungeon', desc: 'Season 2 dungeon schedule, Power per difficulty, the S rating, the rating chest and why 2× Rating Reward beats Ascension.' },
   'sword-x-staff-companions': { title: 'Companions', desc: 'Every companion by class line, their stats at key levels, favorite gifts and combat skills.' },
   'sword-x-staff-destiny-fruits': { title: 'Destiny Fruit: how to spend it well', desc: 'Where Destiny Fruit is worth spending, and why to save it for the Lucky Bingo event.' },
-  'sword-x-staff-fantomon-guide': { title: 'Fantomon guide', desc: 'Picking, raising and upgrading Fantomons for each role.' },
+  'sword-x-staff-fantomon-guide': { title: 'Fantomon guide', desc: 'Which pet for which class, how pet stats reach your character, Aptitude order, evolution and Synchro.' },
   'sword-x-staff-food-guide': { title: 'Why food matters', desc: 'Dishes that give temporary and permanent stats.' },
   'sword-x-staff-gems': { title: 'Gems: which ones, where to socket, how to merge', desc: 'The 8 gems scale with base stats, sockets, sockets per season, combining T6+ with Forge Energy, where gems come from.', short: 'Gems' },
   'sword-x-staff-grand-treasure-hunt': { title: 'Grand Treasure Hunt event', desc: 'How the event works, what to buy, and a weekly schedule of which weeks to take or skip.' },
