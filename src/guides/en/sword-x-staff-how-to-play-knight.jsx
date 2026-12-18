@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { GUARDIAN } from '../../components/guide/horizonBuilds.js';
 
 export default function Page() {
   return (
@@ -68,6 +69,10 @@ export default function Page() {
           <Tab label="Guardian" icon="skills/classes/guardian.png">
             <p>Guardian (Season 2) is the Knight tier with Water and Light damage. Three skills define the meta: <Tip>Swirling Blade</Tip> (Water hit that turns 20% of the damage into a shield), <Tip>Light Sword Array</Tip> (4 counter swords, cast before battle) and <Tip>Hamper Strike</Tip> (area Taunt from 4 grids away). New charms worth noting: <Tip>Holy Aegis</Tip> (more DEF and thicker shields), <Tip>Iron Will</Tip> (less damage from taunted enemies) and <Tip>Oath of Vigil</Tip> (takes 50% of the damage aimed at your weakest ally).</p>
             <Tabs>
+              <Tab label="Horizon build">
+                <p>Horizon's own builds for each mode: dungeons, guild boss, map and tower, Tournament, Arena. Pick a mode below:</p>
+                <BuildSet groups={GUARDIAN} />
+              </Tab>
               <Tab label="Meta (top players)">
                 <Build techniques={['Valor Surge', 'Swirling Blade', 'Light Sword Array', 'Star Shattering Slash']} charms={['Block Awareness', 'Holy Aegis', 'Rebound', 'Soul Protection']} />
                 <p>The most common set among top Jade Tide Guardians; <Tip>Valor Surge</Tip> is in 10 of 14. Shields come from <Tip>Swirling Blade</Tip> and <Tip>Soul Protection</Tip> (50% HP into a shield before battle), counters from <Tip>Light Sword Array</Tip> and <Tip>Rebound</Tip>.</p>

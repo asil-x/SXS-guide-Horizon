@@ -1280,3 +1280,10 @@ button { font: inherit; cursor: pointer; color: inherit; }
   .part-panel { scroll-margin-top: calc(var(--top) + 70px); }
 }
 @media (prefers-reduced-motion: reduce) { .part-bubble { transition: none; } }
+
+/* BuildSet: nhiều bộ build theo chế độ */
+.build-set { margin: .6rem 0; }
+.bs-group { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .35rem 0; }
+.bs-name { min-width: 92px; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.bs-group .tab-list { margin: 0; }
+.bs-group .tab-list button { padding: .3rem .75rem; font-size: .85rem; }

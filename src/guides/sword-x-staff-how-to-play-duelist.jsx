@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { CONQUEROR_FIRE, CONQUEROR_PHYS } from '../components/guide/horizonBuilds.js';
 
 export const meta = {
   title: 'Hướng dẫn chơi Duelist',
@@ -84,6 +85,14 @@ export default function Page() {
             <p>Conqueror (Season 2) là bước ngoặt của nhánh: skill chủ lực chuyển sang Lửa, Gió, Bóng tối, nên bạn phải <strong>chuyển Physical Mastery sang Elemental Mastery</strong>. Hai charm mới thành lõi cho mọi build từ đây: <Tip>Piercing Assault</Tip> (bỏ qua một phần DEF, mạnh thêm theo số buff bạn có) và <Tip>Tactical Adaptation</Tip> (tăng sát thương khi quanh bạn có từ 3 địch trở xuống, giảm sát thương nhận khi bị vây).</p>
             <p><Tip>Blade of Judgment</Tip> vẫn chơi được nhưng không còn là charm sát thương tốt nhất.</p>
             <Tabs>
+              <Tab label="Horizon: Lửa">
+                <p>Bộ Horizon tự build cho từng chế độ. Chọn chế độ bên dưới:</p>
+                <BuildSet groups={CONQUEROR_FIRE} />
+              </Tab>
+              <Tab label="Horizon: Vật lý">
+                <p>Lối nhiều hit với <Tip>Eclipse Slash</Tip>, <Tip>Sunset Sword</Tip> và <Tip>Blade of Judgment</Tip>, Horizon tự build cho từng chế độ:</p>
+                <BuildSet groups={CONQUEROR_PHYS} />
+              </Tab>
               <Tab label="Meta (top server)">
                 <Build techniques={['Flickering Blade', 'Blade Storm', 'Flash Fire', 'Darkness Descends']} charms={['Piercing Assault', 'Tactical Adaptation', 'Indomitable Will', 'Insightful Eye']} />
                 <p>4 người trong top 100 Jade Tide dùng y hệt bộ này, và gần như mọi Conqueror top đều có <Tip>Flickering Blade</Tip>, <Tip>Blade Storm</Tip>, <Tip>Piercing Assault</Tip>, <Tip>Tactical Adaptation</Tip>, <Tip>Indomitable Will</Tip>.</p>

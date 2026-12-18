@@ -1,0 +1,70 @@
+// Bộ skill do Guild Horizon tự build (đọc từ ảnh build của guild).
+const PA = 'Piercing Assault', TA = 'Tactical Adaptation', IE = 'Insightful Eye', SB = 'Soul Breaker', IW = 'Indomitable Will';
+const BJ = 'Blade of Judgment', CM = 'Crit Mastery';
+
+// T4 Conqueror: lối Lửa / Bóng tối
+export const CONQUEROR_FIRE = [
+  { name: 'PvE', sets: [
+    { label: '1 Boss', techniques: ['Flash Fire', 'Darkness Descends', 'Flickering Blade', 'Blade Storm'], charms: [PA, TA, IE, IW], alt: [IE, SB] },
+    { label: '2 Bosses', techniques: ['Flash Fire', 'Doom Blade', 'Flickering Blade', 'Blade Storm'], charms: [PA, TA, IE, IW], alt: [IE, SB] },
+    { label: 'AoE', techniques: ['Doom Blade', 'Soul Piercer', 'Dreadful Shadow', 'Blade Storm'], charms: [PA, TA, 'Frame of Battles', IW] },
+    { label: { vi: 'Phó bản', en: 'Dungeon' }, techniques: ['Flash Fire', 'Flame Aura', 'Flickering Blade', 'Blade Storm'], charms: [PA, TA, IE, IW], alt: [IE, SB] },
+    { label: { vi: 'Rồng', en: 'Dragon' }, techniques: ['Flash Fire', 'Flame Aura', 'Blade Storm', 'Flickering Blade'], charms: [PA, TA, IE, 'Blazing Clash'], alt: [IE, CM] },
+  ] },
+  { name: 'PvP', sets: [
+    { label: 'PvP', techniques: ['Flash Fire', 'Darkness Descends', 'Flickering Blade', 'Blade Storm'], charms: [PA, TA, IE, IW], alt: [IE, SB] },
+  ] },
+];
+
+// T4 Conqueror: lối vật lý (Eclipse Slash, Sunset Sword, Blade of Judgment)
+export const CONQUEROR_PHYS = [
+  { name: 'PvE', sets: [
+    { label: '1 Boss', techniques: ['Eclipse Slash', 'Flickering Blade', 'Sunset Sword', 'Blade Storm'], charms: [PA, BJ, IE, IW], alt: [IE, TA] },
+    { label: '2 Bosses', techniques: ['Eclipse Slash', 'Flickering Blade', 'Sunset Sword', 'Blade Storm'], charms: [PA, TA, IE, IW], alt: [IE, CM] },
+    { label: 'AoE', techniques: ['Whirlwind Slash', "Hunter's Judgment", 'Sunset Sword', 'Blade Storm'], charms: [BJ, 'Blazing Momentum', 'Blade Siphon', IW], alt: ['Blazing Momentum', IE] },
+    { label: { vi: 'Phó bản', en: 'Dungeon' }, techniques: ['Doom Blade', 'Eclipse Slash', 'Sunset Sword', 'Blade Storm'], charms: [BJ, 'Blazing Momentum', 'Blade Siphon', IW] },
+    { label: { vi: 'Rồng', en: 'Dragon' }, techniques: ['Flame Aura', 'Eclipse Slash', 'Blade Storm', 'Flickering Blade'], charms: [PA, BJ, IE, 'Blazing Clash'], alt: [IE, TA] },
+  ] },
+  { name: 'PvP', sets: [
+    { label: 'PvP', techniques: ['Doom Blade', 'Eclipse Slash', 'Flickering Blade', 'Blade Storm'], charms: [PA, TA, IE, IW], alt: [IE, SB] },
+  ] },
+];
+
+const VS = 'Valor Surge', LS = 'Luminous Shield', DP = 'Desperate Protection', LT = 'Lunarwater Threads', HC = 'Heart of Challenge', HS = 'Hamper Strike';
+const SS = 'Star Shattering Slash', LSA = 'Light Sword Array', SWB = 'Swirling Blade';
+const IWL = 'Iron Will', HA = 'Holy Aegis', BM = 'Block Mastery', BA = 'Block Awareness', SP = 'Soul Protection', OV = 'Oath of Vigil', DA = 'Defensive Assault';
+
+// T4 Guardian
+export const GUARDIAN = [
+  { name: { vi: 'Phó bản', en: 'Dungeon' }, sets: [
+    { label: 'F2P', techniques: [LS, DP, LT, HC], charms: [IWL, HA, BM, BA] },
+    { label: 'P2W', techniques: [VS, DP, LT, HC], charms: [IWL, HA, SP, OV] },
+    { label: 'F2P Double Taunt', techniques: [LS, DP, HC, HS], charms: [IWL, HA, BM, BA] },
+    { label: 'Double Taunt', techniques: [VS, LT, HS, HC], charms: [IWL, 'Iron Fortress', SP, OV] },
+  ] },
+  { name: { vi: 'Boss guild', en: 'Guild boss' }, sets: [
+    { label: { vi: 'Thánh thú (support)', en: 'Sacred Beast (support)' }, techniques: [VS, 'Leap Attack', LT, 'Seismic Tide'], charms: ['Frigid Aura', 'Frigid Glint'] },
+    { label: 'Main tank', techniques: [VS, DP, HC, HS], charms: [IWL, HA, BM, 'Source of Vitality'] },
+    { label: 'DPS support', techniques: [SWB, LT, 'Seismic Tide', 'Holy Purification'], charms: ['Frigid Aura', 'Frigid Glint', 'Ripple Impact', OV] },
+    { label: 'CC support', techniques: [VS, 'Leap Attack', 'Stunning Strike', 'Ricocheting Shield'], charms: ['Source of Vitality', 'Frigid Aura', OV, 'Pursuit of Victory'] },
+  ] },
+  { name: { vi: 'Map & Tháp', en: 'Map & Tower' }, sets: [
+    { label: { vi: 'Tập trung vô boss', en: 'Boss focus' }, techniques: [DP, SWB, SS, 'Phantom Blade'], charms: [DA, HA, BM, BA] },
+    { label: { vi: 'Phản DMG', en: 'Reflect DMG' }, techniques: [VS, DP, LSA, SS], charms: ['Rebound', HA, SP, BA] },
+    { label: { vi: 'Nạp ít', en: 'Low spender' }, techniques: ['Guardian Ring', DP, 'Forceful Charge', SS], charms: [DA, HA, 'Eye for an Eye', BA] },
+    { label: 'Double Taunt Shield', techniques: [DP, HC, HS, SS], charms: [IWL, DA, HA, BA] },
+    { label: 'Double Taunt DPS', techniques: [LSA, SS, HC, HS], charms: [IWL, BM, SP, BA] },
+    { label: 'Soul Protection + Solo', techniques: [VS, LSA, DP, SS], charms: [DA, HA, SP, BA] },
+  ] },
+  { name: 'Tournament', sets: [
+    { label: 'F2P', techniques: [VS, LS, LT, HC], charms: [IWL, BM, OV, BA] },
+    { label: 'P2W', techniques: [VS, DP, LT, HC], charms: [IWL, HA, OV, 'Feline Dance'] },
+    { label: 'F2P + Double Taunt', techniques: [LS, LT, HC, HS], charms: [IWL, BM, OV, BA] },
+    { label: 'P2W + Double Taunt', techniques: [VS, LT, HC, HS], charms: [IWL, OV, BA, 'Feline Dance'] },
+  ] },
+  { name: 'Arena', sets: [
+    { label: 'Counter Warrior', techniques: [VS, LSA, SWB, SS], charms: [DA, SP, BM, BA] },
+    { label: 'Counter Mage', techniques: [VS, LSA, 'Leap Attack', SS], charms: ['Rebound', 'Reflective Armor', SP, HA] },
+    { label: 'Counter Sage', techniques: [LS, 'Leap Attack', SWB, SS], charms: [DA, BM, 'Reflective Armor', SP] },
+  ] },
+];

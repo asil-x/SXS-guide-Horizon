@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { CONQUEROR_FIRE, CONQUEROR_PHYS } from '../../components/guide/horizonBuilds.js';
 
 export default function Page() {
   return (
@@ -74,6 +75,14 @@ export default function Page() {
             <p>Conqueror (Season 2) is the branch's turning point: the core skills become Fire, Wind and Dark, so you must <strong>move from Physical Mastery to Elemental Mastery</strong>. Two new charms become the core of every build from here: <Tip>Piercing Assault</Tip> (ignores part of DEF, more for each buff you have) and <Tip>Tactical Adaptation</Tip> (more damage with 3 or fewer enemies around you, less damage taken when surrounded).</p>
             <p><Tip>Blade of Judgment</Tip> still works but is no longer the best damage charm.</p>
             <Tabs>
+              <Tab label="Horizon: Fire">
+                <p>Horizon's own builds for each mode. Pick a mode below:</p>
+                <BuildSet groups={CONQUEROR_FIRE} />
+              </Tab>
+              <Tab label="Horizon: Physical">
+                <p>The multi-hit style with <Tip>Eclipse Slash</Tip>, <Tip>Sunset Sword</Tip> and <Tip>Blade of Judgment</Tip>, built by Horizon for each mode:</p>
+                <BuildSet groups={CONQUEROR_PHYS} />
+              </Tab>
               <Tab label="Meta (top players)">
                 <Build techniques={['Flickering Blade', 'Blade Storm', 'Flash Fire', 'Darkness Descends']} charms={['Piercing Assault', 'Tactical Adaptation', 'Indomitable Will', 'Insightful Eye']} />
                 <p>4 players in the Jade Tide top 100 run exactly this, and almost every top Conqueror has <Tip>Flickering Blade</Tip>, <Tip>Blade Storm</Tip>, <Tip>Piercing Assault</Tip>, <Tip>Tactical Adaptation</Tip> and <Tip>Indomitable Will</Tip>.</p>

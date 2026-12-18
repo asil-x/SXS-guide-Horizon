@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { GUARDIAN } from '../components/guide/horizonBuilds.js';
 
 export const meta = {
   title: 'Hướng dẫn chơi Knight',
@@ -78,6 +79,10 @@ export default function Page() {
           <Tab label="Guardian" icon="skills/classes/guardian.png">
             <p>Guardian (Season 2) là tier nhánh Knight có sát thương Nước và Ánh sáng. Ba skill định hình meta: <Tip>Swirling Blade</Tip> (đánh Nước và chuyển 20% sát thương thành khiên), <Tip>Light Sword Array</Tip> (4 kiếm phản đòn, thi triển trước trận) và <Tip>Hamper Strike</Tip> (Taunt vùng từ xa 4 ô). Charm mới đáng chú ý: <Tip>Holy Aegis</Tip> (tăng DEF và độ dày khiên), <Tip>Iron Will</Tip> (giảm sát thương từ địch đang bị Taunt), <Tip>Oath of Vigil</Tip> (gánh 50% sát thương cho đồng minh yếu nhất).</p>
             <Tabs>
+              <Tab label="Horizon build">
+                <p>Bộ Horizon tự build cho từng chế độ: phó bản, boss guild, map và tháp, Tournament, Arena. Chọn chế độ bên dưới:</p>
+                <BuildSet groups={GUARDIAN} />
+              </Tab>
               <Tab label="Meta (top server)">
                 <Build techniques={['Valor Surge', 'Swirling Blade', 'Light Sword Array', 'Star Shattering Slash']} charms={['Block Awareness', 'Holy Aegis', 'Rebound', 'Soul Protection']} />
                 <p>Bộ phổ biến nhất của Guardian top Jade Tide; <Tip>Valor Surge</Tip> có ở 10/14 người. Khiên từ <Tip>Swirling Blade</Tip> và <Tip>Soul Protection</Tip> (50% HP thành khiên trước trận), phản đòn từ <Tip>Light Sword Array</Tip> và <Tip>Rebound</Tip>.</p>
