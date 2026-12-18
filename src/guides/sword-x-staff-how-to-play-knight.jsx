@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom';
 import { Alert, Build, Con, Pro, ProsCons, Tab, Tabs, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Hướng dẫn chơi Knight',
-  desc: 'Tank tuyến đầu, bảo vệ cả đội.',
+  desc: 'Nhánh tank: chặn đòn, khiên theo DEF, phản đòn. Lộ trình class, chỉ số, build từng tier, set đồ S2, gem, Fantomon.',
   order: 2,
   short: 'Knight',
   category: 'class',
@@ -13,471 +14,276 @@ export const meta = {
 export default function Page() {
   return (
     <>
-      <p>Knight là tuyến đầu chuyên trách của Sword x Staff, lối chơi xoay quanh việc <strong>đỡ đòn và chuyển chúng thành sát thương phản lại thông qua</strong> <Tip>Rebound</Tip>, đồng thời có thể chuyển sang lối Glass Cannon khi đánh boss nếu đã có người khác lo tank.</p>
-      <ProsCons id="pros-cons" title="Điểm mạnh & điểm yếu của Knight">
-        <Pro>Rebound cực kỳ hiệu quả trước kẻ địch đánh nhiều hit và các bầy quái AoE</Pro>
-        <Pro>Một trong những class an toàn nhất để vượt màn chênh lệch lực chiến lớn, nhờ đỡ đòn ổn định và nhiều lớp phòng thủ</Pro>
-        <Pro>Lựa chọn Glass Cannon cho phép chuyển sang build DPS ở những nội dung đã có người tank</Pro>
-        <Pro>Ở các tier cao có rất nhiều cách bảo vệ cả đội: Taunt, khiên cho đồng minh yếu máu, giảm sát thương diện rộng và gánh đòn thay đồng minh</Pro>
-        <Con>Thứ tự ưu tiên chỉ số rắc rối hơn so với các class DPS thuần</Con>
-        <Con>Build tank thuần gây sát thương chậm, vì phần lớn sát thương đến từ phản đòn nên phụ thuộc vào việc kẻ địch có đánh bạn hay không</Con>
-        <Con>Glass Cannon cần điều kiện thuận lợi mới dùng an toàn: phải có tank riêng hoặc quái gây áp lực thấp</Con>
+      <p>Knight là nhánh <strong>tank</strong> của Warrior. Knight không chỉ đứng chịu đòn: nhánh này kéo kẻ địch về phía mình (Taunt), chặn đòn, bọc khiên cho cả đội, và biến chính lượng DEF của mình thành sát thương qua phản đòn.</p>
+      <p>Trong đội 4 người, Knight là người quyết định đội có sống qua được đợt dồn đầu trận hay không. Khi chơi một mình, Knight vẫn tự đi màn được nhờ khiên và phản đòn, chỉ chậm hơn các nhánh DPS.</p>
+      <ProsCons id="pros-cons" title="Điểm mạnh và điểm yếu">
+        <Pro>Sống dai nhất game: Block, khiên theo DEF, giảm sát thương cho cả đội</Pro>
+        <Pro>Taunt giữ kẻ địch đánh vào mình, đồng đội DPS và healer được an toàn</Pro>
+        <Pro>Phản đòn (<Tip>Rebound</Tip>, <Tip>Light Sword Array</Tip>) gây sát thương theo DEF, càng trâu càng đau</Pro>
+        <Con>Dọn quái và đánh boss chậm hơn các nhánh DPS</Con>
+        <Con>Trong PvP khiên bị giảm hiệu quả, phải chuyển sang build có sát thương</Con>
+        <Con>Accuracy của đối thủ trừ thẳng vào tỉ lệ chặn, gặp đối thủ nhiều Accuracy thì Block mất tác dụng</Con>
       </ProsCons>
-      <Alert title="Hãy thử nghiệm build!">
-        <p><strong>Hãy nhớ đây chỉ là khung mẫu</strong> để bạn điều chỉnh theo trang bị, lối chơi, skill và Fantomon của mình.</p>
-      </Alert>
 
       <hr />
 
-      <h2 id="best-stats">Chỉ số tốt nhất</h2>
-      <p>Knight có hai thứ tự ưu tiên chỉ số khác nhau, tuỳ vào build bạn dùng.</p>
-      <p>Với Reflect Tank, sát thương của bạn tăng theo việc đỡ đòn ổn định. <strong>Block %</strong> và <strong>Block Rate</strong> là bắt buộc để build hoạt động, còn <strong>Physical Mastery</strong> quyết định lượng sát thương mà <Tip>Rebound</Tip> phản lại kẻ địch.</p>
-      <p>Sau đó, <strong>Defense %</strong>, <strong>Flat Defense</strong>và kháng nguyên tố giúp bạn trụ lâu hơn nữa.</p>
-      <p>Với build <strong>Glass Cannon</strong>, hãy xây chỉ số như mọi DPS vật lý khác. <strong>Physical Mastery</strong> trước, sau đó <strong>Crit Rate</strong> và <strong>Crit Damage</strong>, tiếp theo là <strong>Attack %</strong> và <strong>Flat Attack</strong>.</p>
-      <p>Vài lưu ý áp dụng cho cả hai build:</p>
+      <h2 id="path">Lộ trình class theo mùa</h2>
+      <div className="table-wrap">
+        <table className="data-table">
+          <thead><tr><th>Tier</th><th>Class</th><th>Mở khi</th><th>Block Rate sẵn có</th></tr></thead>
+          <tbody>
+            <tr><td>I</td><td>Warrior</td><td>Bắt đầu game</td><td>–</td></tr>
+            <tr><td>II</td><td>Knight</td><td>Lv 44, Cinder Ridge</td><td>+10%</td></tr>
+            <tr><td>III</td><td>Paladin</td><td>Lv 82, Aqualis (Season 1)</td><td>+15%</td></tr>
+            <tr><td>IV</td><td>Guardian</td><td>Lv 106, Loong Haven (Season 2)</td><td>+20%</td></tr>
+            <tr><td>V</td><td>Templar</td><td>Lv 136, Aethyris (Season 3)</td><td>+20%</td></tr>
+            <tr><td>VI</td><td>Justicar</td><td>Lv 172, Harpadia (Season 4)</td><td>+20%</td></tr>
+            <tr><td>VII</td><td>Vindicator</td><td>Lv 198, Ignis (Season 5)</td><td>+20%</td></tr>
+            <tr><td>VIII</td><td>Caelifer</td><td>Season 6</td><td>+20%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Lên tier mới vẫn giữ toàn bộ skill của các class trước trong nhánh, nên các skill lõi như <Tip>Valor Surge</Tip>, <Tip>Heart of Challenge</Tip>, <Tip>Rebound</Tip> theo bạn suốt game.</p>
+
+      <hr />
+
+      <h2 id="best-stats">Chỉ số nên dồn</h2>
+
+      <h3 id="block">Block hoạt động thế nào</h3>
       <ul>
-        <li>Damage Increase và Damage Reduction là chỉ số mạnh nhưng chủ yếu đến từ các hệ thống ngoài trang bị, đừng cố săn chúng trên trang bị</li>
-        <li>Elemental Aegis là chỉ số phòng thủ mạnh, nhưng cũng chủ yếu đến từ hệ thống khác, nên không cần nhắm tới trên trang bị</li>
-        <li>Effect Hit và Effect Resistance hiện ít giá trị, không đáng ưu tiên hơn các chỉ số cốt lõi khác</li>
-        <li>Reflect Tank không cần Crit Resistance. Đòn đã bị đỡ thì không thể chí mạng, nên đầu tư vào Block hiệu quả hơn</li>
+        <li><strong>Tỉ lệ chặn</strong> = Block Rate của bạn trừ Accuracy của người đánh. Nhánh Knight được cộng sẵn 10–20% Block Rate theo tier.</li>
+        <li>Đòn bị chặn chia sát thương cho <strong>max(1.5, 1 + Block Efficiency)</strong>: tối thiểu còn 2/3, Block Efficiency càng cao càng giảm sâu.</li>
+        <li><strong>Đòn bị chặn không thể crit.</strong> Block càng cao thì càng ít bị crit, nên Block vừa giảm sát thương vừa thay một phần vai trò của Crit RES.</li>
+        <li><Tip>Rebound</Tip> phản sát thương vật lý theo DEF mỗi khi bạn chặn được một technique. Sát thương phản đòn không crit và không bị chặn.</li>
       </ul>
 
-      <h3 id="best-stats-detail">Chi tiết hơn</h3>
+      <h3 id="def">DEF, HP và khiên</h3>
       <ul>
-        <li><strong>Bonus sẵn của class:</strong> nhánh Knight được cộng Block Rate: +10% (Knight), +15% (Paladin), +20% từ Guardian trở đi. Chỉ số gốc nghiêng về HP và DEF; từ Templar trở đi DEF cao nhất trong 4 nhánh.</li>
-        <li><strong>Block hoạt động thế nào:</strong> tỉ lệ đỡ = Block Rate của bạn trừ Accuracy của địch. Đòn bị đỡ không thể chí mạng, và sát thương bị chia cho 1 + Block Efficiency (mặc định 100%, tức giảm một nửa; tối thiểu chia 1.5).</li>
-        <li><strong>Block Efficiency hay Crit RES</strong> (hai dòng cùng đi kèm Block Rate): giữ Block Efficiency nếu tỉ lệ đỡ của bạn cao (trên khoảng 61–75%, thường là khi đánh boss); giữ Crit RES nếu tỉ lệ đỡ thấp hơn, ví dụ gặp địch có nhiều Accuracy. Crit RES hết tác dụng khi đã vượt Crit Rate của địch cộng 5%.</li>
-        <li><strong>Block Rate dạng số cố định giảm mạnh theo level:</strong> Block Rate từ vũ khí phụ là số cố định (đầy đủ ở Season 2: 194% ở level 130 nhưng chỉ còn 20% ở level 200). Càng lên cao càng phải dựa vào nguồn % như cổ vật, set, cây Fantomon, companion và dòng phụ Block Rate % (tối đa +16%).</li>
-        <li><strong>Reflect Tank:</strong> sát thương phản đòn của <Tip>Rebound</Tip> không chí mạng và không bị đỡ, nên Crit Rate/Crit DMG không giúp gì cho phần sát thương này.</li>
-        <li><strong>Dòng phụ trang bị nên giữ:</strong> Block Rate %, DEF % (tối đa +40%), dòng <em>Gains X% of Effect RES as DEF</em> cho tank; build Glass Cannon thì giữ ATK %, Crit Rate % và dòng <em>Gains X% of DEF as ATK</em>.</li>
+        <li>Sát thương bạn nhận được nhân <strong>ATK địch / (ATK địch + DEF của bạn)</strong>. Mỗi điểm DEF thêm vào có giá trị giảm dần, nên đừng dồn DEF đến mức bỏ hết HP.</li>
+        <li>Khiên của Knight (<Tip>Guardian Ring</Tip>, <Tip>Desperate Protection</Tip>, <Tip>Twin Radiance Shield</Tip>) và sát thương phản đòn đều tính theo <strong>DEF</strong>. Với Knight, DEF vừa là thủ vừa là công.</li>
+        <li><strong>Crit RES</strong> bị trừ hai lần ở phía người đánh: vừa giảm tỉ lệ crit của họ, vừa giảm hệ số crit. Đây là chỉ số chống sát thương lớn rất hiệu quả.</li>
+        <li><strong>DMG RES %</strong> chia thẳng vào sát thương nhận, luôn có giá trị.</li>
+      </ul>
+      <Alert type="red" title="Sang Season 2: bỏ dòng Block Rate số cố định">
+        <p>Block Rate, Crit RES, Accuracy dạng số (không có %) được chia cho một hệ số ẩn tăng theo level. Hệ số này là 8,927 ở Lv 100 nhưng nhảy lên 44,737 ngay ở Lv 101 (Champion I), rồi còn tăng tiếp theo level. Nghĩa là sang Season 2, cùng một dòng số chỉ còn khoảng 1/5 giá trị hoặc ít hơn. Đổi sang dòng % (Block Rate %, Crit RES %): dòng % không bao giờ bị giảm.</p>
+      </Alert>
+
+      <h3 id="lines">Dòng phụ trang bị nên giữ</h3>
+      <ul>
+        <li><strong>Tank thuần:</strong> DEF %, HP %, Block Rate %, Crit RES %, DMG RES %. Dòng <em>Gains X% of Effect RES as DEF</em> cũng đáng giữ.</li>
+        <li><strong>Knight gây sát thương</strong> (Templar meta, PvP): thêm ATK %, DMG Boost %, dòng <em>Gains X% of DEF as ATK</em> để biến DEF thành sát thương.</li>
       </ul>
 
-      <hr />
-
-      <h2 id="fantomons">Fantomons</h2>
-      <p><Tip>Nyxarchon</Tip> là lựa chọn tốt nhất cho build <strong>Glass Cannon</strong> nhờ có thêm ô charm và chỉ số gốc cao hơn.</p>
-      <p>Với tank thật sự, <Tip>Armopi</Tip> là pet mặc định, vì lớp khiên thêm (và buff DEF) rất tốt cho mọi đội hình phòng thủ. Nếu quay xui, <Tip>Boaro</Tip> có thể dùng tạm cho tới khi có <Tip>Armopi</Tip>.</p>
-
-      <hr />
-
-      <h2 id="companions">Companions</h2>
-      <p>Companion cho chỉ số bị động ở các mốc cấp nhất định, nên hãy tập trung nâng vài companion có lợi trực tiếp cho class lên cấp 50 trước, rồi mới nâng hết.</p>
-      <p><strong>MỌI CLASS đều được lợi từ DMG Boost và Reduction</strong> để vừa tăng sát thương vừa tăng khả năng sống sót.</p>
-      <p>Với build <strong>Reflect Tank</strong>, ưu tiên companion cho <strong>Block Rate</strong> như <Tip>Braulio</Tip>, <Tip>Darkness</Tip> hoặc <Tip>Mayoi</Tip>.</p>
-      <p>Với build <strong>Glass Cannon</strong>, ưu tiên <strong>Attack</strong> và <strong>Physical Mastery</strong> để giữ sát thương ở mức cạnh tranh. <Tip>Akane</Tip>, <Tip>Hermes</Tip>, <Tip>Jiangwang</Tip> và <Tip>Ophelia</Tip> là lựa chọn tốt ở đây.</p>
-
-      <hr />
-
-      <h2 id="gems">Gems</h2>
-      <Alert type="blue" title="Bậc Gem">
-        <p>Mình lấy gem T10 làm ví dụ, nhưng <strong>bậc càng cao thì chỉ số càng tốt</strong>. Gem có từ T1 tới T15.</p>
-      </Alert>
-      <p><Tip>T10 Obsidian</Tip> tốt cho mọi class, vì ai cũng cần thêm sát thương dù chơi kiểu gì.</p>
-      <p><Tip>T10 Moonstone</Tip> cũng khá phổ biến với mọi class để tăng khả năng sống sót.</p>
-      <p>Với Knight, <Tip>T10 Sapphire</Tip> là lựa chọn tuyệt vời để tăng DEF, còn <Tip>T10 Beryl</Tip> giúp có thêm HP.</p>
-      <p>Nếu đi build glass cannon, chỉ cần tập trung gem tấn công như <Tip>T10 Ruby</Tip> và <Tip>T10 Amethyst</Tip>.</p>
+      <h3 id="sets">Set đồ Season 2 cho Knight</h3>
+      <p>Đồ Season 1 mất Season Level khi server sang Season 2 và trở nên yếu hơn đồ thường của dungeon đầu Season 2, nên thay dần theo thứ tự dungeon mở:</p>
+      <div className="table-wrap">
+        <table className="data-table">
+          <thead><tr><th>Dungeon (ngày mở)</th><th>Set</th><th>2 món</th><th>4 món</th></tr></thead>
+          <tbody>
+            <tr><td>Demonseal Gorge (ngày 1)</td><td>Jade</td><td colSpan={2}>Không có set, nhưng đồ lv 130 đã mạnh hơn đồ Season 1</td></tr>
+            <tr><td>Warlord's Rest (ngày 14)</td><td>Assimilation</td><td>DMG RES +4%, DEF +20%</td><td>25% kích hoạt Auto Protection khi nhận sát thương technique</td></tr>
+            <tr><td>Cloudcrest Temple (ngày 27)</td><td>Ephemeral</td><td>DEF +20%, HP +20%</td><td>12% dịch chuyển đi khi bị đánh</td></tr>
+            <tr><td>Celestship (ngày 53)</td><td>Cold</td><td>Block Rate +8%, HP +20%</td><td>16% đóng băng người đánh mình</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Tank nên lấy <strong>Assimilation</strong> trước, rồi chuyển sang <strong>Cold</strong> (Block Rate + HP, đóng băng người đánh) khi Celestship mở. Ephemeral có chỉ số tốt nhưng hiệu ứng dịch chuyển làm tank rời vị trí, chỉ hợp khi chơi một mình. Knight thiên sát thương có thể dùng set Indomitable hoặc Cratering như Duelist.</p>
 
       <hr />
 
-      <h2 id="builds">Builds</h2>
-      <Alert type="blue" title="Cập nhật build 11/2026">
-        <p>Build gắn nhãn <strong>Meta (top server)</strong> là bộ skill mà người chơi top đang dùng thật, lấy từ bảng xếp hạng hai server Holy Radiance và Jade Tide (dữ liệu của Purrwikimania). Build <strong>PvP</strong> lấy từ các loadout PvP được cộng đồng bình chọn cao nhất. Các build còn lại là lựa chọn thay thế cho từng tình huống.</p>
-        <p>Class từ tier 6 trở lên chưa có người chơi top để đối chiếu, nên build ở đó vẫn là gợi ý dựa trên mô tả skill.</p>
-        <p>Tier 1–3 (đang ở season 1) được đối chiếu với loadout cộng đồng và vài người chơi top còn ở tier 3.</p>
-        <p>Build gắn nhãn <strong>PvP (Horizon xếp)</strong> là bộ do Horizon tự xếp cho class chưa có loadout PvP được kiểm chứng, theo một công thức chung: <strong>1 technique mở đầu</strong> (không hồi chiêu đầu trận, buff trước trận hoặc áp sát), <strong>2 technique sát thương đơn mục tiêu mạnh nhất</strong>, <strong>1 technique khống chế hoặc giải buff</strong>; charm gồm <strong>1 charm cứu mạng</strong> (mạng thứ hai hoặc khiên khi thấp máu), <strong>2 charm tăng sát thương</strong> đúng hệ của technique và <strong>1 charm tốc độ hoặc phòng thủ</strong>. Hãy coi đây là điểm khởi đầu và chỉnh theo cấp skill của bạn.</p>
+      <h2 id="builds">Build theo tier</h2>
+      <Alert type="blue" title="Đọc build thế nào">
+        <p>Build <strong>Meta</strong> là bộ người chơi top đang dùng thật (bảng xếp hạng Holy Radiance và Jade Tide, dữ liệu Purrwikimania). Build <strong>PvP</strong> lấy từ loadout cộng đồng hoặc do Horizon xếp theo một công thức chung: 1 skill mở đầu, 2 skill sát thương, 1 skill khống chế; charm gồm 1 cứu mạng, 2 sát thương, 1 tốc độ hoặc phòng thủ.</p>
+        <p>Skill thi triển trước trận (<Tip>Valor Surge</Tip>, <Tip>Heart of Challenge</Tip>, <Tip>Light Sword Array</Tip>) nên đặt đầu.</p>
       </Alert>
       <Tabs big>
         <Tab label="Warrior" icon="skills/classes/warrior.png">
-          <p>Đầu game bạn bị giới hạn bởi số technique có được, nhưng Warrior có lựa chọn tốt cho cả AoE lẫn đơn mục tiêu ngay từ đầu.</p>
-          <p><strong>Block Rate mạnh bất ngờ ở giai đoạn này</strong>, đầu tư sớm sẽ khiến bạn gần như bất khả xâm phạm ở nhiều nội dung so với Mage.</p>
+          <p>Warrior chung cho cả nhánh Knight và Duelist. Ở tier 1 cứ chơi thiên sát thương để lên Lv 44 nhanh, vai trò tank chỉ thật sự bắt đầu từ Knight.</p>
           <Tabs>
-            <Tab label="AoE">
-              <Build
-                techniques={[
-                  'Leap Attack',
-                  'Mountain Collapse',
-                  'Gravity Pull',
-                  'Whirlwind Slash',
-                ]}
-                charms={[
-                  'Blade of Lament',
-                  'Insightful Eye',
-                  'Block Awareness',
-                  'Blade Tempest',
-                ]}
-              />
-              <p><strong>Build AoE mạnh, cân cả sát thương lẫn khả năng sống sót.</strong></p>
-              <p>Đổi <Tip>Blade Tempest</Tip> sang <Tip>Strength Rules</Tip> nếu đánh kẻ địch kháng gió.</p>
-              <p>Với nội dung dễ hơn, bỏ <Tip>Gravity Pull</Tip> và <Tip>Blade of Lament</Tip>, thay bằng lựa chọn tấn công hơn.</p>
-              <p><em>Quan trọng: chỉ bỏ <Tip>Blade of Lament</Tip> nếu khả năng sống sót không thành vấn đề.</em></p>
-              <p>Block Rate rất mạnh, nhưng nếu thiếu sát thương bạn có thể đổi <Tip>Block Awareness</Tip> sang <Tip>Counter Blade</Tip>, nhất là khi đánh cận chiến.</p>
+            <Tab label="Đi màn">
+              <Build techniques={['Boiling Bloodlust', 'Leap Attack', 'Whirlwind Slash', 'Quadrant Slash']} charms={['Insightful Eye', "Warrior's Essence", 'Blade of Lament', 'Block Awareness']} />
+              <p>Nhảy vào giữa đám quái bằng <Tip>Leap Attack</Tip>, dọn quanh người bằng <Tip>Whirlwind Slash</Tip> và <Tip>Quadrant Slash</Tip>. <Tip>Block Awareness</Tip> đã bắt đầu quen tay cho vai trò tank sau này.</p>
             </Tab>
-            <Tab label="Đơn mục tiêu">
-              <Build
-                techniques={[
-                  'Leap Attack',
-                  'Lion Combo',
-                  'Quadrant Slash',
-                  'Heavy Impact',
-                ]}
-                charms={[
-                  'Blade of Lament',
-                  'Insightful Eye',
-                  'Block Awareness',
-                  'Blade Tempest',
-                ]}
-              />
-              <p><strong>Build đơn mục tiêu, tập trung vào sát thương ổn định.</strong></p>
-              <p>Dùng chung bộ charm với build AoE, nên dễ chuyển qua lại tuỳ nội dung bạn đang chơi.</p>
-              <p>Với nội dung dễ hơn, có thể bỏ <Tip>Blade of Lament</Tip>, thay bằng lựa chọn tấn công hơn.</p>
-              <p><em>Quan trọng: chỉ bỏ <Tip>Blade of Lament</Tip> nếu khả năng sống sót không thành vấn đề.</em></p>
-              <p>Block Rate rất mạnh, nhưng nếu thiếu sát thương bạn có thể đổi <Tip>Block Awareness</Tip> sang <Tip>Counter Blade</Tip>, nhất là khi đánh cận chiến.</p>
-            </Tab>
-            <Tab label="PvP (Horizon xếp)">
-              <Build
-                techniques={['Boiling Bloodlust', 'Leap Attack', 'Lion Combo', 'Heavy Impact']}
-                charms={['Insightful Eye', "Warrior's Essence", 'Blade of Lament', 'Pure Protection']}
-              />
-              <p>Mở đầu bằng <Tip>Boiling Bloodlust</Tip> (tăng Crit Rate và Crit DMG 4 lượt, không hồi chiêu đầu trận), <Tip>Leap Attack</Tip> để áp sát, <Tip>Lion Combo</Tip> đánh 3 hit, <Tip>Heavy Impact</Tip> hất tung đối thủ.</p>
-              <p><Tip>Insightful Eye</Tip> và <Tip>Warrior's Essence</Tip> tăng sát thương, <Tip>Blade of Lament</Tip> hút máu theo mỗi đòn, <Tip>Pure Protection</Tip> tạo khiên mỗi khi tụt dưới 50% HP.</p>
+            <Tab label="PvP">
+              <Build techniques={['Boiling Bloodlust', 'Leap Attack', 'Lion Combo', 'Heavy Impact']} charms={['Insightful Eye', "Warrior's Essence", 'Blade of Lament', 'Pure Protection']} />
+              <p>Buff crit, nhảy tới, đánh 3 hit rồi hất tung. <Tip>Pure Protection</Tip> tạo khiên theo DEF mỗi khi tụt dưới 50% HP.</p>
             </Tab>
           </Tabs>
         </Tab>
+
         <Tab label="Knight" icon="skills/classes/knight.png">
-          <p>Knight mang tới người bạn thân mới của bạn: <Tip>Rebound</Tip>, chuyển các lần đỡ đòn thành sát thương phản lại. Đây là lúc class bắt đầu vận hành đúng như thiết kế.</p>
-          <p>Đây cũng sẽ là build chính cho hầu hết nội dung.</p>
-          <Alert type="red" title="LƯU Ý QUAN TRỌNG">
-            <p><strong>Nội dung đánh nhóm</strong>: <Tip>Heart of Challenge</Tip> là bắt buộc với Reflect Tank khi đánh party. Không có nó bạn sẽ mất kiểm soát việc ai đang đánh mình, và <Tip>Rebound</Tip> kích hoạt kém ổn định hơn.</p>
-            <p><strong>Block Rate giờ là tối quan trọng</strong>: Sát thương phụ thuộc vào việc đỡ đòn ổn định. Hãy đầu tư vào nó qua trang bị và charm.</p>
-            <p><strong>Physical Mastery</strong>: Cách chính để <Tip>Rebound</Tip> tăng sát thương phản lại. Đừng bỏ qua chỉ số này trên trang bị, kể cả ở build tank.</p>
-          </Alert>
-          <br />
+          <p>Knight có bộ khung tank đầu tiên: <Tip>Valor Surge</Tip> (buff sát thương cả đội và giải 1 debuff, thi triển trước trận), <Tip>Guardian Ring</Tip> (khiên theo DEF, không hồi chiêu đầu trận), <Tip>Heart of Challenge</Tip> (Taunt quanh 3 ô) và <Tip>Rebound</Tip>.</p>
           <Tabs>
-            <Tab label="Reflect Tank">
-              <Build
-                techniques={[
-                  'Luminous Shield',
-                  'Valor Surge',
-                  'Leap Attack',
-                  'Guardian Ring',
-                ]}
-                charms={[
-                  'Block Awareness',
-                  'Counter Blade',
-                  'Rebound',
-                  'Iron Fortress',
-                ]}
-              />
-              <p><strong>Trụ vững trước đòn đánh nhờ đỡ đòn ổn định, rồi để <Tip>Rebound</Tip> phản sát thương đó lại.</strong></p>
-              <p>Mỗi lần đỡ đòn kích hoạt <Tip>Rebound</Tip> một lần, nên build này đặc biệt mạnh trước đòn đánh nhiều hit, bầy quái AoE và kẻ địch tấn công liên tục.</p>
-              <p>Một skill đánh 5 hit sẽ kích hoạt <Tip>Rebound</Tip> 5 lần riêng biệt.</p>
-              <p><strong>Đổi tuỳ tình huống:</strong></p>
-              <ul>
-                <li><Tip>Valor Surge</Tip>: Buff và giải hiệu ứng. Mạnh cả khi solo lẫn đánh nhóm nhưng không bắt buộc</li>
-                <li><Tip>Heart of Challenge</Tip>: Khiêu khích diện rộng, bắt buộc khi đánh nhóm, trừ khi bạn chơi build glass cannon</li>
-                <li><Tip>Heavy Impact</Tip>: Sát thương bùng nổ cho boss và PvP</li>
-                <li><Tip>Whirlwind Slash</Tip>: Thêm DPS diện rộng</li>
-                <li><Tip>Boiling Bloodlust</Tip>: Tăng DPS, không bắt buộc</li>
-              </ul>
+            <Tab label="Tank phản đòn">
+              <Build techniques={['Luminous Shield', 'Valor Surge', 'Leap Attack', 'Guardian Ring']} charms={['Block Awareness', 'Counter Blade', 'Rebound', 'Iron Fortress']} />
+              <p><Tip>Luminous Shield</Tip> tăng Block Rate và Block Efficiency 3 lượt ngay từ lượt đầu, mỗi lần chặn được <Tip>Rebound</Tip> phản đòn. <Tip>Counter Blade</Tip> thêm 50% phản công khi bị đánh trong 2 ô. <Tip>Iron Fortress</Tip> cộng DEF cho cả đội trước trận theo DEF của bạn.</p>
             </Tab>
             <Tab label="PvP (cộng đồng)">
-              <Build
-                techniques={['Luminous Shield', 'Heavy Impact', 'Stunning Strike', 'Lion Combo']}
-                charms={["Warrior's Essence", 'Strength Rules', 'Block Awareness', 'Rebound']}
-              />
-              <p>Build PvP của cộng đồng khi cấp skill còn thấp. <Tip>Luminous Shield</Tip> tăng Block ngay lượt đầu, <Tip>Stunning Strike</Tip> có 40% gây Stun, <Tip>Heavy Impact</Tip> hất tung, <Tip>Lion Combo</Tip> đánh 3 hit (có thể đổi sang <Tip>Edge Strike</Tip>).</p>
-              <p>Trong PvP khiên bị giảm hiệu quả nên build thiên về sát thương: <Tip>Warrior's Essence</Tip> và <Tip>Strength Rules</Tip> tăng ATK và Physical Mastery, <Tip>Block Awareness</Tip> và <Tip>Rebound</Tip> phản đòn khi chặn.</p>
+              <Build techniques={['Luminous Shield', 'Heavy Impact', 'Stunning Strike', 'Lion Combo']} charms={["Warrior's Essence", 'Strength Rules', 'Block Awareness', 'Rebound']} />
+              <p>Khiên bị giảm hiệu quả trong PvP, nên bộ này thiên sát thương: <Tip>Stunning Strike</Tip> có 40% gây Stun, <Tip>Heavy Impact</Tip> hất tung, Block vẫn đủ để <Tip>Rebound</Tip> phản đòn.</p>
             </Tab>
           </Tabs>
         </Tab>
+
         <Tab label="Paladin" icon="skills/classes/paladin.png">
-          <p>Nâng class lên Paladin mở rộng bộ kỹ năng đáng kể và mở ra build <strong>Glass Cannon</strong>, một lựa chọn khả thi cho nội dung đánh boss.</p>
-          <p>Reflect Tank vẫn là build tổng quát mạnh nhất, nhưng giờ bạn có thể linh hoạt đổi hướng tuỳ yêu cầu của trận đấu.</p>
-          <Alert type="red" title="LƯU Ý QUAN TRỌNG">
-            <p><strong>Nội dung đánh nhóm</strong>: <Tip>Heart of Challenge</Tip> là bắt buộc với Reflect Tank khi đánh party. Không có nó bạn sẽ mất kiểm soát việc ai đang đánh mình, và <Tip>Rebound</Tip> kích hoạt kém ổn định hơn.</p>
-            <p><strong>Điều kiện dùng Glass Cannon</strong>: Chỉ chuyển sang build này khi đã có tank riêng, hoặc khi sát thương nhận vào đủ thấp để không phải lo sống sót.</p>
-          </Alert>
-          <br />
+          <p>Paladin là tier của Season 1. Thêm <Tip>Block Mastery</Tip> (Block Efficiency), <Tip>Desperate Protection</Tip> (khiên cho đồng minh yếu nhất), <Tip>Lunarwater Threads</Tip> (kéo mọi địch trong 5 ô về và gây Cold) và <Tip>Star Shattering Slash</Tip> (đòn đơn mục tiêu mạnh).</p>
           <Tabs>
-            <Tab label="Reflect Tank">
-              <Build
-                techniques={[
-                  'Luminous Shield',
-                  'Valor Surge',
-                  'Heart of Challenge',
-                  'Guardian Ring',
-                ]}
-                charms={[
-                  'Block Awareness',
-                  'Block Mastery',
-                  'Rebound',
-                  'Iron Fortress',
-                ]}
-              />
-              <p><Tip>Heart of Challenge</Tip> thi triển trước trận và Taunt mọi kẻ địch trong 3 ô, nên đòn đánh dồn về bạn ngay từ đầu và <Tip>Rebound</Tip> kích hoạt đều hơn.</p>
-              <p><strong>Đổi tuỳ tình huống:</strong></p>
-              <ul>
-                <li><Tip>Valor Surge</Tip>: Buff và giải hiệu ứng. Mạnh cả khi solo lẫn đánh nhóm nhưng không bắt buộc</li>
-                <li><Tip>Leap Attack</Tip>: Khi farm một mình có thể thay <Tip>Heart of Challenge</Tip> bằng skill này để lao vào cụm quái và gây Armor Break</li>
-                <li><Tip>Desperate Protection</Tip>: Khiên khẩn cấp, thay thế cho <Tip>Guardian Ring</Tip></li>
-                <li><Tip>Lunarwater Threads</Tip>: Công cụ kéo kẻ địch đánh xa</li>
-                <li><Tip>Star Shattering Slash</Tip> / <Tip>Heavy Impact</Tip>: Sát thương bùng nổ cho boss và PvP</li>
-                <li><Tip>Whirlwind Slash</Tip>: Thêm DPS diện rộng</li>
-                <li><Tip>Boiling Bloodlust</Tip>: Tăng DPS, không bắt buộc</li>
-                <li><Tip>Counter Blade</Tip>: Thay thế sớm cho <Tip>Rebound</Tip>, tăng theo Attack. Vẫn có thể dùng cùng <Tip>Rebound</Tip> trong đội hình thiên tank</li>
-              </ul>
-              <p><strong>Đã đối chiếu:</strong> Paladin còn ở tier 3 trong top 100 Jade Tide dùng đúng bộ này (cả technique lẫn charm), với pet <Tip>Aegiswing</Tip>.</p>
-            </Tab>
-            <Tab label="Glass Cannon">
-              <Build
-                techniques={[
-                  'Valor Surge',
-                  'Leap Attack',
-                  'Heavy Impact',
-                  'Star Shattering Slash',
-                ]}
-                charms={[
-                  'Strength Rules',
-                  'Insightful Eye',
-                  'Pursuit of Victory',
-                  "Warrior's Essence",
-                ]}
-              />
-              <p><strong>Build sát thương boss khi không cần lo sống sót.</strong> Dùng khi đã có tank riêng hoặc sát thương nhận vào đủ thấp để không cần tank.</p>
-              <p>Tập trung hoàn toàn vào tối đa tổng sát thương qua buff và debuff. Ở các trận boss tính sát thương trong số lượt cố định, build này vượt trội hẳn so với Reflect Tank.</p>
-              <p><strong>Đổi tuỳ tình huống:</strong></p>
-              <ul>
-                <li><Tip>Boiling Bloodlust</Tip>: Tăng DPS, không bắt buộc, mạnh hơn ở bậc này vì chỉ số gốc đã cao hơn</li>
-                <li><Tip>Guardian Ring</Tip>: Chỉ đáng dùng nếu bạn đã có <Tip>Defensive Assault</Tip></li>
-                <li><Tip>Defensive Assault</Tip>: Tạo cộng hưởng với <Tip>Guardian Ring</Tip></li>
-                <li><Tip>Feline Dance</Tip>: Tăng Speed để có thêm lượt</li>
-                <li><Tip>Blade of Lament</Tip>: Hút máu nếu cần thêm chút an toàn</li>
-              </ul>
+            <Tab label="Tank phản đòn">
+              <Build techniques={['Luminous Shield', 'Valor Surge', 'Heart of Challenge', 'Guardian Ring']} charms={['Block Awareness', 'Block Mastery', 'Rebound', 'Iron Fortress']} />
+              <p><strong>Đã đối chiếu:</strong> đây đúng là bộ (cả technique lẫn charm) của Paladin tier 3 trong top 100 Jade Tide, kèm pet <Tip>Aegiswing</Tip>.</p>
+              <p>Hai charm Block lo tỉ lệ chặn và lượng giảm sát thương khi chặn, <Tip>Rebound</Tip> biến mỗi lần chặn thành sát thương. <Tip>Heart of Challenge</Tip> Taunt từ trước trận nên địch đánh vào bạn ngay lượt đầu.</p>
             </Tab>
             <Tab label="Tank dungeon (Hellhold)">
-              <Build
-                techniques={['Valor Surge', 'Desperate Protection', 'Lunarwater Threads', 'Heart of Challenge']}
-                charms={['Block Mastery', 'Block Awareness', 'Stone Skin', 'Iron Fortress']}
-              />
-              <p><strong>Build tank dungeon được cộng đồng bình chọn</strong>, làm cho phần đầu Hellhold Nightmare. <Tip>Lunarwater Threads</Tip> gom quái được triệu hồi và quái lao tới, <Tip>Desperate Protection</Tip> tạo khiên cho đồng minh yếu nhất (dùng thay <Tip>Luminous Shield</Tip> vì quái trước boss có giải buff).</p>
-              <p><Tip>Stone Skin</Tip> giảm sát thương theo số lần bị đánh, rất hợp khi bị nhiều đòn nhỏ. <Tip>Iron Fortress</Tip> tăng DEF cho cả đội theo DEF của bạn.</p>
-              <p><strong>Khi vào boss:</strong> đổi <Tip>Desperate Protection</Tip> sang <Tip>Luminous Shield</Tip> và <Tip>Stone Skin</Tip> sang <Tip>Pure Protection</Tip> (hoặc <Tip>Rebound</Tip> nếu không cần trụ thêm).</p>
+              <Build techniques={['Valor Surge', 'Desperate Protection', 'Lunarwater Threads', 'Heart of Challenge']} charms={['Block Mastery', 'Block Awareness', 'Stone Skin', 'Iron Fortress']} />
+              <p>Bộ cộng đồng làm cho phần đầu Hellhold Nightmare. <Tip>Lunarwater Threads</Tip> gom quái triệu hồi và quái lao tới, <Tip>Desperate Protection</Tip> thay <Tip>Luminous Shield</Tip> vì quái trước boss có giải buff. <Tip>Stone Skin</Tip> giảm sát thương theo số lần bị đánh, hợp khi ăn nhiều đòn nhỏ.</p>
+              <p>Vào boss: đổi <Tip>Desperate Protection</Tip> sang <Tip>Luminous Shield</Tip> và <Tip>Stone Skin</Tip> sang <Tip>Pure Protection</Tip>.</p>
+            </Tab>
+            <Tab label="Sát thương">
+              <Build techniques={['Valor Surge', 'Leap Attack', 'Heavy Impact', 'Star Shattering Slash']} charms={['Strength Rules', 'Insightful Eye', 'Pursuit of Victory', "Warrior's Essence"]} />
+              <p>Paladin thiên sát thương cho lúc đội đã có tank hoặc đi màn một mình. Bốn charm đều tăng sát thương, nên cần đồ đủ trâu.</p>
             </Tab>
             <Tab label="PvP Arena">
-              <Build
-                techniques={['Luminous Shield', 'Lion Combo', 'Heavy Impact', 'Star Shattering Slash']}
-                charms={['Block Awareness', 'Rebound', 'Strength Rules', 'Insightful Eye']}
-              />
-              <p>Build Arena của cộng đồng. Khiên bị giảm hiệu quả trong PvP nên tập trung vào sát thương: <Tip>Lion Combo</Tip> để áp sát, <Tip>Heavy Impact</Tip> hất tung, <Tip>Star Shattering Slash</Tip> dồn sát thương.</p>
-              <p><Tip>Strength Rules</Tip> rất tốt ở season 1. Nếu <Tip>Luminous Shield</Tip> và <Tip>Block Awareness</Tip> đã đưa Block Rate gần 100%, đổi <Tip>Insightful Eye</Tip> sang <Tip>Block Mastery</Tip>. Đừng cố quay thêm skill tier 3, tier 4 Knight có nhiều skill tốt hơn.</p>
+              <Build techniques={['Luminous Shield', 'Lion Combo', 'Heavy Impact', 'Star Shattering Slash']} charms={['Block Awareness', 'Rebound', 'Strength Rules', 'Insightful Eye']} />
+              <p>Loadout Arena của cộng đồng: giữ Block để <Tip>Rebound</Tip> phản đòn, còn lại dồn sát thương. Nếu Block Rate đã gần 100%, đổi <Tip>Insightful Eye</Tip> sang <Tip>Block Mastery</Tip>. Đừng cố quay thêm skill tier 3, Guardian ở Season 2 có nhiều skill tốt hơn.</p>
             </Tab>
           </Tabs>
         </Tab>
+
         <Tab label="Guardian" icon="skills/classes/guardian.png">
-          <p>Guardian là bậc Knight bắt đầu có <strong>sát thương Nước và vòng lặp khiên</strong>: vừa giữ khiên để tăng sát thương, vừa biến lúc khiên vỡ thành một đợt phản công.</p>
-          <p><Tip>Swirling Blade</Tip> chuyển 20% sát thương gây ra thành khiên (tối đa 50% Max HP), còn <Tip>Seismic Tide</Tip> là đòn Nước diện rộng 2 ô quanh bản thân. Cùng <Tip>Guardian Ring</Tip>, bạn gần như lúc nào cũng có khiên trên người.</p>
-          <p>Ở hướng tank thuần, <Tip>Hamper Strike</Tip> gây Taunt từ xa (vùng 2 ô quanh ô chọn) và <Tip>Oath of Vigil</Tip> gánh 50% sát thương cho adventurer đồng minh yếu máu nhất.</p>
-          <Alert type="red" title="Lưu ý quan trọng">
-            <p><Tip>Defensive Assault</Tip> chỉ tăng ATK <strong>khi đang có khiên</strong>, nên hãy giữ <Tip>Guardian Ring</Tip> và <Tip>Swirling Blade</Tip> trong bộ skill nếu dùng nó.</p>
-            <p><Tip>Ripple Impact</Tip> kích hoạt khi khiên bị phá hoàn toàn: gây sát thương Nước quanh bản thân và 100% gây 3 tầng Cold. Khiên vỡ không còn là thiệt hại mà thành một đòn đánh.</p>
-            <p><Tip>Holy Aegis</Tip> tăng cả DEF lẫn độ dày của khiên dựa trên DEF, rất đáng cân nhắc nếu bạn thiên về phòng thủ.</p>
-          </Alert>
+          <p>Guardian (Season 2) là tier nhánh Knight có sát thương Nước và Ánh sáng. Ba skill định hình meta: <Tip>Swirling Blade</Tip> (đánh Nước và chuyển 20% sát thương thành khiên), <Tip>Light Sword Array</Tip> (4 kiếm phản đòn, thi triển trước trận) và <Tip>Hamper Strike</Tip> (Taunt vùng từ xa 4 ô). Charm mới đáng chú ý: <Tip>Holy Aegis</Tip> (tăng DEF và độ dày khiên), <Tip>Iron Will</Tip> (giảm sát thương từ địch đang bị Taunt), <Tip>Oath of Vigil</Tip> (gánh 50% sát thương cho đồng minh yếu nhất).</p>
           <Tabs>
             <Tab label="Meta (top server)">
-              <Build
-                techniques={['Valor Surge', 'Swirling Blade', 'Light Sword Array', 'Star Shattering Slash']}
-                charms={['Block Awareness', 'Holy Aegis', 'Rebound', 'Soul Protection']}
-              />
-              <p><strong>Build phổ biến nhất của Guardian top server.</strong> <Tip>Valor Surge</Tip> có mặt ở 10/14 Guardian top Jade Tide: thi triển trước trận, tăng sát thương cho đồng minh trong 5 ô và giải 1 debuff.</p>
-              <p><Tip>Swirling Blade</Tip> tạo khiên, <Tip>Light Sword Array</Tip> phản đòn bằng Ánh sáng mỗi lần bị đánh, <Tip>Star Shattering Slash</Tip> dồn sát thương vào một mục tiêu. <Tip>Holy Aegis</Tip> và <Tip>Soul Protection</Tip> giữ khiên dày, <Tip>Block Awareness</Tip> tăng tỉ lệ chặn, <Tip>Rebound</Tip> phản đòn.</p>
-              <p>Biến thể của người chơi hạng 13: đổi <Tip>Holy Aegis</Tip> và <Tip>Rebound</Tip> sang <Tip>Block Mastery</Tip> và <Tip>Reflective Armor</Tip> (phản sát thương khi có khiên).</p>
-              <p><strong>Pet đề xuất: <Tip>Aegiswing</Tip></strong> (10/14 Guardian top đang dùng).</p>
+              <Build techniques={['Valor Surge', 'Swirling Blade', 'Light Sword Array', 'Star Shattering Slash']} charms={['Block Awareness', 'Holy Aegis', 'Rebound', 'Soul Protection']} />
+              <p>Bộ phổ biến nhất của Guardian top Jade Tide; <Tip>Valor Surge</Tip> có ở 10/14 người. Khiên từ <Tip>Swirling Blade</Tip> và <Tip>Soul Protection</Tip> (50% HP thành khiên trước trận), phản đòn từ <Tip>Light Sword Array</Tip> và <Tip>Rebound</Tip>.</p>
+              <p>Biến thể của người chơi hạng 13: thay <Tip>Holy Aegis</Tip> và <Tip>Rebound</Tip> bằng <Tip>Block Mastery</Tip> và <Tip>Reflective Armor</Tip> (phản sát thương khi có khiên). <strong>Pet: <Tip>Aegiswing</Tip></strong> (10/14 người dùng).</p>
             </Tab>
             <Tab label="Tank đội / PvP 4v4">
-              <Build
-                techniques={['Valor Surge', 'Heart of Challenge', 'Lunarwater Threads', 'Hamper Strike']}
-                charms={['Iron Will', 'Oath of Vigil', 'Block Awareness', 'Soul Protection']}
-              />
-              <p><strong>Bộ tank 4v4 chuẩn</strong>, được cộng đồng bình chọn, gần giống bộ của Guardian hạng 28 Jade Tide (người này dùng <Tip>Holy Aegis</Tip> thay cho <Tip>Block Awareness</Tip>). <Tip>Heart of Challenge</Tip> Taunt từ trước trận, <Tip>Hamper Strike</Tip> Taunt lại cả cụm từ xa, <Tip>Lunarwater Threads</Tip> kéo kẻ địch về và có thể gây Cold.</p>
-              <p><Tip>Iron Will</Tip> giảm sát thương từ kẻ đang bị Taunt, <Tip>Oath of Vigil</Tip> gánh 50% sát thương cho đồng minh yếu máu nhất.</p>
-              <p>Nếu cần chạy nhanh hơn tank đối thủ, dùng <Tip>Feline Dance</Tip>. Nếu đội đối thủ không có giải buff, <Tip>Luminous Shield</Tip> có thể thay cho <Tip>Valor Surge</Tip>. <strong>Pet đề xuất: <Tip>Pandarial</Tip></strong>.</p>
+              <Build techniques={['Valor Surge', 'Heart of Challenge', 'Lunarwater Threads', 'Hamper Strike']} charms={['Iron Will', 'Oath of Vigil', 'Block Awareness', 'Soul Protection']} />
+              <p>Bộ tank 4v4 chuẩn của cộng đồng, gần giống bộ của Guardian hạng 28 (người này dùng <Tip>Holy Aegis</Tip> thay <Tip>Block Awareness</Tip>). <Tip>Heart of Challenge</Tip> Taunt trước trận, <Tip>Hamper Strike</Tip> Taunt lại cả cụm từ xa, <Tip>Iron Will</Tip> giảm sát thương từ những kẻ đang bị Taunt, <Tip>Oath of Vigil</Tip> che cho DPS và healer.</p>
+              <p>Nếu cần nhanh hơn tank đối thủ, thêm <Tip>Feline Dance</Tip>. Nếu đối thủ không có giải buff, <Tip>Luminous Shield</Tip> thay được <Tip>Valor Surge</Tip>.</p>
             </Tab>
             <Tab label="Nước diện rộng">
-              <Build
-                techniques={['Lunarwater Threads', 'Seismic Tide', 'Raging Maelstrom', 'Swirling Blade']}
-                charms={['Frigid Glint', 'Frigid Aura', 'Pursuit of Victory', 'Defensive Assault']}
-              />
-              <p><strong>Dùng cho màn nhiều quái và Chaos Invasion.</strong> <Tip>Lunarwater Threads</Tip> kéo mọi kẻ địch trong 5 ô về chỗ bạn, rồi <Tip>Seismic Tide</Tip> và <Tip>Raging Maelstrom</Tip> đánh cả cụm. Kẻ địch kết thúc lượt trong 2 ô quanh bạn còn dính thêm sát thương Nước từ <Tip>Frigid Aura</Tip>.</p>
-              <p><Tip>Frigid Glint</Tip> tăng Water Affinity và 100% gây Cold mỗi lần technique gây sát thương Nước, nên <Tip>Pursuit of Victory</Tip> (tăng sát thương lên kẻ địch dính Ailment/Debuff) gần như luôn có hiệu lực. <Tip>Swirling Blade</Tip> tạo khiên để giữ <Tip>Defensive Assault</Tip>.</p>
-              <p>Build không có <Tip>Block Awareness</Tip> nên hứng đòn kém hơn. Nếu hay chết, đổi <Tip>Raging Maelstrom</Tip> sang <Tip>Guardian Ring</Tip> để có thêm khiên.</p>
+              <Build techniques={['Lunarwater Threads', 'Seismic Tide', 'Raging Maelstrom', 'Swirling Blade']} charms={['Frigid Glint', 'Frigid Aura', 'Pursuit of Victory', 'Defensive Assault']} />
+              <p>Cho màn đông quái và Chaos Invasion. <Tip>Lunarwater Threads</Tip> kéo mọi địch trong 5 ô về, <Tip>Seismic Tide</Tip> và <Tip>Raging Maelstrom</Tip> đánh cả cụm. <Tip>Frigid Glint</Tip> gây Cold mỗi lần đánh Nước, nên <Tip>Pursuit of Victory</Tip> (tăng sát thương lên địch có debuff) luôn bật. <Tip>Defensive Assault</Tip> tăng ATK khi có khiên từ <Tip>Swirling Blade</Tip>.</p>
             </Tab>
           </Tabs>
         </Tab>
+
         <Tab label="Templar" icon="skills/classes/templar.png">
-          <p>Templar đẩy Knight thành <strong>tank bảo vệ đội</strong> đúng nghĩa: thêm cách gây Taunt, giảm sát thương cho cả đội và biến hồi máu thành khiên.</p>
-          <p><Tip>Last Stand</Tip> di chuyển tới mục tiêu trong 4 ô và gây Taunt (ưu tiên mục tiêu lớn). <Tip>Sanctified Soul</Tip> giảm sát thương nhận vào cho bản thân và mọi đồng minh trong 4 ô suốt 2 lượt, dùng được ngay từ lượt đầu.</p>
-          <p>Ở hướng tấn công, <Tip>Dawnburst</Tip> là đòn Ánh sáng diện rộng 3 ô, còn <Tip>First Light</Tip> tiêu hết khiên đang có để gây sát thương Ánh sáng theo lượng khiên đã tiêu.</p>
-          <Alert type="red" title="Lưu ý quan trọng">
-            <p><Tip>Healing Shift</Tip> chuyển <strong>mọi lượng hồi máu</strong> bạn nhận thành khiên trong 2 lượt, phần còn dư sẽ quay lại thành HP. Rất mạnh khi đội có healer.</p>
-            <p><Tip>Heart of Challenge</Tip> thi triển trước trận, nên kẻ địch bị Taunt ngay từ đầu. Kết hợp với <Tip>Iron Will</Tip> để giảm sát thương từ chúng.</p>
-            <p><Tip>Holy Recuperation</Tip> chỉ kích hoạt ở lượt bạn <strong>không</strong> dùng technique nào, nên nó không hợp với build tank cần dùng skill mỗi lượt.</p>
-          </Alert>
+          <p>Templar (Season 3) thêm cách Taunt chủ động (<Tip>Last Stand</Tip> lao tới và Taunt), giảm sát thương cho cả đội (<Tip>Sanctified Soul</Tip>, không thể bị xoá) và đòn đánh Ánh sáng (<Tip>Dawnburst</Tip>, <Tip>First Light</Tip>). Templar top không chơi tank thuần mà vừa giữ đòn vừa gây sát thương.</p>
           <Tabs>
             <Tab label="Meta (top server)">
-              <Build
-                techniques={['Valor Surge', 'Iron Slashes', 'Last Stand', 'Light Sword Array']}
-                charms={['Block Awareness', 'Iron Will', 'Rebound', 'Soul Protection']}
-              />
-              <p><strong>Bộ của Templar hạng 2 Holy Radiance.</strong> Templar top không chơi tank thuần mà vừa giữ đòn vừa gây sát thương: <Tip>Valor Surge</Tip> có ở 7/9 người, <Tip>Lunarwater Threads</Tip> ở 6/9.</p>
-              <p><Tip>Last Stand</Tip> lao tới và Taunt mục tiêu, nên <Tip>Iron Will</Tip> luôn có tác dụng. <Tip>Iron Slashes</Tip> đánh 2 hit vật lý, <Tip>Light Sword Array</Tip> phản đòn mỗi lần bị đánh.</p>
-              <p>Biến thể của người chơi hạng 10: <Tip>Iron Slashes</Tip>, <Tip>Lunarwater Threads</Tip>, <Tip>Star Shattering Slash</Tip>, <Tip>Valor Surge</Tip>, với <Tip>Defensive Assault</Tip> (tăng ATK khi có khiên) và <Tip>Block Mastery</Tip> thay cho <Tip>Iron Will</Tip> và <Tip>Rebound</Tip>. <strong>Pet đề xuất: <Tip>Pandarial</Tip></strong>.</p>
+              <Build techniques={['Valor Surge', 'Iron Slashes', 'Last Stand', 'Light Sword Array']} charms={['Block Awareness', 'Iron Will', 'Rebound', 'Soul Protection']} />
+              <p>Bộ của Templar hạng 2 Holy Radiance; <Tip>Valor Surge</Tip> có ở 7/9 Templar top. <Tip>Last Stand</Tip> lao tới và Taunt nên <Tip>Iron Will</Tip> luôn có tác dụng, <Tip>Iron Slashes</Tip> đánh 2 hit vật lý.</p>
+              <p>Biến thể của người chơi hạng 10: <Tip>Iron Slashes</Tip>, <Tip>Lunarwater Threads</Tip>, <Tip>Star Shattering Slash</Tip>, <Tip>Valor Surge</Tip> cùng <Tip>Defensive Assault</Tip> và <Tip>Block Mastery</Tip>. <strong>Pet: <Tip>Pandarial</Tip></strong>.</p>
             </Tab>
-            <Tab label="Tank đội">
-              <Build
-                techniques={['Guardian Ring', 'Desperate Protection', 'Heart of Challenge', 'Last Stand']}
-                charms={['Healing Shift', 'Soul Protection', 'Iron Will', 'Holy Aegis']}
-              />
-              <p><strong>Build tank chính.</strong> <Tip>Heart of Challenge</Tip> và <Tip>Last Stand</Tip> giữ kẻ địch nhắm vào bạn, <Tip>Guardian Ring</Tip> bảo vệ bản thân, còn <Tip>Desperate Protection</Tip> tạo khiên cho đồng minh yếu máu nhất.</p>
-              <p>Charm tập trung hoàn toàn vào sống sót. Nếu đội đã đủ an toàn, có thể đổi <Tip>Last Stand</Tip> sang <Tip>Sanctified Soul</Tip> để giảm sát thương cho cả đội. Đừng bỏ <Tip>Heart of Challenge</Tip>, vì <Tip>Iron Will</Tip> chỉ có tác dụng với kẻ địch đang bị Taunt.</p>
-            </Tab>
-            <Tab label="Ánh sáng phản đòn">
-              <Build
-                techniques={['Light Sword Array', 'Dawnburst', 'Guardian Ring', 'First Light']}
-                charms={['Rebound', 'Holy Bulwark', 'Holy Restoration', 'Holy Aegis']}
-              />
-              <p><strong>Dùng khi chơi một mình hoặc đội đã có tank khác.</strong> <Tip>Guardian Ring</Tip> tạo khiên, rồi <Tip>First Light</Tip> tiêu khiên đó thành sát thương Ánh sáng. <Tip>Holy Aegis</Tip> làm khiên dày hơn, nghĩa là <Tip>First Light</Tip> cũng mạnh hơn.</p>
-              <p><Tip>Light Sword Array</Tip> thi triển trước trận, tạo 4 kiếm phản đòn bằng sát thương Ánh sáng mỗi khi bạn bị technique đánh trúng. <Tip>Holy Bulwark</Tip> tăng sát thương phản đòn của cả kiếm lẫn <Tip>Rebound</Tip>. <Tip>Holy Restoration</Tip> hồi máu sau mỗi 6 technique Ánh sáng.</p>
-              <p>Nếu đội cần giảm sát thương, đổi <Tip>Dawnburst</Tip> sang <Tip>Sanctified Soul</Tip>.</p>
+            <Tab label="Tank đội (có healer)">
+              <Build techniques={['Guardian Ring', 'Desperate Protection', 'Heart of Challenge', 'Last Stand']} charms={['Healing Shift', 'Soul Protection', 'Iron Will', 'Holy Aegis']} />
+              <p><Tip>Healing Shift</Tip> chuyển mọi lượng hồi máu bạn nhận thành khiên trong 2 lượt, cực mạnh khi đội có healer. Đừng bỏ <Tip>Heart of Challenge</Tip>: <Tip>Iron Will</Tip> chỉ giảm sát thương từ địch đang bị Taunt.</p>
             </Tab>
             <Tab label="PvP Arena">
-              <Build
-                techniques={['Last Stand', 'Light Sword Array', 'Swirling Blade', 'Star Shattering Slash']}
-                charms={['Iron Will', 'Sacred Rhythm', 'Rebound', 'Block Awareness']}
-              />
-              <p><strong>Build Arena cho F2P.</strong> <Tip>Last Stand</Tip> Taunt đối thủ để <Tip>Iron Will</Tip> giảm sát thương nhận vào, <Tip>Swirling Blade</Tip> tạo khiên, <Tip>Light Sword Array</Tip> và <Tip>Rebound</Tip> phản đòn. <Tip>Sacred Rhythm</Tip> tăng sát thương từ lượt thứ 3, hợp với trận Arena kéo dài.</p>
-              <p>Nếu <Tip>Iron Slashes</Tip> của bạn có cấp cao, có thể thay nó vào một skill sát thương. Nếu cấp skill còn thấp, đổi <Tip>Sacred Rhythm</Tip> sang <Tip>Soul Protection</Tip>. <strong>Pet: <Tip>Pandarial</Tip> hoặc <Tip>Aegiswing</Tip></strong>.</p>
+              <Build techniques={['Last Stand', 'Light Sword Array', 'Swirling Blade', 'Star Shattering Slash']} charms={['Iron Will', 'Sacred Rhythm', 'Rebound', 'Block Awareness']} />
+              <p>Build Arena cho F2P của cộng đồng. <Tip>Sacred Rhythm</Tip> tăng sát thương từ lượt thứ 3, hợp với trận Arena kéo dài. Nếu cấp skill còn thấp, đổi <Tip>Sacred Rhythm</Tip> sang <Tip>Soul Protection</Tip>.</p>
             </Tab>
             <Tab label="PvP 4v4">
-              <Build
-                techniques={['Valor Surge', 'Sanctified Soul', 'Lunarwater Threads', 'Heart of Challenge']}
-                charms={['Iron Will', 'Block Mastery', 'Block Awareness', 'Oath of Vigil']}
-              />
-              <p><strong>Tank chính cho 4v4.</strong> <Tip>Heart of Challenge</Tip> Taunt ngay trước trận trong khi <Tip>Valor Surge</Tip> buff cả đội, rồi <Tip>Sanctified Soul</Tip> giảm sát thương nhận vào cho bạn và mọi đồng minh trong 4 ô suốt 2 lượt (không thể bị xoá).</p>
-              <p><Tip>Lunarwater Threads</Tip> kéo kẻ địch lại gần, <Tip>Oath of Vigil</Tip> che cho đồng minh yếu máu nhất, còn hai charm Block giúp chặn đòn ổn định.</p>
+              <Build techniques={['Valor Surge', 'Sanctified Soul', 'Lunarwater Threads', 'Heart of Challenge']} charms={['Iron Will', 'Block Mastery', 'Block Awareness', 'Oath of Vigil']} />
+              <p>Tank chính 4v4: Taunt trước trận, buff đội, rồi <Tip>Sanctified Soul</Tip> giảm sát thương cho bạn và mọi đồng minh trong 4 ô suốt 2 lượt.</p>
             </Tab>
           </Tabs>
         </Tab>
+
         <Tab label="Justicar" icon="skills/classes/justicar.png">
-          <p>Justicar mở rộng bộ công cụ theo hai hướng: <strong>Ánh sáng tích Charge</strong> và <strong>Băng giảm sát thương cho đội</strong>.</p>
-          <p><Tip>Radiant Spiritblade</Tip> nảy giữa tối đa 5 kẻ địch và được thêm 50% sát thương nếu tiêu 5 tầng Charge; <Tip>Skyglow</Tip> cho 2 tầng Charge mỗi cuối lượt, vừa đủ để duy trì. <Tip>Prism Aegis</Tip> phản đòn bằng sát thương Ánh sáng dựa trên DEF mỗi khi bạn trúng technique.</p>
-          <p>Ở hướng Băng, <Tip>Ice Shackles</Tip> giảm sát thương bạn và đồng minh trong 5 ô nhận từ kẻ địch đang bị Cold, mỗi tầng Cold tăng thêm 20%. <Tip>Phantom Current</Tip> gây Cold và kéo kẻ địch trong 4 ô lại gần.</p>
-          <p><Tip>Aether Rush</Tip> có 150% Base Chance gây Stun, gần như chắc chắn khống chế được một mục tiêu lớn.</p>
-          <Alert type="red" title="Lưu ý quan trọng">
-            <p><Tip>Twin Radiance Shield</Tip> là bản nâng cấp của <Tip>Desperate Protection</Tip>: tầm 5 ô thay vì 3, nhưng chỉ kéo dài 2 lượt.</p>
-            <p><Tip>Sacred Blessing</Tip> giảm sát thương nhận vào theo số technique Ánh sáng bạn trang bị (tối đa 3). Chỉ nên dùng khi build có ít nhất 2–3 technique Ánh sáng.</p>
-            <p><Tip>Tide Sigil</Tip> cần 15 lần trúng technique mới phản đòn một lần, nên chỉ hiệu quả ở trận dài và đông kẻ địch.</p>
+          <Alert type="gold" title="Xem trước (Season 4)">
+            <p>Chưa có người chơi top ở tier này để đối chiếu, build xếp theo mô tả skill và loadout cộng đồng.</p>
           </Alert>
+          <p>Justicar có <Tip>Aether Rush</Tip> (150% cơ hội Stun), <Tip>Phantom Current</Tip> (Nước vùng 4 ô, kéo và gây Cold) và <Tip>Ice Shackles</Tip> (cả đội nhận ít sát thương hơn từ địch đang bị Cold).</p>
           <Tabs>
             <Tab label="Tank đội">
-              <Build
-                techniques={['Twin Radiance Shield', 'Desperate Protection', 'Heart of Challenge', 'Last Stand']}
-                charms={['Healing Shift', 'Soul Protection', 'Iron Will', 'Holy Aegis']}
-              />
-              <p><strong>Giữ nguyên lối tank của Templar</strong>, chỉ thêm <Tip>Twin Radiance Shield</Tip> để có hai skill tạo khiên cho đồng minh. Hai khiên có tầm khác nhau nên phủ được cả đồng minh ở xa.</p>
-            </Tab>
-            <Tab label="Ánh sáng">
-              <Build
-                techniques={['Radiant Spiritblade', 'Prism Aegis', 'Dawnburst', 'Guardian Ring']}
-                charms={['Skyglow', 'Sacred Blessing', 'Holy Aegis', 'Soul Protection']}
-              />
-              <p><Tip>Skyglow</Tip> tăng sát thương Ánh sáng và cho Charge để <Tip>Radiant Spiritblade</Tip> luôn có thêm 50% sát thương. <Tip>Prism Aegis</Tip> và <Tip>Holy Aegis</Tip> đều dựa trên DEF, nên build vẫn trâu dù thiên về tấn công.</p>
+              <Build techniques={['Twin Radiance Shield', 'Desperate Protection', 'Heart of Challenge', 'Last Stand']} charms={['Healing Shift', 'Soul Protection', 'Iron Will', 'Holy Aegis']} />
+              <p>Hai skill khiên cho đồng minh yếu nhất, hai skill Taunt giữ địch.</p>
             </Tab>
             <Tab label="Băng">
-              <Build
-                techniques={['Phantom Current', 'Tidal Whirl', 'Swirling Blade', 'Guardian Ring']}
-                charms={['Ice Shackles', 'Frigid Glint', 'Ripple Impact', 'Holy Aegis']}
-              />
-              <p><Tip>Frigid Glint</Tip> 100% gây 1 tầng Cold mỗi lần technique Nước trúng đích, nên Cold cộng dồn rất nhanh, và mỗi tầng lại tăng hiệu quả giảm sát thương của <Tip>Ice Shackles</Tip> cho cả đội.</p>
+              <Build techniques={['Phantom Current', 'Tidal Whirl', 'Swirling Blade', 'Guardian Ring']} charms={['Ice Shackles', 'Frigid Glint', 'Ripple Impact', 'Holy Aegis']} />
+              <p>Rải Cold liên tục để <Tip>Ice Shackles</Tip> giảm sát thương cả đội nhận.</p>
             </Tab>
             <Tab label="PvP (cộng đồng)">
-              <Build
-                techniques={['Last Stand', 'Iron Slashes', 'Aether Rush', 'Phantom Assault']}
-                charms={['Power of Retribution', 'Iron Will', 'Fortified Shell', 'Soul Protection']}
-              />
-              <p>Build Arena của cộng đồng (chưa có phiếu bầu). <Tip>Last Stand</Tip> Taunt đối thủ để <Tip>Iron Will</Tip> có tác dụng, <Tip>Aether Rush</Tip> có 150% cơ hội gây Stun, <Tip>Phantom Assault</Tip> đánh rồi lùi 3 ô để né đối thủ chậm.</p>
-              <p><Tip>Power of Retribution</Tip> gây Cripple theo mỗi đòn vật lý, <Tip>Fortified Shell</Tip> tăng DEF khi mất máu. Có thể đổi <Tip>Iron Slashes</Tip> sang <Tip>Star Shattering Slash</Tip> để thêm sát thương.</p>
+              <Build techniques={['Last Stand', 'Iron Slashes', 'Aether Rush', 'Phantom Assault']} charms={['Power of Retribution', 'Iron Will', 'Fortified Shell', 'Soul Protection']} />
+              <p>Taunt, Stun rồi <Tip>Phantom Assault</Tip> đánh và lùi 3 ô. <Tip>Power of Retribution</Tip> gây Cripple theo mỗi đòn vật lý.</p>
             </Tab>
           </Tabs>
         </Tab>
+
         <Tab label="Vindicator" icon="skills/classes/compass/class-23.webp">
-          <p>Vindicator biến Knight thành <strong>tank gây sát thương theo DEF</strong>: càng trâu, đòn đánh càng đau.</p>
-          <p><Tip>Flurry Strike</Tip> đánh 3 hit vùng 3×1, mỗi 5% DEF bạn vượt mục tiêu tăng thêm 5% sát thương (tối đa 50%). <Tip>Warforged Edge</Tip> mạnh dần qua mỗi lần dùng trong trận, tối đa +100%. <Tip>Frost Protection</Tip> tạo khiên và gây Cold lên kẻ tấn công.</p>
-          <p>Charm mới có hai lựa chọn bảo vệ đội đáng chú ý: <Tip>Covenant Aegis</Tip> gánh thay sát thương cho adventurer đồng minh khi họ lần đầu xuống dưới 40% HP, và <Tip>Iron Solidarity</Tip> ban Solidarity cho đồng minh quanh bạn trước trận.</p>
-          <Alert type="red" title="Lưu ý quan trọng">
-            <p><strong>DEF là chỉ số tấn công</strong> của build chính: nó vừa tăng sát thương <Tip>Flurry Strike</Tip>, vừa làm dày khiên qua <Tip>Holy Aegis</Tip>, vừa tăng sống sót.</p>
-            <p><Tip>Fortified Shell</Tip> tăng DEF theo mỗi 10% HP đã mất (tối đa 5 tầng), nên càng bị đánh, <Tip>Flurry Strike</Tip> càng mạnh.</p>
-            <p><Tip>Warforged Edge</Tip> cần thời gian để đạt tối đa, nên nó mạnh nhất ở trận dài như boss.</p>
+          <Alert type="gold" title="Xem trước (Season 5)">
+            <p>Build xếp theo mô tả skill, chưa có dữ liệu người chơi top.</p>
           </Alert>
           <Tabs>
             <Tab label="DEF tấn công">
-              <Build
-                techniques={['Aether Rush', 'Warforged Edge', 'Flurry Strike', 'Frost Protection']}
-                charms={['Soul Protection', 'Holy Aegis', 'Power of Retribution', 'Fortified Shell']}
-              />
-              <p><Tip>Aether Rush</Tip> khống chế mục tiêu lớn, <Tip>Flurry Strike</Tip> và <Tip>Warforged Edge</Tip> gây sát thương chính, <Tip>Frost Protection</Tip> giữ khiên.</p>
-              <p><Tip>Power of Retribution</Tip> tăng Physical Mastery và có thể gây Cripple qua mỗi đòn Vật lý.</p>
+              <Build techniques={['Aether Rush', 'Warforged Edge', 'Flurry Strike', 'Frost Protection']} charms={['Soul Protection', 'Holy Aegis', 'Power of Retribution', 'Fortified Shell']} />
+              <p><Tip>Warforged Edge</Tip> mạnh thêm 10% mỗi lần dùng (tối đa +100%), trận càng dài càng đau.</p>
             </Tab>
             <Tab label="Charge Ánh sáng">
-              <Build
-                techniques={['Charged Slash', 'Radiant Roar', 'Radiant Spiritblade', 'Prism Aegis']}
-                charms={['Energy Flux', 'Skyglow', 'Sacred Blessing', 'Holy Aegis']}
-              />
-              <p><Tip>Energy Flux</Tip> cho 14 tầng Charge ngay đầu trận, và mỗi lần tiêu 2 tầng sẽ tăng ATK. <Tip>Radiant Roar</Tip> tiêu 10 tầng để thi triển lại, <Tip>Radiant Spiritblade</Tip> tiêu 5 tầng để thêm 50% sát thương, còn <Tip>Charged Slash</Tip> và <Tip>Skyglow</Tip> nạp lại Charge.</p>
-              <p>Có 3 technique Ánh sáng nên <Tip>Sacred Blessing</Tip> đạt tối đa.</p>
+              <Build techniques={['Charged Slash', 'Radiant Roar', 'Radiant Spiritblade', 'Prism Aegis']} charms={['Energy Flux', 'Skyglow', 'Sacred Blessing', 'Holy Aegis']} />
+              <p><Tip>Energy Flux</Tip> cho 14 Charge đầu trận, <Tip>Radiant Roar</Tip> tiêu 10 Charge để đánh lại lần nữa.</p>
             </Tab>
             <Tab label="PvP (Horizon xếp)">
-              <Build
-                techniques={['Counter Stance', 'Aether Rush', 'Warforged Edge', 'Last Stand']}
-                charms={['Bulwark Will', 'Fortified Shell', 'Power of Retribution', 'Iron Will']}
-              />
-              <p>Vì khiên yếu trong PvP, build này thắng bằng phản đòn và khống chế: <Tip>Counter Stance</Tip> phản đòn theo DEF (không thể bị xoá), <Tip>Aether Rush</Tip> gây Stun, <Tip>Last Stand</Tip> Taunt đối thủ, <Tip>Warforged Edge</Tip> mạnh dần mỗi lần dùng.</p>
-              <p><Tip>Bulwark Will</Tip> tăng DEF mỗi lần bị đánh (nên đòn phản cũng mạnh hơn), <Tip>Fortified Shell</Tip> tăng DEF khi mất máu, <Tip>Iron Will</Tip> giảm sát thương từ đối thủ đang bị Taunt.</p>
+              <Build techniques={['Counter Stance', 'Aether Rush', 'Warforged Edge', 'Last Stand']} charms={['Bulwark Will', 'Fortified Shell', 'Power of Retribution', 'Iron Will']} />
+              <p>Thắng bằng phản đòn và khống chế: <Tip>Counter Stance</Tip> phản đòn theo DEF (không thể bị xoá), <Tip>Bulwark Will</Tip> tăng DEF mỗi lần bị đánh.</p>
             </Tab>
           </Tabs>
         </Tab>
+
         <Tab label="Caelifer" icon="skills/classes/compass/class-27.webp">
-          <Alert type="red" title="Class chưa ra mắt">
-            <p>Caelifer là class bậc 8 của nhánh này và <strong>chưa có ở bản hiện tại</strong>. Dữ liệu skill lấy từ file game nên có thể thay đổi khi ra mắt. Build dưới đây chỉ để tham khảo trước.</p>
+          <Alert type="gold" title="Xem trước (Season 6)">
+            <p>Build xếp theo mô tả skill, chưa có dữ liệu người chơi top.</p>
           </Alert>
-          <p>Caelifer hoàn thiện lối <strong>Charge Ánh sáng</strong> của Vindicator: <Tip>Lucent Edge</Tip> nhận 1 tầng Charge mỗi lần gây sát thương (đánh trúng càng nhiều kẻ địch càng nạp nhanh), và <Tip>Lumen Nova</Tip> tiêu toàn bộ Charge để tăng 7% sát thương cho mỗi tầng.</p>
-          <p><Tip>Luminous Restoration</Tip> hồi máu mỗi khi bạn tiêu từ 5 tầng Charge trở lên cùng lúc, nên vòng nạp rồi tiêu Charge cũng là nguồn hồi máu.</p>
-          <p>Ngoài ra có hướng Băng với <Tip>Vapor Bloom</Tip>, <Tip>Frostcast</Tip> và <Tip>Skyrider Rimefield</Tip>, cùng <Tip>Stoneward Prayer</Tip> tạo khiên cho mọi đồng minh trong 5 ô trước trận.</p>
           <Tabs>
             <Tab label="Charge Ánh sáng">
-              <Build
-                techniques={['Lucent Edge', 'Charged Slash', 'Radiant Roar', 'Lumen Nova']}
-                charms={['Skyglow', 'Fortified Shell', 'Energy Flux', 'Luminous Restoration']}
-              />
-              <p>Nạp Charge bằng <Tip>Lucent Edge</Tip>, <Tip>Charged Slash</Tip>, <Tip>Skyglow</Tip> và <Tip>Energy Flux</Tip>, rồi xả bằng <Tip>Radiant Roar</Tip> và <Tip>Lumen Nova</Tip>. Nên để <Tip>Lumen Nova</Tip> cuối thứ tự để tiêu được nhiều tầng nhất.</p>
+              <Build techniques={['Lucent Edge', 'Charged Slash', 'Radiant Roar', 'Lumen Nova']} charms={['Skyglow', 'Fortified Shell', 'Energy Flux', 'Luminous Restoration']} />
+              <p>Tích Charge bằng <Tip>Lucent Edge</Tip> và <Tip>Charged Slash</Tip>, xả hết bằng <Tip>Lumen Nova</Tip> (+7% sát thương mỗi Charge).</p>
             </Tab>
             <Tab label="Băng">
-              <Build
-                techniques={['Vapor Bloom', 'Frostcast', 'Phantom Current', 'Frost Protection']}
-                charms={['Skyrider Rimefield', 'Frost Domain', 'Ice Shackles', 'Stoneward Prayer']}
-              />
-              <p><Tip>Frost Domain</Tip> và <Tip>Skyrider Rimefield</Tip> liên tục cộng Cold cho kẻ địch quanh bạn, <Tip>Ice Shackles</Tip> biến số tầng Cold đó thành giảm sát thương cho cả đội.</p>
+              <Build techniques={['Vapor Bloom', 'Frostcast', 'Phantom Current', 'Frost Protection']} charms={['Skyrider Rimefield', 'Frost Domain', 'Ice Shackles', 'Stoneward Prayer']} />
+              <p><Tip>Stoneward Prayer</Tip> bọc khiên theo DEF cho mọi đồng minh trong 5 ô trước trận.</p>
             </Tab>
             <Tab label="PvP (Horizon xếp)">
-              <Build
-                techniques={['Starfall Sever', 'Aether Rush', 'Counter Stance', 'Fatal Verdict']}
-                charms={['Adamant Reprisal', 'Last Bastion', "Skyknight's Might", 'Bulwark Will']}
-              />
-              <p><Tip>Starfall Sever</Tip> nhảy tới đối thủ và chém 2 lần, <Tip>Aether Rush</Tip> gây Stun, <Tip>Counter Stance</Tip> phản đòn, <Tip>Fatal Verdict</Tip> kết liễu (thêm 50% sát thương khi đối thủ dưới 30% HP).</p>
-              <p><Tip>Adamant Reprisal</Tip> phản đòn mỗi lần bị technique đánh, <Tip>Last Bastion</Tip> tạo khiên khi tụt dưới 40% HP rồi nổ sát thương, <Tip>Skyknight's Might</Tip> giảm Physical RES của đối thủ, <Tip>Bulwark Will</Tip> tăng DEF theo số đòn nhận.</p>
+              <Build techniques={['Starfall Sever', 'Aether Rush', 'Counter Stance', 'Fatal Verdict']} charms={['Adamant Reprisal', 'Last Bastion', "Skyknight's Might", 'Bulwark Will']} />
+              <p><Tip>Fatal Verdict</Tip> thêm 50% sát thương khi đối thủ dưới 30% HP; <Tip>Adamant Reprisal</Tip> phản đòn mỗi lần bị technique đánh.</p>
             </Tab>
           </Tabs>
         </Tab>
       </Tabs>
+
+      <hr />
+
+      <h2 id="gems">Gem</h2>
+      <p>Gem cộng % chỉ số gốc (level, bậc, class). Season 1 dùng 1 ô mỗi món, Season 2 dùng 2 ô.</p>
+      <ul>
+        <li><strong>Áo, vũ khí phụ:</strong> <Tip>T10 Moonstone</Tip> (DEF + DMG RES). DMG RES chia thẳng vào sát thương nhận nên rất đáng.</li>
+        <li><strong>Mũ:</strong> <Tip>T10 Beryl</Tip> (HP) hoặc <Tip>T10 Sapphire</Tip> (DEF). Khiên và phản đòn tính theo DEF, còn HP giúp sống qua đòn crit.</li>
+        <li><strong>Vũ khí chính</strong> chỉ nhận Ruby, Obsidian và Amethyst: Templar thiên sát thương dùng <Tip>T10 Obsidian</Tip>, tank thuần dùng <Tip>T10 Amethyst</Tip> để có thêm SPD (đi trước để Taunt và buff đội sớm).</li>
+      </ul>
+      <p>Chi tiết ghép gem xem bài <Link to="/guides/sword-x-staff-gems">Gem</Link>.</p>
+
+      <hr />
+
+      <h2 id="fantomons">Fantomon</h2>
+      <ul>
+        <li><strong><Tip>Aegiswing</Tip></strong>: pet tank số một ở Season 1–2 (10/14 Guardian top dùng). Đầu trận cho Guardian Angel 3 lượt, khi hết thì hồi 50% lượng máu đã mất và cho Power Unsealed cả trận.</li>
+        <li><strong><Tip>Luminarch Steed</Tip></strong>: giảm sát thương nhận 3 lượt đầu và tăng Block Rate cả trận (không thể bị xoá). Rất hợp lối Block.</li>
+        <li><strong><Tip>Pandarial</Tip></strong>: từ ngày 46 Season 2. Templar top dùng nhiều vì giảm hồi chiêu đầu trận và cho DMG Boost.</li>
+        <li><strong><Tip>Armopi</Tip></strong> và <strong><Tip>Boaro</Tip></strong>: pet khiên rẻ, dùng tạm khi chưa có Aegiswing.</li>
+      </ul>
+
+      <hr />
+
+      <h2 id="companions">Đồng hành</h2>
+      <p>Knight ưu tiên đồng hành cho <strong>DEF %, HP %, DMG RES, Block Rate và Crit RES</strong>. Phần lớn đồng hành nhánh Knight cho đúng các chỉ số này ở Lv 50 và Lv 100.</p>
+      <p>Xem bảng và lọc theo chỉ số ở trang <Link to="/guides/sword-x-staff-companions">Đồng hành</Link>.</p>
+
+      <hr />
+
+      <p className="muted"><small>Nguồn số liệu: cơ chế Block, crit, sát thương, gem, set đồ và lịch mở class từ dữ liệu game trên Purrwikimania; build Meta từ bảng xếp hạng Holy Radiance và Jade Tide; loadout PvP từ cộng đồng Purrwikimania. Cập nhật 12/2026.</small></p>
     </>
   );
 }
