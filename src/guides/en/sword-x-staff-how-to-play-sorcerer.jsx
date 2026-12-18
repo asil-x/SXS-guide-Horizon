@@ -7,7 +7,7 @@ export default function Page() {
       <p>Sorcerer is the <strong>damage caster</strong> branch of Mage: stand back, rain AoE spells on whole packs, and land a few very strong single-target nukes. It also owns a buff the whole server wants: <Tip>Formation Breaker</Tip> raises ATK for allies within 3 grids and advances their action bar.</p>
 
       <Parts>
-      <Part id="builds" title="Builds by tier" desc="Meta and PvP for every tier" icon="skills/classes/magister.png" main>
+      <Part id="builds" title="Builds by tier" desc="Meta and PvP for every tier" icon="skills/classes/magister.png">
         <Alert type="blue" title="How to read the builds">
           <p><strong>Meta</strong> builds are what top players actually run (Holy Radiance and Jade Tide leaderboards, Purrwikimania data). <strong>PvP</strong> builds come from community loadouts or are put together by Horizon with one rule set: 1 opener, 2 damage skills, 1 control skill; for charms, 1 life-saver, 2 damage charms and 1 SPD or defensive charm.</p>
           <p><Tip>Formation Breaker</Tip> has zero initial cooldown; always put it first.</p>

@@ -7,7 +7,7 @@ export default function Page() {
       <p>Duelist is the <strong>melee damage</strong> branch of Warrior: dive in, burst the target down and finish it. The price is thin HP and defences, so Duelist is played on speed: act first and end the fight before the enemy can answer.</p>
 
       <Parts>
-      <Part id="builds" title="Builds by tier" desc="Meta and PvP for every tier" icon="skills/classes/ravager.png" main>
+      <Part id="builds" title="Builds by tier" desc="Meta and PvP for every tier" icon="skills/classes/ravager.png">
         <Alert type="blue" title="How to read the builds">
           <p><strong>Meta</strong> builds are what top players actually run (Holy Radiance and Jade Tide leaderboards, Purrwikimania data). <strong>PvP</strong> builds come from community loadouts or are put together by Horizon with one rule set: 1 opener, 2 single-target damage skills, 1 control or dispel skill; for charms, 1 life-saver, 2 damage charms and 1 SPD or defensive charm.</p>
           <p>Technique order is the order the game prefers to cast. Put zero-initial-CD skills and pre-battle buffs first.</p>

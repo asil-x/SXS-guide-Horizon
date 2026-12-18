@@ -1248,38 +1248,35 @@ button { font: inherit; cursor: pointer; color: inherit; }
   .ps-stage-reset { grid-area: reset; margin-top: .5rem; }
 }
 
-/* Parts: bài build chia thành bong bóng, bấm để xem từng phần */
-.parts { margin: 1.6rem 0 1rem; --pa: var(--accent, var(--gold)); }
-.parts-label { margin-bottom: .6rem; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; scroll-margin-top: calc(var(--top) + 16px); }
-.part-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .6rem; }
-.part-bubble { display: flex; align-items: center; gap: .75rem; padding: .7rem .85rem; min-height: 68px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(135deg, var(--panel2), var(--bg2)); color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s, background .2s; }
-.part-bubble:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--pa) 55%, var(--line)); }
-.part-bubble.on { border-color: var(--pa); background: linear-gradient(135deg, color-mix(in srgb, var(--pa) 16%, var(--panel2)), var(--bg2)); box-shadow: 0 8px 24px color-mix(in srgb, var(--pa) 18%, transparent); }
-.pb-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); background: var(--bg2); overflow: hidden; }
+/* Parts: bài build class - cột bong bóng dọc bên trái, nội dung đầy đủ bên phải */
+.parts { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 1.6rem; margin: 1.6rem 0 1rem; --pa: var(--accent, var(--gold)); }
+.parts-side { position: sticky; top: calc(var(--top) + 14px); align-self: start; max-height: calc(100vh - var(--top) - 28px); overflow-y: auto; scrollbar-width: thin; }
+.parts-label { margin-bottom: .6rem; color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.part-hub { display: flex; flex-direction: column; gap: .45rem; }
+.part-bubble { display: flex; align-items: center; gap: .65rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(135deg, var(--panel2), var(--bg2)); color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+.part-bubble:hover { transform: translateX(2px); border-color: color-mix(in srgb, var(--pa) 55%, var(--line)); }
+.part-bubble.on { border-color: var(--pa); background: linear-gradient(135deg, color-mix(in srgb, var(--pa) 16%, var(--panel2)), var(--bg2)); }
+.pb-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line2); background: var(--bg2); overflow: hidden; }
 .part-bubble.on .pb-icon { border-color: var(--pa); }
-.pb-icon img { width: 34px; height: 34px; object-fit: contain; }
-.pb-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
-.pb-text b { font-size: .95rem; font-weight: 650; }
+.pb-icon img { width: 28px; height: 28px; object-fit: contain; }
+.pb-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.pb-text b { font-size: .9rem; font-weight: 650; }
 .part-bubble.on .pb-text b { color: color-mix(in srgb, var(--pa) 60%, #fff); }
-.pb-text small { margin-top: .15rem; color: var(--muted); font-size: .78rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.part-box { margin-top: 1.1rem; padding: .3rem 1.3rem 1rem; border: 1px solid var(--line); border-radius: 18px; background: rgba(19, 28, 42, .45); scroll-margin-top: calc(var(--top) + 12px); }
-.part-panel { animation: part-in .25s ease-out; }
-.part-title { display: flex; align-items: center; gap: .6rem; margin: 1rem 0 .6rem; }
+.pb-text small { margin-top: .1rem; color: var(--muted); font-size: .74rem; }
+.part-panel { padding-bottom: .6rem; border-bottom: 1px solid var(--line); margin-bottom: 1rem; scroll-margin-top: calc(var(--top) + 14px); }
+.part-panel:last-child { border-bottom: 0; }
+.part-title { display: flex; align-items: center; gap: .6rem; margin: .4rem 0 .6rem; }
 .part-title img { width: 34px; height: 34px; object-fit: contain; }
-.part-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: 1.4rem; padding-top: .9rem; border-top: 1px solid var(--line); }
-.part-foot button { padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font: inherit; font-size: .85rem; cursor: pointer; }
-.part-foot button:hover { color: var(--text); border-color: var(--line2); }
-.part-foot .part-up { color: var(--gold2); }
-@keyframes part-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (max-width: 640px) {
-  .part-hub { grid-template-columns: 1fr 1fr; gap: .45rem; }
-  .part-bubble { gap: .5rem; min-height: 52px; padding: .5rem .6rem; border-radius: 14px; }
-  .pb-icon { width: 34px; height: 34px; }
-  .pb-icon img { width: 26px; height: 26px; }
-  .pb-text b { font-size: .86rem; }
+@media (max-width: 900px) {
+  .parts { display: block; }
+  .parts-side { top: var(--top); z-index: 5; margin: 0 -1rem 1rem; padding: .5rem 1rem; max-height: none; overflow: visible; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .parts-label { display: none; }
+  .part-hub { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .part-bubble { flex: none; padding: .35rem .7rem .35rem .4rem; border-radius: 999px; }
+  .pb-icon { width: 28px; height: 28px; }
+  .pb-icon img { width: 22px; height: 22px; }
+  .pb-text b { font-size: .84rem; white-space: nowrap; }
   .pb-text small { display: none; }
-  .part-box { padding: .2rem .8rem .8rem; }
-  .part-foot { flex-wrap: wrap; }
-  .part-foot .part-up { order: -1; width: 100%; }
+  .part-panel { scroll-margin-top: calc(var(--top) + 70px); }
 }
-@media (prefers-reduced-motion: reduce) { .part-panel { animation: none; } .part-bubble { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .part-bubble { transition: none; } }

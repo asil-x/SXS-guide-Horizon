@@ -7,7 +7,7 @@ export default function Page() {
       <p>Sage is the <strong>support</strong> branch of Mage, but it is far more than a healer. The branch has three clear styles: <strong>healer</strong> keeping the whole team alive, <strong>Erosion</strong> spreading Dark damage over time, and <strong>summoner</strong> letting summons fight for you.</p>
 
       <Parts>
-      <Part id="builds" title="Builds by tier" desc="Meta and PvP for every tier" icon="skills/classes/prophet.png" main>
+      <Part id="builds" title="Builds by tier" desc="Meta and PvP for every tier" icon="skills/classes/prophet.png">
         <Alert type="blue" title="How to read the builds">
           <p><strong>Meta</strong> builds are what top players actually run (Holy Radiance and Jade Tide leaderboards, Purrwikimania data). <strong>PvP</strong> builds come from community loadouts or are put together by Horizon with one rule set.</p>
           <p>Put zero-initial-CD summons (<Tip>Frenzy Totem</Tip>, <Tip>Waterling Summon</Tip>) first and <Tip>Shadow of Termination</Tip> last.</p>

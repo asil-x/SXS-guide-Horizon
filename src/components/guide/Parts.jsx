@@ -1,9 +1,8 @@
-// Chia một bài dài (bài build class) thành các "bong bóng": người xem chọn phần mình quan tâm,
-// chỉ phần đó hiện ra thay vì cả trang chữ.
+// Bài dài (bài build class) chia thành các phần: cột bong bóng dọc bên trái (dính khi cuộn),
+// toàn bộ nội dung hiện đủ bên phải; bấm bong bóng để cuộn tới phần đó.
 //   <Parts>
-//     <Part id="builds" title="Build theo tier" desc="Meta, PvP từng tier" icon="..." main>...</Part>
+//     <Part id="builds" title="Build theo tier" desc="Meta, PvP từng tier" icon="...">...</Part>
 //   </Parts>
-// Mọi phần vẫn nằm trong trang (ẩn bằng hidden), nên link #id tới phần hay tiêu đề con bên trong vẫn mở đúng.
 import { Children, isValidElement, useEffect, useRef, useState } from 'react';
 import { useT } from '../../i18n/index.jsx';
 import { asset, onImgError } from '../../lib/img.js';
@@ -11,56 +10,50 @@ import { asset, onImgError } from '../../lib/img.js';
 export function Parts({ children }) {
   const t = useT();
   const parts = Children.toArray(children).filter(isValidElement);
-  const start = Math.max(0, parts.findIndex((p) => p.props.main));
-  const [cur, setCur] = useState(start);
-  const hub = useRef(null);
-  const box = useRef(null);
+  const [cur, setCur] = useState(parts[0]?.props.id);
+  const nav = useRef(null);
 
-  // Mở theo #id trên địa chỉ: id của một phần, hoặc id của tiêu đề nằm trong phần đó.
+  // Đánh dấu phần đang đọc khi cuộn.
   useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (!id) return;
-    const k = parts.findIndex((p) => p.props.id === id);
-    const el = k < 0 && document.getElementById(id);
-    const owner = el && el.closest('[data-part]');
-    const n = k >= 0 ? k : owner ? parts.findIndex((p) => p.props.id === owner.dataset.part) : -1;
-    if (n < 0) return;
-    setCur(n);
-    const tm = setTimeout(() => (k >= 0 ? box.current : document.getElementById(id))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250);
-    return () => clearTimeout(tm);
+    const els = parts.map((p) => document.getElementById(p.props.id)).filter(Boolean);
+    const io = new IntersectionObserver((entries) => {
+      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (vis[0]) setCur(vis[0].target.id);
+    }, { rootMargin: '-90px 0px -60% 0px' });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
+  // Điện thoại: giữ bong bóng đang chọn trong vùng nhìn thấy của thanh cuộn ngang.
+  useEffect(() => {
+    const b = nav.current?.querySelector('.on');
+    const n = nav.current;
+    if (b && n && n.scrollWidth > n.clientWidth) n.scrollTo({ left: b.offsetLeft - n.clientWidth / 2 + b.clientWidth / 2, behavior: 'smooth' });
+  }, [cur]);
 
-  const pick = (k, scroll = true) => {
-    setCur(k);
-    history.replaceState(history.state, '', location.pathname + location.search + '#' + parts[k].props.id);
-    if (!scroll) return;
-    // Chỉ cuộn khi phần vừa mở nằm khuất dưới màn hình (điện thoại) hoặc đang ở quá xa phía dưới.
-    requestAnimationFrame(() => {
-      const top = box.current?.getBoundingClientRect().top ?? 0;
-      if (top > window.innerHeight * 0.6 || top < 0) box.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+  const go = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(history.state, '', location.pathname + location.search + '#' + id);
   };
-  const toHub = () => hub.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  const prev = parts[cur - 1];
-  const next = parts[cur + 1];
 
   return (
     <div className='parts'>
-      <div className='parts-label' ref={hub}>{t('parts.pick')}</div>
-      <nav className='part-hub'>
-        {parts.map((p, k) => (
-          <button key={p.props.id} type='button' className={'part-bubble' + (k === cur ? ' on' : '')} aria-pressed={k === cur} onClick={() => pick(k)}>
-            <span className='pb-icon'>{p.props.icon && <img src={asset(p.props.icon)} alt='' loading='lazy' onError={onImgError} />}</span>
-            <span className='pb-text'>
-              <b>{p.props.title}</b>
-              {p.props.desc && <small>{p.props.desc}</small>}
-            </span>
-          </button>
-        ))}
-      </nav>
-      <div className='part-box' ref={box}>
-        {parts.map((p, k) => (
-          <section key={p.props.id} id={p.props.id} data-part={p.props.id} className='part-panel' hidden={k !== cur}>
+      <aside className='parts-side'>
+        <div className='parts-label'>{t('parts.pick')}</div>
+        <nav className='part-hub' ref={nav}>
+          {parts.map((p) => (
+            <button key={p.props.id} type='button' className={'part-bubble' + (p.props.id === cur ? ' on' : '')} onClick={() => go(p.props.id)}>
+              <span className='pb-icon'>{p.props.icon && <img src={asset(p.props.icon)} alt='' loading='lazy' onError={onImgError} />}</span>
+              <span className='pb-text'>
+                <b>{p.props.title}</b>
+                {p.props.desc && <small>{p.props.desc}</small>}
+              </span>
+            </button>
+          ))}
+        </nav>
+      </aside>
+      <div className='parts-body'>
+        {parts.map((p) => (
+          <section key={p.props.id} id={p.props.id} className='part-panel'>
             <h2 className='part-title'>
               {p.props.icon && <img src={asset(p.props.icon)} alt='' onError={onImgError} />}
               {p.props.title}
@@ -68,11 +61,6 @@ export function Parts({ children }) {
             {p.props.children}
           </section>
         ))}
-        <div className='part-foot'>
-          {prev ? <button type='button' onClick={() => pick(cur - 1)}>← {prev.props.title}</button> : <span />}
-          <button type='button' className='part-up' onClick={toHub}>{t('parts.top')}</button>
-          {next ? <button type='button' onClick={() => pick(cur + 1)}>{next.props.title} →</button> : <span />}
-        </div>
       </div>
     </div>
   );

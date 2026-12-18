@@ -17,7 +17,7 @@ export default function Page() {
       <p>Sage là nhánh <strong>hỗ trợ</strong> của Mage, nhưng không chỉ để hồi máu. Nhánh này có ba lối chơi rõ ràng: <strong>healer</strong> giữ cả đội sống, <strong>Erosion</strong> rải sát thương theo thời gian bằng hệ Bóng tối, và <strong>triệu hồi</strong> gọi vật triệu hồi đánh thay.</p>
 
       <Parts>
-      <Part id="builds" title="Build theo tier" desc="Meta và PvP cho từng tier" icon="skills/classes/prophet.png" main>
+      <Part id="builds" title="Build theo tier" desc="Meta và PvP cho từng tier" icon="skills/classes/prophet.png">
         <Alert type="blue" title="Đọc build thế nào">
           <p>Build <strong>Meta</strong> là bộ người chơi top đang dùng thật (bảng xếp hạng Holy Radiance và Jade Tide, dữ liệu Purrwikimania). Build <strong>PvP</strong> lấy từ loadout cộng đồng hoặc do Horizon xếp theo một công thức chung.</p>
           <p>Skill triệu hồi không có hồi chiêu đầu trận (<Tip>Frenzy Totem</Tip>, <Tip>Waterling Summon</Tip>) đặt đầu; <Tip>Shadow of Termination</Tip> đặt cuối.</p>

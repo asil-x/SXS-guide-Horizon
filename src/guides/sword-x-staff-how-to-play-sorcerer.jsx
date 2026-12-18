@@ -17,7 +17,7 @@ export default function Page() {
       <p>Sorcerer là nhánh <strong>pháp sư sát thương</strong> của Mage: đứng xa, rải phép vùng lên cả đám quái và có vài phép dồn đơn mục tiêu rất mạnh. Nhánh này còn có một skill buff được cả server dùng: <Tip>Formation Breaker</Tip> tăng ATK cho đồng minh trong 3 ô và đẩy thanh hành động của họ lên.</p>
 
       <Parts>
-      <Part id="builds" title="Build theo tier" desc="Meta và PvP cho từng tier" icon="skills/classes/magister.png" main>
+      <Part id="builds" title="Build theo tier" desc="Meta và PvP cho từng tier" icon="skills/classes/magister.png">
         <Alert type="blue" title="Đọc build thế nào">
           <p>Build <strong>Meta</strong> là bộ người chơi top đang dùng thật (bảng xếp hạng Holy Radiance và Jade Tide, dữ liệu Purrwikimania). Build <strong>PvP</strong> lấy từ loadout cộng đồng hoặc do Horizon xếp theo một công thức chung: 1 skill mở đầu, 2 skill sát thương, 1 skill khống chế; charm gồm 1 cứu mạng, 2 sát thương, 1 tốc độ hoặc phòng thủ.</p>
           <p><Tip>Formation Breaker</Tip> không có hồi chiêu đầu trận, luôn đặt đầu.</p>
