@@ -121,6 +121,7 @@ export default function Page() {
       <ul>
         <li><strong>Map gathering</strong>, up to 20 Rare, 10 Epic and 5 Legendary ingredients a day. Each kingdom has three of its own (see the <Link to="/guides/sword-x-staff-where-to-use-stamina">Stamina guide</Link>). Epic and Legendary ingredients are what the permanent dishes need, so take the full limit every day.</li>
         <li><strong>Recipes</strong>: the Arena shop, Guild Clash rewards, the Auction House (for <Tip>Luminium</Tip>), and the <Tip>Mysterious Merchant</Tip>'s cooking shop (10% of his visits; one dish or recipe plus two ingredients).</li>
+        <li><strong>Mythic-dish ingredients</strong> (like Loong Haven's <Tip>Golden Ganoderma</Tip> and <Tip>Archclaw Crab</Tip>) show up in the Mysterious Merchant's cooking shop for 27–40 Dawnium after discount.</li>
         <li><strong>Cooked dishes</strong> are also sold at the Auction House. Event dishes (like Gilded Mooncake, +3% ATK) are only around during their event.</li>
       </ul>
 

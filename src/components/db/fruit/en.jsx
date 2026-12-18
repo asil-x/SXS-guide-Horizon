@@ -1,38 +1,34 @@
-import { Alert, Tip } from '../../guide';
+import { Tip } from '../../guide';
+import { ROWS } from './rows.js';
+
+const NOTE = {
+  lv40: 'from level 40',
+  relic: 'a relic from the kingdom you stand in',
+  bounty: "once the kingdom's bounties are open",
+  event: 'only during an event, at most 20 in all',
+};
 
 export default function Page() {
   return (
     <>
-      <p>The fruit seems to work like this: rarity is rolled first, then the reward is picked from that rarity’s pool.</p>
-      <p>Resource rewards are grouped by rarity. The type of Relic you get depends on the region where you use the <Tip>Destiny Fruit</Tip>.</p>
-      <Alert title="About rewards">
-        <p>“Resource” means the basic items you get from fruits, including chests of various rarities</p>
-      </Alert>
+      <p>Each <Tip>Destiny Fruit</Tip> exploration costs 1 fruit. The game rolls a rarity tier first, then one outcome inside it; every fruit rolls on its own, with no streaks or "due" outcomes beyond the guarantees. The second column is during an event: the event tier joins the pool and every other chance shrinks a little.</p>
       <table className="data-table">
+        <thead>
+          <tr><th>Outcome</th><th>Normal day</th><th>During an event</th><th>Guarantee / note</th></tr>
+        </thead>
         <tbody>
-          <tr><td>Common</td><td>74.98%</td></tr>
-          <tr><td>Common Resource</td><td>74.982%</td></tr>
-          <tr><td>Rare</td><td>11.6%</td></tr>
-          <tr><td>Rare Resource</td><td>10%</td></tr>
-          <tr><td>Ancient Relic</td><td>1.6%</td></tr>
-          <tr><td>Epic</td><td>8.11%</td></tr>
-          <tr><td>Epic Resource</td><td>7.61%</td></tr>
-          <tr><td>Ancient Relic</td><td>0.5%</td></tr>
-          <tr><td>Legendary</td><td>5.07%</td></tr>
-          <tr><td>Legendary Resource</td><td>0.301%</td></tr>
-          <tr><td>Ancient Relic</td><td>0.151%</td></tr>
-          <tr><td>Elite Bounty Order</td><td>0.502%</td></tr>
-          <tr><td>Wandering NPC: Rosta</td><td>1.506%</td></tr>
-          <tr><td><Tip>Mysterious Merchant</Tip></td><td>1.506%</td></tr>
-          <tr><td>Monster Challenge Letter</td><td>1.104%</td></tr>
-          <tr><td>Wonder</td><td>0.23%</td></tr>
-          <tr><td>Wonder Resource</td><td>0.1%</td></tr>
-          <tr><td>Ancient Relic</td><td>0.03%</td></tr>
-          <tr><td>Demon Lord Bounty Order</td><td>0.1%</td></tr>
-          <tr><td>Immortal</td><td>0.01%</td></tr>
-          <tr><td>Lost Goddess Statue</td><td>0.01%</td></tr>
+          {ROWS.map(([name, base, ev, extra, tier]) => (
+            <tr key={name}>
+              <td>{tier ? <strong>{name}</strong> : <span style={{ paddingLeft: '1em' }}>{name}</span>}</td>
+              <td>{tier ? <strong>{base}</strong> : base}</td>
+              <td>{tier ? <strong>{ev}</strong> : ev}</td>
+              <td className="muted">{NOTE[extra] || (extra ? `guaranteed every ${extra}` : '')}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
+      <p>Guarantees are per tier: if a tier hasn't come up in that many fruits, the last one is guaranteed to (any outcome in that tier). An account's very first exploration is always an Epic Chest. When an outcome can't appear where you stand, its share goes to the rest of its tier, so the in-game odds screen can differ slightly from this table.</p>
+      <p className="muted">Source: the game's own weights, compiled by Purrwikimania (Destiny Exploration).</p>
     </>
   );
 }

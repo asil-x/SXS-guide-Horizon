@@ -6,7 +6,7 @@ export default {
   'sword-x-staff-crucible-of-hieromon': { title: 'Crucible of Hieromon: the 6 Hieromons and how to counter them', desc: 'Skills, weaknesses and mechanics of every Hieromon, and how to fight each one.', short: 'Crucible of Hieromon' },
   'sword-x-staff-daily-dungeon': { title: 'Daily Dungeon', desc: 'Season 2 dungeon schedule, Power per difficulty, the S rating, the rating chest and why 2× Rating Reward beats Ascension.' },
   'sword-x-staff-companions': { title: 'Companions', desc: 'Every companion by class line, their stats at key levels, favorite gifts and combat skills.' },
-  'sword-x-staff-destiny-fruits': { title: 'Destiny Fruit: how to spend it well', desc: 'Where Destiny Fruit is worth spending, and why to save it for the Lucky Bingo event.' },
+  'sword-x-staff-destiny-fruits': { title: 'Destiny Fruit: how to spend it well', desc: 'What each fruit can give, the guarantees, what 200 fruits average, where to stand for relics, tokens, and why to save for Lucky Bingo.' },
   'sword-x-staff-fantomon-guide': { title: 'Fantomon guide', desc: 'Which pet for which class, how pet stats reach your character, Aptitude order, evolution and Synchro.' },
   'sword-x-staff-food-guide': { title: 'Food: permanent stats and buffs', desc: 'Over 60 dishes add permanent stats per meal. The fade per meal, why to eat many different dishes, Season 2 dishes, mode buffs and healing food.' },
   'sword-x-staff-gems': { title: 'Gems: which ones, where to socket, how to merge', desc: 'The 8 gems scale with base stats, sockets, sockets per season, combining T6+ with Forge Energy, where gems come from.', short: 'Gems' },

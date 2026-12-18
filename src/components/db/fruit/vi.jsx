@@ -1,38 +1,34 @@
-import { Alert, Tip } from '../../guide';
+import { Tip } from '../../guide';
+import { ROWS } from './rows.js';
+
+const NOTE = {
+  lv40: 'từ cấp 40',
+  relic: 'cổ vật của vương quốc bạn đang đứng',
+  bounty: 'khi vương quốc đã mở truy nã',
+  event: 'chỉ khi có sự kiện, tối đa 20 phần',
+};
 
 export default function Page() {
   return (
     <>
-      <p>Có vẻ cơ chế của quả là: quay độ hiếm trước, sau đó phần thưởng được chọn trong nhóm của độ hiếm đó.</p>
-      <p>Phần thưởng tài nguyên được ghi chung theo độ hiếm. Loại cổ vật nhận được phụ thuộc vào khu vực bạn dùng <Tip>Destiny Fruit</Tip>.</p>
-      <Alert title="Về phần thưởng">
-        <p>“Resource” là các vật phẩm cơ bản nhận được từ quả, bao gồm cả rương ở nhiều độ hiếm</p>
-      </Alert>
+      <p>Mỗi lần dùng <Tip>Destiny Fruit</Tip> tốn 1 quả. Game quay độ hiếm trước, rồi chọn một kết quả trong độ hiếm đó; mỗi quả quay riêng, không có chuỗi hay "sắp tới lượt" ngoài các mốc bảo hiểm. Cột thứ hai là khi có sự kiện: tầng sự kiện vào bảng và mọi tỉ lệ khác giảm nhẹ.</p>
       <table className="data-table">
+        <thead>
+          <tr><th>Kết quả</th><th>Ngày thường</th><th>Khi có sự kiện</th><th>Bảo hiểm / ghi chú</th></tr>
+        </thead>
         <tbody>
-          <tr><td>Common</td><td>74.98%</td></tr>
-          <tr><td>Common Resource</td><td>74.982%</td></tr>
-          <tr><td>Rare</td><td>11.6%</td></tr>
-          <tr><td>Rare Resource</td><td>10%</td></tr>
-          <tr><td>Ancient Relic</td><td>1.6%</td></tr>
-          <tr><td>Epic</td><td>8.11%</td></tr>
-          <tr><td>Epic Resource</td><td>7.61%</td></tr>
-          <tr><td>Ancient Relic</td><td>0.5%</td></tr>
-          <tr><td>Legendary</td><td>5.07%</td></tr>
-          <tr><td>Legendary Resource</td><td>0.301%</td></tr>
-          <tr><td>Ancient Relic</td><td>0.151%</td></tr>
-          <tr><td>Elite Bounty Order</td><td>0.502%</td></tr>
-          <tr><td>Wandering NPC: Rosta</td><td>1.506%</td></tr>
-          <tr><td><Tip>Mysterious Merchant</Tip></td><td>1.506%</td></tr>
-          <tr><td>Monster Challenge Letter</td><td>1.104%</td></tr>
-          <tr><td>Wonder</td><td>0.23%</td></tr>
-          <tr><td>Wonder Resource</td><td>0.1%</td></tr>
-          <tr><td>Ancient Relic</td><td>0.03%</td></tr>
-          <tr><td>Demon Lord Bounty Order</td><td>0.1%</td></tr>
-          <tr><td>Immortal</td><td>0.01%</td></tr>
-          <tr><td>Lost Goddess Statue</td><td>0.01%</td></tr>
+          {ROWS.map(([name, base, ev, extra, tier]) => (
+            <tr key={name}>
+              <td>{tier ? <strong>{name}</strong> : <span style={{ paddingLeft: '1em' }}>{name}</span>}</td>
+              <td>{tier ? <strong>{base}</strong> : base}</td>
+              <td>{tier ? <strong>{ev}</strong> : ev}</td>
+              <td className="muted">{NOTE[extra] || (extra ? `chắc chắn sau ${extra} quả` : '')}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
+      <p>Bảo hiểm tính theo độ hiếm: nếu không ra độ hiếm đó trong số quả ghi ở bảng, quả cuối chắc chắn ra (bất kỳ kết quả nào trong độ hiếm đó). Lần khám phá đầu tiên của tài khoản luôn ra Epic Chest. Kết quả nào không thể xuất hiện ở chỗ bạn đứng thì phần tỉ lệ của nó chia cho các kết quả khác cùng độ hiếm, nên màn hình tỉ lệ trong game có thể lệch nhẹ so với bảng.</p>
+      <p className="muted">Nguồn: trọng số trong dữ liệu game, tổng hợp bởi Purrwikimania (Destiny Exploration).</p>
     </>
   );
 }

@@ -29,6 +29,7 @@ const KEEP_SLUGS = new Set([
   'sword-x-staff-where-to-spend-dawnium',
   'sword-x-staff-where-to-use-stamina',
   'sword-x-staff-food-guide',
+  'sword-x-staff-destiny-fruits',
 ]);
 export const isHidden = (g) => MAINTENANCE && g.category !== 'tool' && !KEEP_SLUGS.has(g.slug);
 

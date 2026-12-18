@@ -131,6 +131,7 @@ export default function Page() {
       <ul>
         <li><strong>Thu thập trên bản đồ</strong>, mỗi ngày tối đa 20 nguyên liệu Rare, 10 Epic, 5 Legendary. Mỗi vương quốc có ba loại riêng (xem <Link to="/guides/sword-x-staff-where-to-use-stamina">bài Stamina</Link>). Nguyên liệu Epic và Legendary là thứ nấu ra món vĩnh viễn, nên lấy đủ mỗi ngày.</li>
         <li><strong>Công thức</strong>: shop Arena, phần thưởng Guild Clash, nhà đấu giá (bằng <Tip>Luminium</Tip>), và shop nấu ăn của <Tip>Mysterious Merchant</Tip> (10% số lần gặp; bán một món hoặc công thức kèm hai nguyên liệu).</li>
+        <li><strong>Nguyên liệu món Mythic</strong> (như <Tip>Golden Ganoderma</Tip>, <Tip>Archclaw Crab</Tip> của Loong Haven) có trong shop nấu ăn của Mysterious Merchant, giá 27–40 Dawnium sau giảm giá.</li>
         <li><strong>Món nấu sẵn</strong> cũng bán ở nhà đấu giá. Món sự kiện (như Gilded Mooncake +3% ATK) chỉ có trong thời gian sự kiện.</li>
       </ul>
 
