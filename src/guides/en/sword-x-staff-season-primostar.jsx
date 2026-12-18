@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Alert, Img, Tab, Tabs, Tip } from '../../components/guide';
 
 const PACT = [
@@ -42,9 +43,53 @@ const SHOPS = [
 export default function Page() {
   return (
     <>
-      <p>Each season lasts about 3 months. When a season ends, <strong>Season Level is reset</strong>, but most of your effort is kept, and most importantly it is converted into <strong>Primostar</strong>, the points used to unlock <strong>permanent</strong> stat bonuses in the Astral Pact.</p>
-      <p>This guide explains where Primostar comes from, what the Astral Pact gives, how much to aim for, what to buy in the Kingdom Shop and what to do before and after a season ends.</p>
-      <p><Img src="guides/season-upgrade.webp" alt="sword x staff astral pact" /></p>
+      <p>Each season lasts about 3 months. When it ends, every <strong>Season Level</strong> (the levels past the season's cap) goes back to the cap, but nothing is lost outright: the excess is converted into <strong>Primostar</strong>, which unlocks <strong>permanent</strong> stat bonuses in the Astral Pact.</p>
+      <p>Knowing how this works tells you where to put resources during the season, where to stop, and what to do in the days around a season change so nothing goes to waste.</p>
+
+      <hr />
+
+      <h2 id="checklist">Season change checklist</h2>
+      <Tabs>
+        <Tab label="Last 2 weeks">
+          <ul>
+            <li>Pick a Primostar target (table below) and plan it with the <Link to="/guides/sword-x-staff-primostar-calculator">Primostar calculator</Link>. The Astral Pact is the only thing from a season you keep forever.</li>
+            <li>Start saving Material Realm tools, Speed-Ups and Temporal Crystals: they are worth more next season (new Goddess statue, higher rank).</li>
+            <li>Stamina only regenerates to 300 (rewards can hold up to 1,200). Let it fill to 300 before the season ends and spend whatever would overflow.</li>
+            <li>Push your <strong>Gameplay Rating</strong>: best dungeon grade, Fantasia Ascent floor, Arena rank, Nexus and map exploration all count. SSS needs 27,200 points and pays 80 Stellatie, 800 Rare Auroral Badges, 80 Bond Trinkets and 1,200 Fatum Sigils.</li>
+            <li>Explore the season map to 100%: up to 3,000 Gameplay points, plus a reward that shrinks with every day late.</li>
+            <li>Pick the Mythic-or-better pieces whose lines you want to keep and save Divinecraft Stones: 300 for 1 line, 1,200 for 2, 3,200 for 3, 8,000 for 4.</li>
+            <li>F2P: spend Dawnium on dungeon runs first, then Guild donations, and save the rest for the new season. Spenders: spend on what carries over (relics, then Fantomon, then skills); end-of-season Season Level packs are the worst value. Do not buy a Battle Pass or Monthly Pass in the last days.</li>
+          </ul>
+        </Tab>
+        <Tab label="Last 3 days">
+          <ul>
+            <li>Wear your best season gear and leave it on. Gear Rating (D to SSS) is based on what you are <strong>wearing</strong> when the season ends, for up to +5% HP, ATK, DEF, SPD and +2% DMG RES and DMG Boost permanently.</li>
+            <li>Sell gear shards at the Trading House: you cannot list them once the season ends.</li>
+            <li>Claim all Reward Retrieval and the Battle Pass levels you reached.</li>
+            <li>Finish any relic or Fantomon close to its next star: stars are kept.</li>
+            <li>Spend the currency of events that end with the season.</li>
+          </ul>
+        </Tab>
+        <Tab label="Last 36 hours">
+          <ul>
+            <li>Stop claiming Bed EXP and turn off Quick Claim. In the new season, after lighting the new statue, that EXP is worth more. The excess over the cap is not lost; it becomes Primostar.</li>
+            <li>One day before, stop claiming dungeon rewards and hold 4 claims (the maximum). The daily reset adds 2, so you start the new season with 6.</li>
+            <li>Keep every Speed-Up and Temporal Crystal. Grand Treasure Hunt energy is kept, so do not burn it.</li>
+          </ul>
+        </Tab>
+        <Tab label="New season, day 1">
+          <ol>
+            <li>Claim the season rewards: Primostar, ranking rewards, Arena, Guild Clash.</li>
+            <li>Spend all Primostar in the Astral Pact.</li>
+            <li><strong>Replace your gear:</strong> old-season gear loses its Season Level the moment the server changes season and is weaker than even the basic gear of the first new dungeon. Use your 6 banked dungeon claims in Demonseal Gorge.</li>
+            <li>Light the new statue, claim Bed EXP and level as far as you can before using Speed-Ups.</li>
+            <li>Only now buy the new Monthly Pass and Battle Pass.</li>
+            <li>Use Speed-Ups only to reach unlocks: Lv 106 class tier IV, Lv 108 Fantomon evolution, Lv 116 Split Mirage.</li>
+            <li>Recycle old-season gems into <Tip>Rolla</Tip> and move the kept lines onto new gear.</li>
+            <li>Keep some Auroral Badges: the Ethereal Oracle relic gacha opens on day 32.</li>
+          </ol>
+        </Tab>
+      </Tabs>
 
       <hr />
 
@@ -53,154 +98,111 @@ export default function Page() {
         <table className="data-table">
           <thead><tr><th>Kept</th><th>Reset or lost</th></tr></thead>
           <tbody>
-            <tr><td>Relics, Fantomons, skills, companions and their stars</td><td>Season Level: levels drop to the season cap, relics to the floor (+22 in Season 5, +25 in Season 6). The excess is converted into Primostar.</td></tr>
-            <tr><td>Primostar and every Astral Pact stat</td><td>Unfinished Season Trial quests and season badges</td></tr>
-            <tr><td>Gear Rating bonus, based on the gear you are <strong>wearing</strong> when the season ends</td><td>The season’s Battle Pass</td></tr>
-            <tr><td>Gear substats you pay Divinecraft Stone to carry over</td><td>Dungeon and Fantasia Ascent records</td></tr>
+            <tr><td>Relics, Fantomon, skills, companions and their stars</td><td>Season Levels: levels go back to the season's cap and the excess becomes Primostar</td></tr>
+            <tr><td>Primostar and every Astral Pact bonus</td><td>The Season Level on old-season gear stops working</td></tr>
+            <tr><td>Bonus Gear Rating, from the set you are <strong>wearing</strong> at season end</td><td>Season Trial quests, unfinished season badges, the season's Battle Pass</td></tr>
+            <tr><td>Gear lines you paid Divinecraft Stones to carry over</td><td>Dungeon and Fantasia Ascent records</td></tr>
             <tr><td>Grand Treasure Hunt energy</td><td>EXP and Stamina waiting in Reward Retrieval</td></tr>
-            <tr><td>Bed EXP (anything over the cap is converted into Primostar)</td><td>Trading old-season gear shards at the Trading House</td></tr>
-            <tr><td></td><td>Guild Clash points (guilds move to a new League), old-season gems (recycle them into <Tip>Rolla</Tip>)</td></tr>
+            <tr><td>Bed EXP (the excess over the cap becomes Primostar)</td><td>Trading old-season gear shards at the Trading House</td></tr>
+            <tr><td>Each gear slot's base enhancement (up to the rank's cap; the part above the cap is Season Level)</td><td>Guild Clash points (guilds move to a new League); old-season gems should be recycled into Rolla</td></tr>
           </tbody>
         </table>
       </div>
 
       <hr />
 
-      <h2 id="primostar">Where Primostar comes from</h2>
-      <p>When the season ends, the game adds up all your progress <strong>beyond the cap</strong> that season (Season Level) into a progress score, divides it by a factor and rounds down, then adds a fixed amount:</p>
-      <ul>
-        <li>Every extra <strong>Season Character Level</strong></li>
-        <li>Every season <strong>gear enhancement</strong> level (summed over 5 pieces)</li>
-        <li>Every season <strong>skill</strong> level (summed over 8 skill slots)</li>
-        <li>Every season <strong>Fantomon</strong> level</li>
-        <li>Every season <strong>relic</strong> level</li>
-      </ul>
+      <h2 id="primostar">How Primostar is calculated</h2>
+      <p>At season end the game scores every level <strong>past the cap</strong> you bought during the season, divides by a rate, rounds down and adds a fixed amount:</p>
       <div className="table-wrap">
         <table className="data-table">
-          <thead><tr><th>Season</th><th className="num">Character</th><th className="num">Gear</th><th className="num">Skill</th><th className="num">Fantomon</th><th className="num">Relic</th><th className="num">Score / 1 Primostar</th><th className="num">Fixed</th></tr></thead>
+          <thead><tr><th>Season</th><th className="num">Character</th><th className="num">Gear</th><th className="num">Skill</th><th className="num">Fantomon</th><th className="num">Relic</th><th className="num">Points / 1 Primostar</th><th className="num">Fixed</th></tr></thead>
           <tbody>{SCORE.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={i ? 'num' : ''}>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <p className="muted">The Character to Relic columns are the points earned per extra level.</p>
-      <p>Two takeaways from the table:</p>
+      <p className="muted">Character to Relic columns are the points per season level. Gear adds up 5 pieces, skills 8 slots, relics 20 pieces (5 resonance elements × 4).</p>
       <ul>
-        <li><strong>Relics give the most points</strong> per level in every season, followed by gear. Skills give the least.</li>
-        <li>The conversion factor drops sharply each season (100 → 2.6), so later seasons give far more Primostar than earlier ones. That is also why Astral Pact milestones climb so fast.</li>
+        <li><strong>Relics give the most points per level</strong> every season, then gear; skills the least. But the season-level caps of gear, skills, Fantomon and relics open as your <strong>Season Character Level</strong> rises: a few character levels open room in all four.</li>
+        <li>The character XP bar counts too: 1% of the bar = 1 point.</li>
+        <li>The conversion rate drops sharply each season (100 → 2.6), so later seasons give far more Primostar. That is why Astral Pact milestones climb so fast.</li>
       </ul>
-      <p>Season Level can only be bought at the season’s highest tier (e.g. Ethereal III in Season 6), and unlocks gradually with your Season Character Level.</p>
+      <p>To see how many points you are short and which system to raise, use the <Link to="/guides/sword-x-staff-primostar-calculator">Primostar calculator</Link>.</p>
 
       <hr />
 
       <h2 id="astral-pact">Astral Pact</h2>
-      <p>Primostar is a <strong>running total across all seasons</strong>. Each time the total hits a milestone, you unlock a permanent stat bonus. Milestones repeat in a cycle of 8:</p>
+      <p>Primostar is a <strong>running total across every season</strong>. Each time the total reaches a milestone you unlock a permanent bonus. The milestones repeat in a cycle of 8:</p>
       <table className="data-table">
         <thead><tr><th>Position in cycle</th><th>Stat</th><th className="num">Per milestone</th></tr></thead>
         <tbody>{PACT.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td className="num">{r[2]}</td></tr>)}</tbody>
       </table>
-      <p>Season 5 adds some <strong>+5% output</strong> milestones for the Gold Mine, Ironstone Mine, Sandstone Mine and Monster Cave, in place of Gem Drop.</p>
-      <p>Current maximum: <strong>+50% 2× Rating Reward Rate</strong> and <strong>+75% Gear Drop Ascension Rate</strong> for every dungeon. See the Daily Dungeon guide for which one matters more.</p>
+      <ul>
+        <li>The two most valuable dungeon stats: 2× Rating Reward +50% at level 200, up to +70% at level 278; Ascension +75% at level 200, up to +255% at level 518. See <Link to="/guides/sword-x-staff-daily-dungeon">Daily Dungeon</Link> for why 2× matters more.</li>
+        <li>From level 204 (16,280 Primostar), the Pact also boosts Material Realm yield, up to +50% per Realm.</li>
+      </ul>
 
-      <h3 id="goals">How much Primostar should you aim for?</h3>
-      <p>What veteran players usually aim for by the end of each season, by spending level (running total):</p>
+      <h3 id="goals">How many Primostar to aim for</h3>
+      <p>What long-time players usually aim for by the end of each season, by spending level (running total):</p>
       <Tabs>
         {GOALS.map(([name, range, rows]) => (
           <Tab label={name.split(' · ')[0]} key={name}>
             <p><strong>{name}</strong> <span className="muted">({range})</span></p>
             <table className="data-table">
-              <thead><tr><th className="num">Total Primostar</th><th>Suited for</th></tr></thead>
+              <thead><tr><th className="num">Total Primostar</th><th>Who it suits</th></tr></thead>
               <tbody>{rows.map(([n, who]) => <tr key={n}><td className="num">{n}</td><td>{who}</td></tr>)}</tbody>
             </table>
           </Tab>
         ))}
       </Tabs>
-      <Alert title="What does “stop here” mean?">
-        <p>Past that milestone, every extra Primostar costs a lot of resources for only about 1% stats. If you are a light or medium spender, stopping right at the milestone and putting resources into things you keep (relics, Fantomons) is more efficient.</p>
+      <Alert title="What “stop here” means">
+        <p>Past that point, each extra Primostar costs a lot of resources for about 1% of a stat. If you are a light or medium spender, stop at the mark and put resources into things you keep (relics, Fantomon) instead.</p>
       </Alert>
 
       <hr />
 
-      <h2 id="kingdom-shop">Kingdom Shop</h2>
-      <p>Each kingdom has its own shop, paid with that kingdom’s currency. The shop has <strong>4 tiers</strong>: tier 1 opens when you reach the kingdom, tiers 2, 3 and 4 open once you have <strong>spent a total of 3,500, 8,000 and 13,000</strong> of that shop’s currency. Stock is per account and <strong>does not refresh</strong>.</p>
+      <h2 id="season-2">Season 2 schedule (Loong Haven)</h2>
+      <p>Days count from the day Loong Haven opens on your server. Season 2 starts for your character at <strong>Lv 130</strong> (Season 1 at Lv 100).</p>
       <div className="table-wrap">
         <table className="data-table">
-          <thead><tr><th>Kingdom</th><th>Season</th><th>Currency</th><th className="num">Buy out all limited stock</th></tr></thead>
+          <thead><tr><th>Day</th><th>Opens</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Demonseal Gorge dungeon (Normal, Hard)</td></tr>
+            <tr><td>14</td><td>Warlord's Rest dungeon (needs Lv 130)</td></tr>
+            <tr><td>15</td><td>Acme Nexus season map (last zone on day 59)</td></tr>
+            <tr><td>27</td><td>Cloudcrest Temple dungeon</td></tr>
+            <tr><td>32</td><td>Ethereal Oracle relic gacha</td></tr>
+            <tr><td>40</td><td>Bladeshire dungeon</td></tr>
+            <tr><td>46</td><td>Advent of <Tip>Pandarial</Tip> Fantomon event</td></tr>
+            <tr><td>53</td><td>Celestship dungeon (with Purgatory)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>By character level: Lv 106 class tier IV (Ming in Nimbuville, past Loong Haven V), Lv 108 Fantomon evolution, Lv 116 Split Mirage.</p>
+
+      <hr />
+
+      <h2 id="kingdom-shop">Kingdom Shop</h2>
+      <p>Each kingdom has a shop paid in that kingdom's own currency. The shop has <strong>4 tiers</strong>: tier 1 opens when you reach the kingdom, tiers 2, 3 and 4 open once you have <strong>spent a total of 3,500, 8,000 and 13,000</strong> of its currency. Stock is per account and <strong>never refreshes</strong>.</p>
+      <div className="table-wrap">
+        <table className="data-table">
+          <thead><tr><th>Kingdom</th><th>Season</th><th>Currency</th><th className="num">Buying all limited stock</th></tr></thead>
           <tbody>{SHOPS.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td className="num">{r[3]}</td></tr>)}</tbody>
         </table>
       </div>
       <h3 id="shop-priority">What to buy first</h3>
       <ol>
-        <li><strong>The 90% and 70% discount slots</strong>: <Tip>Stellatie</Tip>, <Tip>Refined Ore</Tip>, Covenite, <Tip>Mythic Auroral Badge</Tip>. A 90% slot costs only 10% of the same item’s price in the next slot, the cheapest in the shop.</li>
-        <li><strong>Covenite</strong> (tiers 3 and 4): Goddess Prayer gives skills for <strong>your current class</strong>, worth more than Stellatie.</li>
+        <li><strong>The 90% and 70% discount slots</strong>: Stellatie, Refined Ore, Covenite, Mythic Auroral Badge. A 90% slot costs 10% of the same item next to it. Buying them first also opens shop tiers faster, since the currency actually spent counts toward the next tier.</li>
+        <li><strong>Covenite</strong> (tiers 3 and 4): Goddess Prayer gives skills for your current class, worth more than Stellatie.</li>
         <li><strong>Auroral Badges</strong> of every kind (all discounted) for relic gacha.</li>
-        <li><Tip>Lucky Ticket</Tip> and <Tip>Gateway Key</Tip>: only 1 per tier.</li>
-        <li>The kingdom’s map keys (Withering Potion, Magic Drill…) if you still have obstacles to clear.</li>
-        <li>Visages (cosmetic) as you like.</li>
-        <li><strong>Unlimited companion gifts</strong>: a sink for spare currency once limited stock is sold out.</li>
+        <li><strong>Lucky Tickets and Gateway Keys</strong>: only 1 per tier.</li>
+        <li><strong>Map keys</strong> for the kingdom (Withering Potion, Magic Drill…) if you still have blocked areas.</li>
+        <li>Unlimited companion gifts: a sink for leftover currency once the limited stock is gone.</li>
       </ol>
-      <p>Buying the discounted items first also unlocks shop tiers faster, since the amount you <em>actually pay</em> counts toward tier progress.</p>
-
-      <h3 id="season-shop">Season Shop</h3>
-      <p>The Season Shop takes <strong>Fatum Sigil</strong> and <strong>only sells cosmetics</strong> (Skill Chroma, weapon Visages, Goddess statue looks…). It does not affect power, so buy whatever you like. An SSS Gameplay Rating at season end gives 1,200 Fatum Sigil.</p>
+      <p>The <strong>Season Shop</strong> takes Fatum Sigils and only sells cosmetics (Skill Chroma, weapon Visages, Goddess statue looks…), with no power impact. An SSS Gameplay Rating at season end pays 1,200 Fatum Sigils.</p>
+      <p><Img src="guides/season-upgrade.webp" alt="sword x staff astral pact" /></p>
 
       <hr />
 
-      <h2 id="timeline">Season timeline</h2>
-      <table className="data-table">
-        <thead><tr><th>Day</th><th>Event</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>New kingdom and first raid open. Higher level cap and a new class tier.</td></tr>
-          <tr><td>14</td><td>Second raid. <strong>Season Level starts counting.</strong></td></tr>
-          <tr><td>15</td><td>New season map opens.</td></tr>
-          <tr><td>28, 42, 56, 70</td><td>Third to sixth raids.</td></tr>
-          <tr><td>31</td><td>Second relic gacha.</td></tr>
-          <tr><td>61</td><td>Third relic gacha.</td></tr>
-          <tr><td>84</td><td>End-of-season raid, with Abyss difficulty.</td></tr>
-        </tbody>
-      </table>
-
-      <hr />
-
-      <h2 id="season-end">End-of-season checklist</h2>
-      <h3 id="last-2-weeks">Last 2 weeks</h3>
-      <ul>
-        <li><strong>Pick a Primostar goal</strong> from the table above and plan to reach it. The Astral Pact is the only part of the season you keep forever.</li>
-        <li><strong>Stop spending, start saving</strong> Material Realm tools, Speed-Ups and Temporal Crystals. They are worth more next season (new Goddess statue, higher ranks).</li>
-        <li>Stamina only regenerates up to <strong>300</strong> (you can hold up to 1,200 from rewards). Let it fill to 300 before the season ends, but spend whatever is about to overflow.</li>
-        <li><strong>Push your Gameplay Rating</strong>: best daily dungeon rating, Fantasia Ascent floor, Arena rank, Nexus and map exploration all count. SSS needs <strong>27,200</strong> points and rewards 80 Stellatie, 800 Rare Auroral Badge, 80 Bond Trinket and 1,200 Fatum Sigil.</li>
-        <li>Explore <strong>100% of the season map</strong>: up to 3,000 Gameplay points, plus a bonus that shrinks for each day you are late.</li>
-        <li>F2P: only spend <Tip>Dawnium</Tip> on <strong>dungeon runs first, then Guild donations</strong>, and save the rest for the new season.</li>
-        <li>Spenders: spend on things that <strong>carry over</strong> (relics, then Fantomons, then skills). Season Level packs bought at the end of a season are worth the least.</li>
-        <li><strong>Do not buy a Battle Pass or Monthly Pass</strong> in the last days: only buying at the start of a season gets full value.</li>
-        <li>Finish the <strong>Season Trial</strong> and season badges.</li>
-        <li>Pick the Mythic-or-better gear whose substats you want to keep and save <strong>Divinecraft Stone</strong>: 300 for 1 line, 1,200 for 2 lines, 3,200 for 3 lines, 8,000 for 4 lines.</li>
-      </ul>
-      <h3 id="last-3-days">Last 3 days</h3>
-      <ul>
-        <li><strong>Wear your best season gear and leave it on</strong>. Gear Rating (D to SSS) is based on what you are wearing when the season ends, giving up to <strong>+5% HP, ATK, DEF, SPD</strong> and <strong>+2% DMG RES, DMG Boost</strong>.</li>
-        <li><strong>Sell gear shards</strong> at the Trading House: once the season ends you can no longer list them.</li>
-        <li>Claim all <strong>Reward Retrieval</strong> (Akane) and every Battle Pass level you reached.</li>
-        <li>Finish any relic or Fantomon that is close to a new star: stars are kept.</li>
-        <li>Spend all event currency for events ending with the season.</li>
-      </ul>
-      <h3 id="last-36h">Last 36 hours</h3>
-      <ul>
-        <li><strong>Stop claiming Bed EXP</strong> and turn off Quick Claim. In the new season, after lighting the new statue, that EXP is worth more. Anything over the cap is not lost but converted into Primostar.</li>
-        <li><strong>One day before</strong>, stop claiming dungeon rewards and hold <strong>4 attempts</strong> (the max). The daily reset adds 2, so you enter the new season with <strong>6 attempts</strong>.</li>
-        <li>Keep every Speed-Up and Temporal Crystal. Grand Treasure Hunt energy carries over, no need to burn it.</li>
-      </ul>
-      <h3 id="launch-day">New season launch day (in order)</h3>
-      <ol>
-        <li>Claim <strong>season rewards</strong>: Primostar, ranking rewards, Arena, Guild Clash.</li>
-        <li><strong>Spend all Primostar</strong> on the Astral Pact.</li>
-        <li>Light the new statue, claim Bed EXP and push your level as far as possible <strong>before</strong> using Speed-Ups.</li>
-        <li>Only now buy the new Monthly Pass and Battle Pass.</li>
-        <li>Pull relics that day.</li>
-        <li>Only use Speed-Ups to hit unlock milestones (new class tier, Adult Fantomon).</li>
-        <li><strong>Recycle old-season gems</strong> into Rolla and move your saved substats onto new gear.</li>
-        <li>Use the 6 dungeon attempts you saved.</li>
-        <li>Keep some Auroral Badges: the second relic gacha opens around day 31, the third around day 61.</li>
-      </ol>
-
+      <p className="muted"><small>Data: point weights and Astral Pact milestones from the game data (kakotheris's tools and Purrwikimania); the Season 2 schedule and level unlocks from Purrwikimania; spending-based Primostar targets compiled from the community. Updated December 2026.</small></p>
     </>
   );
 }
