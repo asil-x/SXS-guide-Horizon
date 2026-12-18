@@ -20,6 +20,7 @@ const KEEP_SLUGS = new Set([
   'sword-x-staff-grand-treasure-hunt',
   'sword-x-staff-how-to-play-duelist',
   'sword-x-staff-how-to-play-knight',
+  'sword-x-staff-how-to-play-sorcerer',
 ]);
 export const isHidden = (g) => MAINTENANCE && g.category !== 'tool' && !KEEP_SLUGS.has(g.slug);
 

@@ -78,6 +78,7 @@ export default function Page() {
       <ul>
         <li><strong>Tier 1–3 (Warrior, Duelist, Berserker):</strong> đa số đòn là vật lý, dồn <strong>Physical Mastery</strong>.</li>
         <li><strong>Từ Conqueror:</strong> skill chủ lực là Lửa (<Tip>Flickering Blade</Tip>, <Tip>Flash Fire</Tip>), Gió (<Tip>Blade Storm</Tip>) và Bóng tối (<Tip>Doom Blade</Tip>, <Tip>Soul Piercer</Tip>), nên chuyển sang <strong>Elemental Mastery</strong> và Affinity của hệ bạn đánh nhiều nhất.</li>
+        <li><strong>Affinity mạnh hơn Mastery rất nhiều.</strong> Ở Champion, 1,000 Affinity của đúng hệ cho +14.9% sát thương, còn 1,000 Elemental Mastery chỉ +1.2%. Affinity không có trên trang bị mà đến từ cổ vật, Fantomon và skill, nên hãy gom cổ vật cho Affinity của hệ bạn đánh nhiều nhất. Đòn vật lý dùng trung bình Affinity của cả 5 hệ.</li>
         <li>Mastery bị chia cho một hệ số ẩn của địch nên càng cao càng giảm hiệu quả. Khi Mastery đã nhiều, ATK lại lời hơn. Trang <a href="https://www.purrwikimania.com/combat/next-point" target="_blank" rel="noreferrer">Where your next point goes</a> của Purrwikimania tính đúng điểm giao nhau theo chỉ số của bạn.</li>
       </ul>
 

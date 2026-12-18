@@ -68,6 +68,7 @@ export default function Page() {
       <ul>
         <li><strong>Tiers 1–3 (Warrior, Duelist, Berserker):</strong> most hits are physical, so stack <strong>Physical Mastery</strong>.</li>
         <li><strong>From Conqueror:</strong> the core skills are Fire (<Tip>Flickering Blade</Tip>, <Tip>Flash Fire</Tip>), Wind (<Tip>Blade Storm</Tip>) and Dark (<Tip>Doom Blade</Tip>, <Tip>Soul Piercer</Tip>), so switch to <strong>Elemental Mastery</strong> and the Affinity of the element you use most.</li>
+        <li><strong>Affinity is worth far more than Mastery.</strong> At Champion, 1,000 Affinity of the right element adds +14.9% damage, while 1,000 Elemental Mastery adds only +1.2%. Affinity never rolls on gear; it comes from relics, Fantomon and skills, so collect relics for the Affinity of the element you hit with most. Physical hits use the average of all five Affinities.</li>
         <li>Mastery is divided by a hidden enemy value, so it falls off as you stack it. Past a point ATK is worth more. Purrwikimania's <a href="https://www.purrwikimania.com/combat/next-point" target="_blank" rel="noreferrer">Where your next point goes</a> finds the exact crossover for your sheet.</li>
       </ul>
 
