@@ -19,7 +19,7 @@ export default function Page() {
       <Parts>
       <Part id="builds" title="Build theo tier" desc="Meta và PvP cho từng tier" icon="skills/classes/ravager.png">
         <Alert type="blue" title="Đọc build thế nào">
-          <p>Build <strong>Meta</strong> là bộ mà người chơi top đang dùng thật (bảng xếp hạng server Holy Radiance và Jade Tide, dữ liệu Purrwikimania). Build <strong>PvP</strong> lấy từ loadout cộng đồng hoặc do Horizon xếp theo một công thức chung: 1 skill mở đầu, 2 skill sát thương đơn mục tiêu, 1 skill khống chế hoặc giải buff; charm gồm 1 charm cứu mạng, 2 charm sát thương, 1 charm tốc độ hoặc phòng thủ.</p>
+          <p>Build <strong>Meta</strong> là bộ mà người chơi top đang dùng thật. Build <strong>PvP</strong> lấy từ loadout cộng đồng hoặc do Horizon xếp theo một công thức chung: 1 skill mở đầu, 2 skill sát thương đơn mục tiêu, 1 skill khống chế hoặc giải buff; charm gồm 1 charm cứu mạng, 2 charm sát thương, 1 charm tốc độ hoặc phòng thủ.</p>
           <p>Thứ tự technique là thứ tự game ưu tiên dùng. Skill có Zero Initial CD hoặc buff trước trận nên đặt đầu.</p>
         </Alert>
         <Tabs big>

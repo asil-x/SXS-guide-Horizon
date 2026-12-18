@@ -19,7 +19,7 @@ export default function Page() {
       <Parts>
       <Part id="builds" title="Build theo tier" desc="Meta và PvP cho từng tier" icon="skills/classes/templar.png">
         <Alert type="blue" title="Đọc build thế nào">
-          <p>Build <strong>Meta</strong> là bộ người chơi top đang dùng thật (bảng xếp hạng Holy Radiance và Jade Tide, dữ liệu Purrwikimania). Build <strong>PvP</strong> lấy từ loadout cộng đồng hoặc do Horizon xếp theo một công thức chung: 1 skill mở đầu, 2 skill sát thương, 1 skill khống chế; charm gồm 1 cứu mạng, 2 sát thương, 1 tốc độ hoặc phòng thủ.</p>
+          <p>Build <strong>Meta</strong> là bộ người chơi top đang dùng thật. Build <strong>PvP</strong> lấy từ loadout cộng đồng hoặc do Horizon xếp theo một công thức chung: 1 skill mở đầu, 2 skill sát thương, 1 skill khống chế; charm gồm 1 cứu mạng, 2 sát thương, 1 tốc độ hoặc phòng thủ.</p>
           <p>Skill thi triển trước trận (<Tip>Valor Surge</Tip>, <Tip>Heart of Challenge</Tip>, <Tip>Light Sword Array</Tip>) nên đặt đầu.</p>
         </Alert>
         <Tabs big>

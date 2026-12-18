@@ -9,7 +9,7 @@ export default function Page() {
       <Parts>
       <Part id="builds" title="Builds by tier" desc="Meta and PvP for every tier" icon="skills/classes/ravager.png">
         <Alert type="blue" title="How to read the builds">
-          <p><strong>Meta</strong> builds are what top players actually run (Holy Radiance and Jade Tide leaderboards, Purrwikimania data). <strong>PvP</strong> builds come from community loadouts or are put together by Horizon with one rule set: 1 opener, 2 single-target damage skills, 1 control or dispel skill; for charms, 1 life-saver, 2 damage charms and 1 SPD or defensive charm.</p>
+          <p><strong>Meta</strong> builds are what top players actually run. <strong>PvP</strong> builds come from community loadouts or are put together by Horizon with one rule set: 1 opener, 2 single-target damage skills, 1 control or dispel skill; for charms, 1 life-saver, 2 damage charms and 1 SPD or defensive charm.</p>
           <p>Technique order is the order the game prefers to cast. Put zero-initial-CD skills and pre-battle buffs first.</p>
         </Alert>
         <Tabs big>

@@ -9,7 +9,7 @@ export default function Page() {
       <Parts>
       <Part id="builds" title="Builds by tier" desc="Meta and PvP for every tier" icon="skills/classes/templar.png">
         <Alert type="blue" title="How to read the builds">
-          <p><strong>Meta</strong> builds are what top players actually run (Holy Radiance and Jade Tide leaderboards, Purrwikimania data). <strong>PvP</strong> builds come from community loadouts or are put together by Horizon with one rule set: 1 opener, 2 damage skills, 1 control skill; for charms, 1 life-saver, 2 damage charms and 1 SPD or defensive charm.</p>
+          <p><strong>Meta</strong> builds are what top players actually run. <strong>PvP</strong> builds come from community loadouts or are put together by Horizon with one rule set: 1 opener, 2 damage skills, 1 control skill; for charms, 1 life-saver, 2 damage charms and 1 SPD or defensive charm.</p>
           <p>Put pre-battle skills (<Tip>Valor Surge</Tip>, <Tip>Heart of Challenge</Tip>, <Tip>Light Sword Array</Tip>) first.</p>
         </Alert>
         <Tabs big>
