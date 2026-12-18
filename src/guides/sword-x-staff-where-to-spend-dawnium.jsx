@@ -1,8 +1,9 @@
-import { Alert, Img, Tab, Tabs, Tip } from '../components/guide';
+import { Link } from 'react-router-dom';
+import { Alert, Tip } from '../components/guide';
 
 export const meta = {
-  title: 'Các shop và nên tiêu Dawnium vào đâu',
-  desc: 'Shop nào đáng mua, Dawnium nên tiêu vào đâu trước.',
+  title: 'Tiêu Dawnium vào đâu cho đáng',
+  desc: 'Dawnium mua ba loại thứ với độ bền khác nhau. Giá công cụ Realm, Rolla, quyên góp Guild, thương nhân và thứ tự tiêu mỗi ngày.',
   order: 6,
   category: 'guide',
   cover: 'guides/where-to-spend-dawnium.webp',
@@ -10,79 +11,187 @@ export const meta = {
   topic: 'economy',
 };
 
+const LADDER = [
+  ['1–2', '60', '12'],
+  ['3–4', '100', '20'],
+  ['5–6', '150', '30'],
+  ['7–8', '200', '40'],
+  ['9', '250', '50'],
+  ['10–20', '300', '60'],
+];
+
+const BUDGET = [
+  ['1', '240', '20'],
+  ['2', '480', '40'],
+  ['3', '880', '60'],
+  ['4', '1,280', '80'],
+  ['6', '2,480', '120'],
+  ['9', '5,080', '180'],
+];
+
 export default function Page() {
   return (
     <>
-      <p>Thể loại AFK Idle RPG này thường khác các game gacha thông thường, nơi phần lớn tiền tệ cao cấp được dùng để quay nhân vật.</p>
-      <p>Ở đây bạn dùng tiền tệ cao cấp để mua tài nguyên và làm các việc hằng ngày giúp tài khoản mạnh hơn, chứ không chỉ để quay.</p>
-      <Alert type="red" title="Để dành cho Thương nhân!">
-        <p>Bạn có cơ hội gặp thương nhân khi dùng <Tip>Destiny Fruit</Tip>, họ bán tài nguyên rất tốt, skill và đôi khi cả Fantomon. Hãy luôn giữ một ít <Tip>Dawnium</Tip> để phòng trường hợp này.</p>
+      <p><Tip>Dawnium</Tip> không dùng để quay nhân vật như game gacha thường. Nó mua tài nguyên, và mỗi thứ nó mua tồn tại một khoảng thời gian khác nhau. Nắm được điều đó là biết nên tiêu bao nhiêu cho từng chỗ.</p>
+
+      <table className="data-table">
+        <thead>
+          <tr><th>Mua gì</th><th>Giữ được bao lâu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mảnh trang bị dungeon (Trading House), lượt dungeon thêm</td><td>Tới khi dungeon mới mở (khoảng 13 ngày ở Season 2)</td></tr>
+          <tr><td>Công cụ Material Realm</td><td>Tới hết mùa: nguyên liệu đào được dùng để lên Season Level, và Season Level reset khi đổi mùa. Một phần quay về dưới dạng Primostar.</td></tr>
+          <tr><td>Rút cổ vật, Fantomon, skill</td><td>Mãi mãi</td></tr>
+        </tbody>
+      </table>
+      <p>Nguyên tắc: mua công cụ Realm ở mức bạn <strong>giữ được mỗi ngày đến hết mùa</strong>, phần còn lại đưa vào thứ giữ mãi.</p>
+
+      <hr />
+
+      <h2 id="permanent">Thứ giữ mãi: giá cố định</h2>
+      <table className="data-table">
+        <thead>
+          <tr><th>Vật phẩm</th><th>Giá</th><th>Dùng để</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><Tip>Rare Auroral Badge</Tip></td><td>8 mỗi cái (80 cho 10)</td><td>10 cái = 1 lượt Rare Aeonic Gacha (rút cổ vật)</td></tr>
+          <tr><td><Tip>Bond Trinket</Tip></td><td>160</td><td>Triệu hồi Fantomon ở cây</td></tr>
+          <tr><td><Tip>Stellatie</Tip></td><td>100</td><td>Goddess Prayer, ra skill</td></tr>
+        </tbody>
+      </table>
+      <p>Giá không tăng dù mua bao nhiêu. Cổ vật, sao cổ vật, Fantomon và skill đi theo bạn sang mọi mùa sau (chỉ Season Level của chúng reset). Phần lớn người chơi bắt đầu bằng rút cổ vật, vì cổ vật giúp qua dungeon đang kẹt.</p>
+
+      <hr />
+
+      <h2 id="realm-tools">Công cụ Material Realm</h2>
+      <p>Mỗi nhát đào tốn 1 công cụ, không có lượt miễn phí. Mỗi Realm dùng một loại:</p>
+      <table className="data-table">
+        <thead>
+          <tr><th>Công cụ</th><th>Realm</th><th>Ra</th><th>Dùng cho</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><Tip>Iron Hammer</Tip></td><td>Ironvein Pit</td><td><Tip>Raw Ore</Tip>, <Tip>Refined Ore</Tip></td><td>Cường hoá trang bị</td></tr>
+          <tr><td><Tip>Gold Pickaxe</Tip></td><td>Gilded Depths</td><td><Tip>Rolla</Tip>, đôi khi Dawnium</td><td>Cường hoá, mua đồ, cổ vật</td></tr>
+          <tr><td><Tip>Worn Knuckles</Tip></td><td>Dread Hollow</td><td><Tip>Battle Essence</Tip></td><td>Lên cấp skill</td></tr>
+          <tr><td><Tip>Sand Shovel</Tip></td><td>Dustfall Dune</td><td><Tip>Chrono Sand</Tip></td><td>Lên cấp cổ vật</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Miễn phí mỗi ngày:</strong> 5 Iron Hammer và 5 Gold Pickaxe (nhiệm vụ mua 2 món ở Vendor Booth), 5 Worn Knuckles (tiêu 30 Stamina), 5 Sand Shovel từ Fantasia Ascent và thêm 5 từ Vista Dispatch (mở ở Season 3).</p>
+
+      <h3 id="tool-prices">Giá tăng theo lượt mua trong ngày</h3>
+      <p>Mỗi lượt mua được 5 công cụ, mỗi loại tối đa 20 lượt một ngày. Mỗi loại có thang giá riêng, reset hằng ngày:</p>
+      <table className="data-table">
+        <thead>
+          <tr><th>Lượt mua</th><th>Giá (5 công cụ)</th><th>Mỗi công cụ</th></tr>
+        </thead>
+        <tbody>
+          {LADDER.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}
+        </tbody>
+      </table>
+      <p>Lượt cuối đắt gấp 5 lần lượt đầu. Mua đủ 20 lượt của một loại tốn 4,570 Dawnium cho 100 công cụ. Cũng 4,570 đó chia cho cả 4 loại, mua lượt rẻ trước, được 165 công cụ và còn dư 240. Nên <strong>mua lượt rẻ của mọi loại trước khi mua lượt đắt của bất kỳ loại nào</strong>.</p>
+      <table className="data-table">
+        <thead>
+          <tr><th>Số lượt mỗi loại (cả 4 loại)</th><th>Dawnium mỗi ngày</th><th>Công cụ thêm mỗi ngày</th></tr>
+        </thead>
+        <tbody>
+          {BUDGET.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}
+        </tbody>
+      </table>
+      <p>Chọn một hàng bạn giữ được mỗi ngày tới hết mùa. Mua dồn vài ngày rồi bỏ thì kém hơn mua đều, vì lượt rẻ của ngày đã bỏ không quay lại.</p>
+      <p>Muốn biết số lượt đó cho bao nhiêu Primostar cuối mùa, dùng <Link to="/guides/sword-x-staff-season-primostar">bài Season & Primostar</Link>.</p>
+
+      <h3 id="rolla">Thiếu Rolla: Pickaxe hay shop Rolla?</h3>
+      <p>Shop Rolla bán 1,500 Rolla × hệ số bậc của bạn mỗi lượt (Champion I là ×10, tức 15,000 Rolla), giá 30 Dawnium cho 5 lượt đầu, 50 cho 5 lượt sau, rồi 100. Một nhát Gold Pickaxe ra khoảng 880 × hệ số bậc (8,800 ở Champion I), và 5% số mỏ là mỏ Dawnium trả thêm 110 Dawnium mỗi nhát. Quy ra Rolla trên mỗi Dawnium:</p>
+      <table className="data-table">
+        <thead>
+          <tr><th>Mua</th><th>Rolla mỗi Dawnium</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pickaxe, lượt 60</td><td>~730</td></tr>
+          <tr><td>Shop Rolla, lượt 30</td><td>500</td></tr>
+          <tr><td>Pickaxe, lượt 100</td><td>~440</td></tr>
+          <tr><td>Shop Rolla, lượt 50 / Pickaxe, lượt 150</td><td>~300</td></tr>
+          <tr><td>Pickaxe, lượt 200</td><td>~220</td></tr>
+          <tr><td>Shop Rolla, lượt 100 / Pickaxe, lượt 300</td><td>~150</td></tr>
+        </tbody>
+      </table>
+      <p>Tỉ lệ này không đổi theo bậc vì cả hai cùng nhân hệ số. Thứ tự hợp lý: 2 lượt Pickaxe đầu, 5 lượt shop Rolla 30, rồi mới tới Pickaxe 100.</p>
+
+      <hr />
+
+      <h2 id="dungeon">Dungeon và trang bị</h2>
+      <ul>
+        <li><strong>Lượt dungeon thêm:</strong> 2 lượt mỗi ngày, giá 100 và 150. Chi tiết ở <Link to="/guides/sword-x-staff-daily-dungeon">bài Daily Dungeon</Link>.</li>
+        <li><strong>Trading House:</strong> một mảnh Mythic có giá 10–300 Dawnium, mảnh Divine 10–500 (bộ Divine cuối của mỗi vương quốc tới 1,500). 100 mảnh đổi 1 món tuỳ chọn. Bạn cũng có thể bán mảnh dungeon của mình ở đây để lấy Dawnium.</li>
+      </ul>
+      <p>Đồ Legendary rơi ra lấy Season Level theo Season Character Level của bạn hôm nó rơi (khoảng 2 Season Level cho mỗi cấp của bạn). Đồ Mythic và Divine của dungeon có Season Level cố định theo dungeon. Nên khi bạn lên cấp, đồ Legendary dần đuổi kịp chỉ số chính của đồ dungeon cũ, chỉ còn thua ở chất lượng (Legendary +42%, Mythic +62%, Divine +80% chỉ số).</p>
+      <p>Từ đó có hai lối chơi (theo QY Maple trên Discord của game):</p>
+      <ul>
+        <li><strong>Dồn sức mạnh lâu dài:</strong> mặc đồ Legendary, bán mảnh dungeon lấy Dawnium, tiêu vào cổ vật, Fantomon, skill. Đầu mỗi mùa bạn mạnh hơn, đổi lại thiếu dòng đặc biệt và một ít lực chiến trong PvP. Có thể giữ vài món Mythic chỉ để lấy dòng.</li>
+        <li><strong>Dồn chiến đấu:</strong> mặc đồ của dungeon mới nhất mỗi lần mở. Đánh vượt lực chiến trong dungeon và PvP, nhưng còn ít Dawnium cho thứ giữ mãi. Bản tiết kiệm là dùng Mythic thay Divine (Divine hơn 11% chỉ số chính và có set).</li>
+      </ul>
+      <p>Nếu class của bạn yếu ở mùa này, bỏ qua cuộc đua trang bị: dòng đặc biệt chuyển được sang đồ mùa sau, còn Dawnium thì đi vào thứ giữ mãi.</p>
+
+      <hr />
+
+      <h2 id="guild">Quyên góp Guild</h2>
+      <table className="data-table">
+        <thead>
+          <tr><th>Lần</th><th>Giá</th><th>Nhận</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Miễn phí</td><td rowSpan={5}>Mỗi lần 300 Guild Token, 10 điểm cống hiến; guild nhận 500 mỗi loại tài nguyên</td></tr>
+          <tr><td>2</td><td>20</td></tr>
+          <tr><td>3</td><td>50</td></tr>
+          <tr><td>4</td><td>100</td></tr>
+          <tr><td>5</td><td>200</td></tr>
+        </tbody>
+      </table>
+      <p>Shop guild bán <Tip>Bond Trinket</Tip> giá 800 Guild Token (giới hạn mỗi tuần). Lần 2 và 3 cho 600 token với 70 Dawnium, rẻ hơn nhiều so với mua Bond Trinket thẳng (160). Lần 5 thì 200 Dawnium chỉ được 300 token, chỉ đáng khi guild cần tài nguyên.</p>
+      <p>Shop guild còn bán con giống cho trang trại guild (<Tip>Stone Sheep</Tip>, <Tip>Steely Chicken</Tip>, <Tip>Resilient Sprout</Tip> và bản cao hơn). Thu hoạch ra <Tip>Basic Treats</Tip> và nguyên liệu Aptitude cho Fantomon, nên chọn loại hợp với cây Aptitude bạn đang thiếu (xem <Link to="/guides/sword-x-staff-fantomon-guide">bài Fantomon</Link>).</p>
+
+      <hr />
+
+      <h2 id="merchants">Thương nhân từ Destiny Fruit</h2>
+      <Alert type="red" title="Luôn giữ lại một khoản Dawnium">
+        <p>Khi dùng <Tip>Destiny Fruit</Tip> có thể gặp thương nhân. Họ đứng trên bản đồ 5 phút, shop mở 1 giờ, mọi món đều giảm giá. Nếu hết Dawnium lúc đó thì bỏ lỡ. Giữ ít nhất 1,000–2,000 Dawnium.</p>
       </Alert>
-      <p>Làm bao nhiêu hoạt động thêm / tiêu bao nhiêu là tuỳ bạn, nhưng nếu muốn tối ưu tài khoản <strong>thì nên làm hầu hết chúng mỗi ngày</strong>.</p>
-      <Tabs>
-        <Tab label="Material Realms">
-          <p><Img src="guides/material-realms.webp" alt="sword x staff material realms" /></p>
-          <p>Ở đây bạn farm được mọi tài nguyên cần để phát triển tài khoản và cho xe hàng.</p>
-          <ul>
-            <li><strong>Người chơi F2P</strong> nên mua thêm 2/2/2/2 lượt</li>
-            <li><strong>Người nạp tiền</strong> nên mua thêm ít nhất 4/2/4/4 lượt</li>
-            <li><strong>Cá voi (nạp nhiều)</strong> có thể mua nhiều hơn nữa, tuỳ bạn thoải mái tiêu bao nhiêu <Tip>Dawnium</Tip></li>
-          </ul>
-          <p><Tip>Raw Ore</Tip> và <Tip>Chrono Sand</Tip> sẽ ngốn rất nhiều, nên người nạp tiền hãy mua thêm lượt. Mình khuyên mua thêm 4 lần mỗi ngày, nhưng còn tuỳ bạn nạp bao nhiêu.</p>
-          <p>Giá tăng dần: 60, 60, 100, 100, 150, 150, 200, 200, 250, 300.</p>
-        </Tab>
-        <Tab label="Daily Dungeon">
-          <p><Img src="guides/daily-dungeon-sxs.webp" alt="sword x staff daily dungeon" /></p>
-          <p><strong>Cực kỳ quan trọng phải mua đủ lượt thêm ở đây</strong>. Mỗi ngày chỉ mua được 2 lượt, lượt đầu 100, lượt thứ hai 150.</p>
-          <p>Ở đây bạn farm trang bị và mảnh cho trang bị độ hiếm cao nhất.</p>
-        </Tab>
-        <Tab label="Guild">
-          <p><Img src="guides/guild-screen.webp" alt="sword x staff guild screen" /></p>
-          <p><strong>Phần này phụ thuộc nhiều vào guild của bạn và yêu cầu của họ</strong>, nhưng vẫn có vài việc bạn có thể làm mỗi ngày để tăng tài nguyên và lực chiến.</p>
-          <ul>
-            <li>Đóng góp guild: F2P làm lần miễn phí + thêm hai lần, người nạp tiền có thể làm nhiều hơn</li>
-            <li>Vật phẩm tăng tỉ lệ farm (tác dụng 24 giờ nhưng khá đắt, <em>không khuyên dùng cho F2P</em>)</li>
-          </ul>
-          <hr />
-          <p>Còn shop guild thì tuỳ sở thích, bản thân mình mua:</p>
-          <ul>
-            <li><Tip>Bond Trinket</Tip>, phải tích trữ để nuôi hết đám pet</li>
-            <li><Tip>Resilient Sprout</Tip>, <Tip>Hopeful Bud</Tip> và <Tip>Lunar Heart</Tip> (chỉ khi giảm giá)</li>
-            <li><Tip>Stone Sheep</Tip>, <Tip>Cotton Sheep</Tip> và <Tip>Lunar Sheep</Tip> (chỉ khi giảm giá)</li>
-            <li><Tip>Steely Chicken</Tip>, <Tip>Dawn Chicken</Tip> và <Tip>Lunar Chicken</Tip> (chỉ khi giảm giá)</li>
-          </ul>
-          <p><strong>Bạn sẽ không mua hết cả ba loại nguyên liệu giảm giá</strong>, hãy ưu tiên thứ mà aptitude của Fantomon chính đang cần.</p>
-        </Tab>
-        <Tab label="Arena">
-          <p><Img src="guides/pvp.webp" alt="sword x staff pvp screen" /></p>
-          <p>Mình không mê PVP lắm, nhưng <strong>tiền tệ nhận được rất hữu ích cho shop đổi đồ Arena</strong>, nên có thể đánh thêm vài trận (2 trận mỗi ngày rất rẻ).</p>
-          <Alert title="Phần thưởng reset PVP">
-            <p>Mỗi lần reset mùa, nên làm mới tối đa trong ít nhất hai ngày đầu để có thêm phần thưởng cho shop sớm, sau đó quay về chỉ đánh thêm 2 trận.</p>
-          </Alert>
-          <p>Giá tăng dần: 10, 15, 20, 30, 40, 60, 80, 100.</p>
-        </Tab>
-        <Tab label="Vendor Booth">
-          <p><Img src="guides/daily-shop.webp" alt="sword x staff daily shop" /></p>
-          <p><strong>Tab General</strong></p>
-          <p>MỌI THỨ trừ nguyên liệu nấu ăn. Chỉ tiếp tục làm mới NẾU bạn đủ tiền mua sạch shop, nên làm ít nhất 3 lần mỗi ngày</p>
-          <hr />
-          <p><strong>Tab Vault</strong></p>
-          <ol>
-            <li><Tip>Stamina</Tip> (miễn phí mà lol)</li>
-            <li>Giảm giá <Tip>Stellatie</Tip> thì tốt, nhưng không bắt buộc</li>
-            <li>Tài nguyên Material Realm: <Tip>Iron Hammer</Tip>, <Tip>Gold Pickaxe</Tip>, <Tip>Worn Knuckles</Tip> và <Tip>Sand Shovel</Tip></li>
-            <li><Tip>Destiny Fruit</Tip> (F2P nên để dành 200 cho sự kiện sau)</li>
-            <li><Tip>Epic Auroral Badge</Tip></li>
-            <li>Chủ yếu cho người nạp tiền, mua thêm <Tip>Refined Ore</Tip></li>
-          </ol>
-        </Tab>
-        <Tab label="Auction House">
-          <p><Img src="guides/auction-house.webp" alt="sword x staff auction house" /></p>
-          <p>Ở đây bạn đấu giá và bán trang bị, mảnh trang bị, nguyên liệu nấu ăn, nguyên liệu Fantomon và nhiều thứ khác.</p>
-          <p>Mình đưa vào danh sách để bạn để ý, nhưng hoàn toàn không bắt buộc phải vào mỗi ngày.</p>
-        </Tab>
-      </Tabs>
-      <p>Còn vài chỗ khác có thể tiêu <Tip>Dawnium</Tip> mỗi ngày, nhưng <strong>theo mình các chỗ trên là tốt nhất cho người chơi F2P hoặc nạp ít</strong>.</p>
+      <ul>
+        <li><strong>Molly:</strong> shop huy hiệu luôn có <Tip>Rare Auroral Badge</Tip> ×10 giá 16–24 (giá thường 80). Đôi khi có Legendary Auroral Badge ×10 giá 180 hoặc Mythic ×5 giá 200. Shop vặt có Destiny Fruit ×5 giá 90 và <Tip>Stellatie</Tip> giảm 20–50%.</li>
+        <li><strong>Mysterious Merchant:</strong> cổ vật Epic 90–240, Legendary 240–640, Mythic 720–1,920; skill của class bạn (Epic 135–360, Legendary 405–1,080); hiếm hơn là Fantomon Legendary (420–1,260) hoặc Mythic (1,440–4,320).</li>
+      </ul>
+
+      <hr />
+
+      <h2 id="arena">Arena: nguồn Dawnium</h2>
+      <p>Arena trả Dawnium mỗi ngày theo hạng. Khi nhiều server gộp chung một arena (Server Rally), mỗi hạng được trả nhiều hơn:</p>
+      <table className="data-table">
+        <thead>
+          <tr><th>Hạng</th><th>1 server</th><th>16+ server</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>200</td><td>300</td></tr>
+          <tr><td>21–50</td><td>100</td><td>180</td></tr>
+          <tr><td>101–200</td><td>80</td><td>140</td></tr>
+          <tr><td>501–1000</td><td>60</td><td>100</td></tr>
+          <tr><td>2001–5000</td><td>40</td><td>80</td></tr>
+        </tbody>
+      </table>
+      <p>Cuối mùa còn thưởng thêm (hạng 1: 500 tới 2,500 tuỳ số server). Leo hạng arena là một khoản Dawnium đều đặn, cộng thêm Arena Token cho shop Arena (nơi duy nhất bán <Tip>Kels</Tip>).</p>
+
+      <hr />
+
+      <h2 id="daily-order">Thứ tự tiêu mỗi ngày</h2>
+      <ol>
+        <li>Giữ khoản dự phòng cho thương nhân.</li>
+        <li>Quyên góp Guild lần 2 và 3 (70).</li>
+        <li>Lượt dungeon thêm nếu bạn đang farm trang bị (250).</li>
+        <li>Công cụ Realm: lượt rẻ của cả 4 loại, tới mức bạn giữ được tới hết mùa (bảng ở trên).</li>
+        <li>Phần còn lại: rút cổ vật, Bond Trinket, Stellatie.</li>
+      </ol>
+      <p>Vendor Booth mỗi ngày: mua 2 món để xong nhiệm vụ (đổi được 5 Hammer và 5 Pickaxe), lấy Stamina miễn phí. Các món khác chỉ mua khi rẻ hơn giá cố định ở trên.</p>
+
+      <p className="muted">Nguồn: giá và bảng thưởng đọc từ dữ liệu game qua Purrwikimania (Material Realms, Primostar, Arena, Guild, Destiny Exploration); hai lối chơi trang bị theo bài viết của QY Maple.</p>
     </>
   );
 }

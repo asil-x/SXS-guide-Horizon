@@ -20,6 +20,6 @@ export default {
   'sword-x-staff-roadmap': { title: 'Server roadmap & unlock calendar', desc: 'Enter your server start date to see when every kingdom, Daily Dungeon (with Power per difficulty), Class Ascension, season map and Aeonic Gacha opens.', short: 'Server roadmap' },
   'sword-x-staff-season-primostar': { title: 'Season, Primostar & Astral Pact: what you keep each season', desc: 'Season change checklist, how Primostar is scored, Astral Pact, targets by spending, Kingdom Shop and the Season 2 schedule.', short: 'Season & Primostar' },
   'sword-x-staff-wheel-of-destiny-priority': { title: 'Wheel of Destiny priority', desc: 'Which slots to prioritize on the Wheel of Destiny.' },
-  'sword-x-staff-where-to-spend-dawnium': { title: 'Shops and where to spend Dawnium', desc: 'Which shops are worth it and what to spend Dawnium on first.' },
+  'sword-x-staff-where-to-spend-dawnium': { title: 'Where to spend Dawnium', desc: 'Dawnium buys three kinds of things that last different lengths of time. Realm tool prices, Rolla, guild donations, merchants and a daily order.' },
   'sword-x-staff-where-to-use-stamina': { title: 'How to use Stamina', desc: 'The order to spend Stamina for the fastest progress.' },
 };
