@@ -16,7 +16,7 @@ function useToc(ref, key) {
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    const heads = [...root.querySelectorAll('h2, h3')].filter((h) => !h.closest('.tabs, .tiers, details, .tip-card'));
+    const heads = [...root.querySelectorAll('h2, h3')].filter((h) => !h.closest('.tabs, .tiers, details, .tip-card, .parts'));
     const used = new Set();
     heads.forEach((h, i) => {
       // Tiêu đề tiếng Thái không có chữ Latin nên slug rỗng: dùng số thứ tự.

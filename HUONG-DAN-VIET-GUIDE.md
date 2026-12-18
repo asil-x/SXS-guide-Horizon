@@ -188,3 +188,20 @@ npm run translate      # sinh dữ liệu tiếng Việt (src/data/vi) từ bả
 - Câu nào chưa có bản dịch sẽ được ghi vào `scripts/i18n/todo.vi.json` theo dạng `"câu tiếng Anh": ""`.
   Điền bản dịch vào rồi chạy `npm run translate`, các câu đó sẽ được chuyển vào từ điển `scripts/i18n/vi.json`.
 - Câu theo khuôn mẫu (ví dụ "Obtain X's Journal…") nằm trong `scripts/i18n/rules.mjs`.
+
+## Parts (chia bài dài thành bong bóng)
+
+Dùng cho bài build class: đầu trang hiện các ô để người xem chọn phần, chỉ phần đang chọn hiện ra.
+
+```jsx
+<Parts>
+  <Part id="builds" title="Build theo tier" desc="Meta và PvP cho từng tier" icon="skills/classes/magister.png" main>
+    ...
+  </Part>
+  <Part id="gems" title="Gem" desc="Gem nào gắn vào món nào" icon="tooltips/item_529.png">...</Part>
+</Parts>
+```
+
+- `main`: phần mở sẵn khi vào trang (không có thì mở phần đầu).
+- Tiêu đề phần tự hiện từ `title`, không cần viết thêm `<h2>`. Bên trong dùng `<h3 id="...">`.
+- Link `#id` (id của phần hoặc của `<h3>` bên trong) tự mở đúng phần.
