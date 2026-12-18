@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 
 export default function Page() {
   return (
@@ -211,22 +211,27 @@ export default function Page() {
           <li>Each hit reads only the Affinity of <strong>its own element</strong>: a Wind hit uses Wind Affinity and ignores the other four.</li>
           <li><strong>Affinity never rolls on gear.</strong> It comes from relics, Fantomon and skills (<Tip>Cyclone Lament</Tip> for Wind, <Tip>Incarnation of Light</Tip> for Light, and so on).</li>
         </ul>
-        <Alert type="red" title="So: focus 1–2 elements, do not run all four in Season 2">
-          <p><Tip>Elemental Harmony</Tip> adds Elemental Mastery for each element you carry. It is fine in Season 1, but at Champion Mastery is too weak. That is why top Destroyers have mostly dropped it: only 6 of 27 still run it, while 21 of 27 run <Tip>Radiant Sear</Tip>. Pick 1–2 main elements and gather relics and charms for that element's Affinity.</p>
+        <Alert type="gold" title="Affinity and Mastery, season by season">
+          <p>What 1,000 points give against a target of the same rank, from promotion to the end of rank III:</p>
+          <SeasonStats kind="element" />
+          <ul>
+            <li><strong>S1:</strong> Mastery is still 55–95% of Affinity, so running all four elements with <Tip>Elemental Harmony</Tip> (Elemental Mastery for each element you carry) is fine.</li>
+            <li><strong>From S2:</strong> Mastery is only about 1/10 of Affinity and keeps falling. Top Destroyers have mostly dropped Elemental Harmony: only 6 of 27 still run it, while 21 of 27 run <Tip>Radiant Sear</Tip>. Pick 1–2 main elements and stack relics and charms for their Affinity.</li>
+          </ul>
         </Alert>
 
         <h3 id="crit">Crit, Accuracy and SPD</h3>
         <ul>
           <li><strong>Crit:</strong> hidden 5% + Crit Rate % − enemy Crit RES. Buy Crit Rate first while Crit DMG % is above (5% + Crit Rate %). <Tip>Mana Surge</Tip> and <Tip>T10 Amethyst</Tip> gems are the main sources of Crit Rate %.</li>
           <li><strong>Accuracy</strong> comes off the enemy's block chance, and a blocked hit cannot crit. Against Knight-line tanks the class's built-in Accuracy is worth a lot.</li>
-          <li><strong>Flat lines</strong> (Crit Rate, Accuracy without %) lose about 4/5 of their value at Champion. In Season 2 keep only % lines.</li>
+          <li><strong>Flat lines</strong> (Crit Rate, Accuracy without %) are divided by a hidden base that grows with level and Season Level, so they are strongest right after you promote. Convert them to % before comparing with % lines.</li>
           <li><strong>SPD:</strong> turns grow with the square root of SPD, so double SPD is only about 1.4× the turns. For a caster, <Tip>Rapid Cast</Tip> (−1 turn on every cooldown before battle) is often worth more than chasing SPD.</li>
         </ul>
 
         <h3 id="lines">Gear lines to keep</h3>
         <ul>
           <li><strong>ATK %</strong>, <strong>DMG Boost %</strong>, <strong>Crit Rate %</strong>, <strong>Crit DMG %</strong>.</li>
-          <li><strong>Elemental Mastery</strong> still helps but ranks below the lines above in Season 2.</li>
+          <li><strong>Elemental Mastery</strong> is on par with Affinity in S1; from S2 on it ranks below the lines above (see the Affinity and Mastery table).</li>
           <li>One defensive line (HP % or DMG RES %) on any piece without a good line, because Sorcerer is very fragile.</li>
         </ul>
       </Part>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Hướng dẫn chơi Sorcerer',
@@ -221,22 +221,27 @@ export default function Page() {
           <li>Mỗi đòn chỉ đọc Affinity của <strong>hệ của chính đòn đó</strong>: một đòn Gió dùng Wind Affinity và bỏ qua 4 hệ còn lại.</li>
           <li><strong>Affinity không bao giờ có trên trang bị.</strong> Nó đến từ cổ vật, Fantomon và skill (<Tip>Cyclone Lament</Tip> cho Gió, <Tip>Incarnation of Light</Tip> cho Ánh sáng…).</li>
         </ul>
-        <Alert type="red" title="Hệ quả: tập trung 1–2 hệ, đừng chơi đủ 4 hệ ở Season 2">
-          <p><Tip>Elemental Harmony</Tip> cộng Elemental Mastery theo số hệ bạn mang. Ở Season 1 nó còn ổn, nhưng sang Champion thì Mastery quá yếu. Vì vậy Destroyer top gần như bỏ hẳn charm này: chỉ 6/27 người còn dùng, trong khi 21/27 dùng <Tip>Radiant Sear</Tip>. Hãy chọn 1–2 hệ chính, gom cổ vật và charm cho Affinity của hệ đó.</p>
+        <Alert type="gold" title="Affinity và Mastery qua từng mùa">
+          <p>Giá trị của 1,000 điểm khi đánh mục tiêu cùng bậc, từ lúc vừa lên bậc đến hết bậc III:</p>
+          <SeasonStats kind="element" />
+          <ul>
+            <li><strong>S1:</strong> Mastery còn bằng 55–95% Affinity, nên chơi đủ 4 hệ với <Tip>Elemental Harmony</Tip> (cộng Elemental Mastery theo số hệ bạn mang) vẫn ổn.</li>
+            <li><strong>Từ S2:</strong> Mastery chỉ còn khoảng 1/10 Affinity và càng về sau càng tụt. Destroyer top gần như bỏ Elemental Harmony: chỉ 6/27 người còn dùng, trong khi 21/27 dùng <Tip>Radiant Sear</Tip>. Hãy chọn 1–2 hệ chính, gom cổ vật và charm cho Affinity của hệ đó.</li>
+          </ul>
         </Alert>
 
         <h3 id="crit">Crit, Accuracy và SPD</h3>
         <ul>
           <li><strong>Crit:</strong> 5% crit ẩn + Crit Rate % − Crit RES của địch. Mua Crit Rate trước chừng nào Crit DMG % còn lớn hơn (5% + Crit Rate %). <Tip>Mana Surge</Tip> và gem <Tip>T10 Amethyst</Tip> là nguồn Crit Rate % chính.</li>
           <li><strong>Accuracy</strong> trừ vào tỉ lệ chặn của địch, và đòn bị chặn thì không crit được. Đánh tank nhánh Knight thì Accuracy sẵn có của class rất đáng giá.</li>
-          <li><strong>Dòng số cố định</strong> (Crit Rate, Accuracy không có %) mất khoảng 4/5 giá trị khi lên Champion. Sang Season 2 chỉ giữ dòng %.</li>
+          <li><strong>Dòng số cố định</strong> (Crit Rate, Accuracy không có %) bị chia cho một hệ số ẩn tăng theo level và Season Level, nên mạnh nhất lúc vừa lên bậc rồi yếu dần. Quy ra % trước khi so với dòng %.</li>
           <li><strong>SPD:</strong> số lượt tăng theo căn bậc hai của SPD, gấp đôi SPD chỉ được khoảng 1.4 lần số lượt. Với pháp sư, <Tip>Rapid Cast</Tip> (giảm 1 lượt hồi chiêu trước trận) thường đáng hơn cố đẩy SPD.</li>
         </ul>
 
         <h3 id="lines">Dòng phụ trang bị nên giữ</h3>
         <ul>
           <li><strong>ATK %</strong>, <strong>DMG Boost %</strong>, <strong>Crit Rate %</strong>, <strong>Crit DMG %</strong>.</li>
-          <li><strong>Elemental Mastery</strong> vẫn có ích nhưng xếp sau các dòng trên ở Season 2.</li>
+          <li><strong>Elemental Mastery</strong> ngang Affinity ở S1; từ S2 trở đi xếp sau các dòng trên (xem bảng Affinity và Mastery).</li>
           <li>Một dòng thủ (HP % hoặc DMG RES %) cho trang bị nào chưa có dòng tốt, vì Sorcerer rất mỏng.</li>
         </ul>
       </Part>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Hướng dẫn chơi Sage',
@@ -218,11 +218,20 @@ export default function Page() {
           <li><strong>Healing Power</strong> là % ghi trên skill, chỉ phụ thuộc chất lượng skill. Phần cố định tăng theo level skill.</li>
           <li>Vì lượng hồi tính theo <strong>Max HP của chính bạn</strong>, healer cần HP: mỗi % HP thêm vào là thêm lượng hồi.</li>
           <li><strong>Healing Boost</strong> cộng thẳng (class đã cho sẵn 10–20%). Từ +500% trở lên mới bị giảm hiệu quả, nên thực tế không lo chạm trần.</li>
-          <li>Dòng <strong>Bonus Healing</strong> số cố định bị chia cho hệ số ẩn theo level, mất giá trị nhanh khi lên Champion như Crit Rate số cố định.</li>
+          <li>Dòng <strong>Bonus Healing</strong> số cố định bị chia cho cùng hệ số ẩn với Crit Rate số cố định, xem bảng theo mùa bên dưới.</li>
         </ul>
         <Alert type="red" title="Season 3: phép hồi của class cũ yếu đi">
           <p>Phần cố định của phép hồi tăng theo một đường cong game chọn theo class của skill. Từ bậc Master (Season 3), skill của Class I và II dùng chung một đường cong thấp: ở skill level 200, <Tip>Radiant Restoration</Tip> (Class II) chỉ còn khoảng 20% phần cố định so với Season 2. Khi lên Season 3, hãy ưu tiên phép hồi của Dominator và Prophet (<Tip>Rejuvenating Rain</Tip>, <Tip>Radiant Rhythm</Tip>).</p>
           <p>Dungeon từ bậc Paragon (Season 4) còn giảm lượng hồi: 20% ở Nightmare, 55% ở Purgatory và Abyss.</p>
+        </Alert>
+        <Alert type="gold" title="Dòng số cố định qua từng mùa">
+          <p>Bonus Healing, Crit Rate và Crit RES dạng số (không có %) được đổi ra % bằng cách chia cho một hệ số ẩn: <strong>% thật = số trên dòng ÷ hệ số</strong>. Hệ số tăng theo level, Season Level cũng tính là level, và mỗi bậc dùng một bảng riêng:</p>
+          <SeasonStats />
+          <ul>
+            <li><strong>Trong một mùa</strong>, dòng số mạnh nhất lúc vừa lên bậc rồi yếu dần. Season Level đẩy hệ số lên rất nhanh: hết 70 Season Level của S1, hệ số gấp khoảng 20 lần ở Lv 100.</li>
+            <li><strong>Lên bậc mùa mới</strong> thì hệ số về lại bảng thấp hơn (cuối S1 là 182,167, vừa lên Champion chỉ còn 44,737), nên đầu mùa là lúc dòng số đáng giá nhất.</li>
+            <li>Số trên đồ mỗi mùa một khác, nên đừng nhìn số tuyệt đối: quy ra % theo level bạn đang ở rồi so với dòng %. Dòng % không bao giờ bị chia.</li>
+          </ul>
         </Alert>
 
         <h3 id="erosion">Erosion và sát thương Bóng tối</h3>
@@ -237,7 +246,7 @@ export default function Page() {
         <ul>
           <li><strong>Healer:</strong> HP %, Healing Boost %, DEF %, DMG RES %, Crit RES %.</li>
           <li><strong>Erosion:</strong> ATK %, DMG Boost %, Effect Hit Rate, dòng <em>Gains X% of Effect Hit as ATK</em> (vừa trúng debuff vừa ra ATK).</li>
-          <li>Sang Season 2, bỏ mọi dòng số cố định (Crit Rate, Crit RES, Bonus Healing không có %).</li>
+          <li>Dòng số cố định (Crit Rate, Crit RES, Bonus Healing không có %): quy ra % bằng bảng ở trên, chỉ giữ khi vẫn cao hơn dòng % cùng ô.</li>
         </ul>
       </Part>
       <Part id="sets" title="Set đồ Season 2" desc="Set nào đáng săn, ở đâu" icon="tooltips/item_2216.png">

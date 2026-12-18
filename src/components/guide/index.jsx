@@ -340,3 +340,4 @@ export { ExpCalc } from './ExpCalc.jsx';
 export { CompanionTable } from './CompanionTable.jsx';
 export { Roadmap, RoadmapTable } from './Roadmap.jsx';
 export { Parts, Part } from './Parts.jsx';
+export { SeasonStats } from './SeasonStats.jsx';

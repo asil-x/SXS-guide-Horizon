@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 
 export default function Page() {
   return (
@@ -208,11 +208,20 @@ export default function Page() {
           <li><strong>Healing Power</strong> is the % on the skill card and depends only on skill quality. The flat part grows with skill level.</li>
           <li>Because heals scale with <strong>your own Max HP</strong>, a healer wants HP: every % of HP is more healing.</li>
           <li><strong>Healing Boost</strong> adds straight in (the class already gives 10–20%). It only softens past +500%, so in practice there is no cap to worry about.</li>
-          <li>Flat <strong>Bonus Healing</strong> is divided by a hidden value that grows with level, so it loses value fast at Champion, just like flat Crit Rate.</li>
+          <li>Flat <strong>Bonus Healing</strong> is divided by the same hidden base as flat Crit Rate; see the season table below.</li>
         </ul>
         <Alert type="red" title="Season 3: older classes' heals shrink">
           <p>A heal's flat part grows on a curve the game picks from the skill's class. From Master rank (Season 3), Class I and II skills share one low curve: at skill level 200, <Tip>Radiant Restoration</Tip> (Class II) keeps only about 20% of its Season 2 flat part. In Season 3, favour Dominator and Prophet heals (<Tip>Rejuvenating Rain</Tip>, <Tip>Radiant Rhythm</Tip>).</p>
           <p>From Paragon (Season 4), dungeons also cut healing: 20% on Nightmare, 55% on Purgatory and Abyss.</p>
+        </Alert>
+        <Alert type="gold" title="Flat lines, season by season">
+          <p>Bonus Healing, Crit Rate and Crit RES without % are turned into a percent by dividing by a hidden base: <strong>real % = number on the line ÷ base</strong>. The base grows with level, Season Levels count as levels, and every rank has its own table:</p>
+          <SeasonStats />
+          <ul>
+            <li><strong>Within a season</strong>, a flat line is strongest right after you promote and weakens from there. Season Levels push the base up fast: after S1's 70 Season Levels it is about 20 times the Lv 100 value.</li>
+            <li><strong>A new rank</strong> moves you to a lower table (182,167 at the end of S1, only 44,737 on reaching Champion), so the start of a season is when flat lines are worth most.</li>
+            <li>Gear numbers differ from season to season, so do not judge by the raw number: convert it to % at your current level and compare with the % line. % lines are never divided.</li>
+          </ul>
         </Alert>
 
         <h3 id="erosion">Erosion and Dark damage</h3>
@@ -227,7 +236,7 @@ export default function Page() {
         <ul>
           <li><strong>Healer:</strong> HP %, Healing Boost %, DEF %, DMG RES %, Crit RES %.</li>
           <li><strong>Erosion:</strong> ATK %, DMG Boost %, Effect Hit Rate, and <em>Gains X% of Effect Hit as ATK</em> (land debuffs and gain ATK at once).</li>
-          <li>In Season 2, drop every flat line (Crit Rate, Crit RES, Bonus Healing without %).</li>
+          <li>Flat lines (Crit Rate, Crit RES, Bonus Healing without %): convert them to % with the table above and keep them only if they beat the % line in the same slot.</li>
         </ul>
       </Part>
       <Part id="sets" title="Season 2 gear sets" desc="Which sets to farm, and where" icon="tooltips/item_2216.png">

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 
 export default function Page() {
   return (
@@ -215,8 +215,14 @@ export default function Page() {
           <li><strong>Crit RES</strong> is subtracted twice on the attacker's side: it lowers their crit chance and their crit multiplier. A very efficient stat against burst.</li>
           <li><strong>DMG RES %</strong> divides damage taken directly and is always worth having.</li>
         </ul>
-        <Alert type="red" title="Season 2: drop flat Block Rate lines">
-          <p>Flat Block Rate, Crit RES and Accuracy (no %) are divided by a hidden value that grows with level. It is 8,927 at Lv 100 but jumps to 44,737 at Lv 101 (Champion I), and keeps growing with level. So in Season 2 the same flat line is worth about 1/5 or less. Move to % lines (Block Rate %, Crit RES %): % lines never shrink.</p>
+        <Alert type="gold" title="Flat lines, season by season">
+          <p>Block Rate, Crit RES and Accuracy without % are turned into a percent by dividing by a hidden base: <strong>real % = number on the line ÷ base</strong>. The base grows with level, Season Levels count as levels, and every rank has its own table:</p>
+          <SeasonStats />
+          <ul>
+            <li><strong>Within a season</strong>, a flat line is strongest right after you promote and weakens from there. Season Levels push the base up fast: after S1's 70 Season Levels it is about 20 times the Lv 100 value.</li>
+            <li><strong>A new rank</strong> moves you to a lower table (182,167 at the end of S1, only 44,737 on reaching Champion), so the start of a season is when flat lines are worth most.</li>
+            <li>Gear numbers differ from season to season, so do not judge by the raw number: convert it to % at your current level and compare with the % line. % lines are never divided.</li>
+          </ul>
         </Alert>
 
         <h3 id="lines">Gear lines to keep</h3>

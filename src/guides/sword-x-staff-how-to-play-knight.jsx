@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Hướng dẫn chơi Knight',
@@ -225,8 +225,14 @@ export default function Page() {
           <li><strong>Crit RES</strong> bị trừ hai lần ở phía người đánh: vừa giảm tỉ lệ crit của họ, vừa giảm hệ số crit. Đây là chỉ số chống sát thương lớn rất hiệu quả.</li>
           <li><strong>DMG RES %</strong> chia thẳng vào sát thương nhận, luôn có giá trị.</li>
         </ul>
-        <Alert type="red" title="Sang Season 2: bỏ dòng Block Rate số cố định">
-          <p>Block Rate, Crit RES, Accuracy dạng số (không có %) được chia cho một hệ số ẩn tăng theo level. Hệ số này là 8,927 ở Lv 100 nhưng nhảy lên 44,737 ngay ở Lv 101 (Champion I), rồi còn tăng tiếp theo level. Nghĩa là sang Season 2, cùng một dòng số chỉ còn khoảng 1/5 giá trị hoặc ít hơn. Đổi sang dòng % (Block Rate %, Crit RES %): dòng % không bao giờ bị giảm.</p>
+        <Alert type="gold" title="Dòng số cố định qua từng mùa">
+          <p>Block Rate, Crit RES và Accuracy dạng số (không có %) được đổi ra % bằng cách chia cho một hệ số ẩn: <strong>% thật = số trên dòng ÷ hệ số</strong>. Hệ số tăng theo level, Season Level cũng tính là level, và mỗi bậc dùng một bảng riêng:</p>
+          <SeasonStats />
+          <ul>
+            <li><strong>Trong một mùa</strong>, dòng số mạnh nhất lúc vừa lên bậc rồi yếu dần. Season Level đẩy hệ số lên rất nhanh: hết 70 Season Level của S1, hệ số gấp khoảng 20 lần ở Lv 100.</li>
+            <li><strong>Lên bậc mùa mới</strong> thì hệ số về lại bảng thấp hơn (cuối S1 là 182,167, vừa lên Champion chỉ còn 44,737), nên đầu mùa là lúc dòng số đáng giá nhất.</li>
+            <li>Số trên đồ mỗi mùa một khác, nên đừng nhìn số tuyệt đối: quy ra % theo level bạn đang ở rồi so với dòng %. Dòng % không bao giờ bị chia.</li>
+          </ul>
         </Alert>
 
         <h3 id="lines">Dòng phụ trang bị nên giữ</h3>

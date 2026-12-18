@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 
 export default function Page() {
   return (
@@ -229,8 +229,14 @@ export default function Page() {
           <li>A crit multiplies the hit by <strong>max(1.3, 1 + Crit DMG − enemy Crit RES)</strong>, so at least ×1.3.</li>
           <li><strong>What to buy first:</strong> while Crit DMG % is above (5% + Crit Rate %), Crit Rate pays more; when they are about equal they are balanced; past that, buy Crit DMG. Once crit chance hits 100%, more Crit Rate is wasted.</li>
         </ul>
-        <Alert type="red" title="Season 2: drop flat Crit Rate lines">
-          <p>Flat Crit Rate (no %) is divided by a hidden value that grows with rank. The same +1,000 Crit Rate is <strong>+11.2% at Expert III</strong> but only <strong>+1.43% at Champion I</strong>. Season 2 is the Champion rank, so flat Crit Rate, Accuracy and Block lines become nearly useless: move to % lines.</p>
+        <Alert type="gold" title="Flat lines, season by season">
+          <p>Crit Rate, Crit RES, Accuracy and Block without % are turned into a percent by dividing by a hidden base: <strong>real % = number on the line ÷ base</strong>. The base grows with level, Season Levels count as levels, and every rank has its own table:</p>
+          <SeasonStats />
+          <ul>
+            <li><strong>Within a season</strong>, a flat line is strongest right after you promote and weakens from there. Season Levels push the base up fast: after S1's 70 Season Levels it is about 20 times the Lv 100 value.</li>
+            <li><strong>A new rank</strong> moves you to a lower table (182,167 at the end of S1, only 44,737 on reaching Champion), so the start of a season is when flat lines are worth most.</li>
+            <li>Gear numbers differ from season to season, so do not judge by the raw number: convert it to % at your current level and compare with the % line. % lines are never divided.</li>
+          </ul>
         </Alert>
 
         <h3 id="speed">SPD</h3>

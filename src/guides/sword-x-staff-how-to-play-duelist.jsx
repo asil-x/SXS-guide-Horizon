@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Hướng dẫn chơi Duelist',
@@ -239,8 +239,14 @@ export default function Page() {
           <li>Một đòn crit nhân sát thương với <strong>max(1.3, 1 + Crit DMG − Crit RES của địch)</strong>, tức tối thiểu ×1.3.</li>
           <li><strong>Mua gì trước:</strong> chừng nào Crit DMG % còn lớn hơn (5% + Crit Rate %) thì Crit Rate lời hơn; khi hai số ngang nhau thì cân bằng, vượt qua thì chuyển sang Crit DMG. Tỉ lệ crit chạm 100% thì Crit Rate không còn giá trị.</li>
         </ul>
-        <Alert type="red" title="Sang Season 2: bỏ dòng Crit Rate số cố định">
-          <p>Crit Rate dạng số (không có %) được chia cho một hệ số ẩn tăng theo bậc. Cùng +1,000 Crit Rate cho <strong>+11.2% ở Expert III</strong> nhưng chỉ còn <strong>+1.43% ở Champion I</strong>. Season 2 là bậc Champion, nên mọi dòng Crit Rate, Accuracy, Block số cố định gần như vô dụng: hãy đổi sang dòng %.</p>
+        <Alert type="gold" title="Dòng số cố định qua từng mùa">
+          <p>Crit Rate, Crit RES, Accuracy và Block dạng số (không có %) được đổi ra % bằng cách chia cho một hệ số ẩn: <strong>% thật = số trên dòng ÷ hệ số</strong>. Hệ số tăng theo level, Season Level cũng tính là level, và mỗi bậc dùng một bảng riêng:</p>
+          <SeasonStats />
+          <ul>
+            <li><strong>Trong một mùa</strong>, dòng số mạnh nhất lúc vừa lên bậc rồi yếu dần. Season Level đẩy hệ số lên rất nhanh: hết 70 Season Level của S1, hệ số gấp khoảng 20 lần ở Lv 100.</li>
+            <li><strong>Lên bậc mùa mới</strong> thì hệ số về lại bảng thấp hơn (cuối S1 là 182,167, vừa lên Champion chỉ còn 44,737), nên đầu mùa là lúc dòng số đáng giá nhất.</li>
+            <li>Số trên đồ mỗi mùa một khác, nên đừng nhìn số tuyệt đối: quy ra % theo level bạn đang ở rồi so với dòng %. Dòng % không bao giờ bị chia.</li>
+          </ul>
         </Alert>
 
         <h3 id="speed">SPD</h3>
