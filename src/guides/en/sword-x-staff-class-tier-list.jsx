@@ -33,6 +33,25 @@ export default function Page() {
 
       <hr />
 
+      <h2 id="leaderboards">Checking against the Power leaderboards</h2>
+      <p>Leaderboards rank by Power, so they show which classes the strongest players on a server pick, not directly which class is stronger. Still, they're good evidence to test the tier list against:</p>
+      <table className="data-table">
+        <thead>
+          <tr><th>Server (tier in play)</th><th>Classes in the top</th><th>Top 10</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Jade Tide, top 83 (T4)</td><td>Destroyer 27, Conqueror 21, Dominator 16, Guardian 14, a few still at T3</td><td>–</td></tr>
+          <tr><td>Holy Radiance, top 48 (T5, Lv 177–182)</td><td>Magister 17, Templar 12, Prophet 10, Ravager 9</td><td>Templar ranks 1–4, 5 Magisters, 1 Ravager, 0 Prophets (best is rank 13)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>T4 matches the tier list</strong>: Conqueror and Destroyer dominate, Dominator trails.</li>
+        <li><strong>T5 differs in one place</strong>: Prophet is rated S for its healing role in a team, but Power can't measure that, so no Prophet makes the top 10. Templar holds the top 4 spots and Magister half the top 10. If you want to climb the Power board or PvP at T5, those two are the safer picks.</li>
+      </ul>
+      <p>The actual builds these players run are in each class guide.</p>
+
+      <hr />
+
       <h2 id="t1-t2">T1–T2: Verdantglade and Cinder Ridge</h2>
       <p>The first two tiers are not ranked: every class is good enough and the game is still easy.</p>
       <TierRanking tier={1} />

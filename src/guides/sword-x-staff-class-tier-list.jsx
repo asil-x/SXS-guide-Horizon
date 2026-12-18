@@ -44,6 +44,25 @@ export default function Page() {
 
       <hr />
 
+      <h2 id="leaderboards">Đối chiếu với bảng xếp hạng lực chiến</h2>
+      <p>Bảng xếp hạng xếp theo lực chiến, nên nó cho biết người chơi mạnh nhất server đang chọn class nào, chứ không đo trực tiếp class nào mạnh hơn. Dù vậy, nó là bằng chứng tốt để kiểm tra tier list:</p>
+      <table className="data-table">
+        <thead>
+          <tr><th>Server (tier đang chơi)</th><th>Phân bố class trong top</th><th>Top 10</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Jade Tide, top 83 (T4)</td><td>Destroyer 27, Conqueror 21, Dominator 16, Guardian 14, vài người còn ở T3</td><td>–</td></tr>
+          <tr><td>Holy Radiance, top 48 (T5, Lv 177–182)</td><td>Magister 17, Templar 12, Prophet 10, Ravager 9</td><td>Templar hạng 1–4, Magister 5 người, Ravager 1, Prophet 0 (cao nhất hạng 13)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>T4 khớp với tier list</strong>: Conqueror và Destroyer áp đảo, Dominator ít hơn.</li>
+        <li><strong>T5 lệch một chỗ</strong>: Prophet được xếp S vì vai trò hồi máu trong đội, nhưng lực chiến không đo được giá trị đó, nên không Prophet nào vào top 10. Ngược lại Templar giữ cả 4 hạng đầu, Magister chiếm nửa top 10. Nếu bạn muốn leo bảng lực chiến hay PvP ở T5, hai class này là lựa chọn an toàn hơn.</li>
+      </ul>
+      <p>Build cụ thể của những người này ở trong bài hướng dẫn từng class.</p>
+
+      <hr />
+
       <h2 id="t1-t2">T1–T2: Verdantglade và Cinder Ridge</h2>
       <p>Hai tier đầu không được xếp hạng: mọi class đều đủ dùng và game còn dễ.</p>
       <TierRanking tier={1} />
