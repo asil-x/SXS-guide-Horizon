@@ -1,8 +1,9 @@
-import { Alert, Img, Tab, Tabs, Tip } from '../components/guide';
+import { Link } from 'react-router-dom';
+import { Alert, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Ưu tiên Wheel of Destiny',
-  desc: 'Nên ưu tiên ô nào khi quay Wheel of Destiny.',
+  desc: 'Vì sao Gateway Key là thứ đầu tiên cần lấy, key vault ở mỗi vương quốc, Lucky Ticket từ đâu, và nên quay gì ở từng vòng.',
   order: 9,
   category: 'guide',
   cover: 'guides/destiny-event-saving.webp',
@@ -10,77 +11,80 @@ export const meta = {
   topic: 'event',
 };
 
+const VAULTS = [
+  ['Verdantglade', '3'],
+  ['Cinder Ridge', '4'],
+  ['Aqualis', '5'],
+  ['Loong Haven', '5'],
+  ['Aethyris, Harpadia, Ignis', '5 mỗi nơi'],
+];
+
+const WHEELS = [
+  ['Verdantglade', 'Damp Cliff', <><Tip>Auroral Elemental Badge</Tip>, rồi <Tip>Mythic Auroral Badge</Tip></>],
+  ['Verdantglade', 'Jungle Camp', <Tip>Skill Shard Voucher</Tip>],
+  ['Cinder Ridge', 'Mount Chestnut', 'Nguyên liệu Aptitude cho Fantomon'],
+  ['Cinder Ridge', 'Stormcliff', <Tip>Skill Shard Voucher</Tip>],
+  ['Cinder Ridge', 'Boulder Settlement', 'Dawnium, vòng may rủi (giải lớn 2,880)'],
+  ['Aqualis', 'Coral Settlement', <><Tip>Auroral Elemental Badge</Tip>, rồi <Tip>Mythic Auroral Badge</Tip></>],
+  ['Aqualis', 'Vine Jungle', 'Dawnium, vòng may rủi (giải lớn 2,880)'],
+];
+
 export default function Page() {
   return (
     <>
-      <p>Wheel of Destiny là cách hay để kiếm thêm tài nguyên và mở các khu vực bị khoá trên bản đồ, vì đây là một trong số ít cách để có <Tip>Gateway Key</Tip>.</p>
-      <p>Bạn có thể dùng <Tip>Lucky Ticket</Tip> để quay vật phẩm ở các vòng quay rải khắp bản đồ.</p>
-      <Alert type="red" title="Chỉ cần tập trung vào chìa khoá">
-        <p>Nếu không biết nên lấy gì, cứ chuyển sang vòng quay tiếp theo sau khi lấy được <Tip>Gateway Key</Tip>, <strong>, vì đó luôn là món chính cần tìm</strong>.</p>
+      <p>Wheel of Destiny là các vòng quay đặt rải trên bản đồ, quay bằng <Tip>Lucky Ticket</Tip>. Mỗi vòng có bộ phần thưởng riêng, nhưng thứ đáng lấy nhất ở hầu hết các vòng là <Tip>Gateway Key</Tip>.</p>
+
+      <hr />
+
+      <h2 id="gateway-key">Vì sao Gateway Key quan trọng</h2>
+      <p>Mỗi vương quốc có vài <strong>key vault</strong> bị cửa đá phong ấn, chỉ mở được bằng Gateway Key (mỗi cửa tốn 1 chìa). Cấp nhân vật cao bao nhiêu cũng không vào được nếu không có chìa.</p>
+      <table className="data-table">
+        <thead>
+          <tr><th>Vương quốc</th><th>Số key vault</th></tr>
+        </thead>
+        <tbody>
+          {VAULTS.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td></tr>)}
+        </tbody>
+      </table>
+      <ul>
+        <li>Trong mỗi vault có một <strong>Lost Goddess Statue</strong>, cộng 1% sản lượng một loại tài nguyên (<Tip>Raw Ore</Tip>, <Tip>Chrono Sand</Tip>, <Tip>Battle Essence</Tip>, <Tip>Rolla</Tip>, <Tip>Basic Treats</Tip>…). Nhỏ nhưng cộng mãi.</li>
+        <li>Một số vault còn có sẵn 1–2 chìa nằm bên trong.</li>
+        <li>Nguồn chìa khác: shop vương quốc cấp 3 và 4 (mỗi cấp 1 chìa), Festival Shop trong sự kiện lễ hội (300 Iridescent Seashell), Battle Pass nhánh nâng cao. Ngoài mấy nguồn đó, vòng quay là cách chính.</li>
+      </ul>
+      <Alert type="red" title="Lấy chìa trước, rồi chuyển vòng">
+        <p>Ở mỗi vòng có chìa, quay tới khi lấy được chìa rồi chuyển sang vòng khác. Chỉ khi đã đủ chìa cho mọi vault mới quay tiếp để lấy thứ khác.</p>
       </Alert>
-      <p>Nếu muốn biết nên lấy gì ở từng khu vực, dưới đây là thứ tự ưu tiên theo từng bản đồ.</p>
-      <p><strong>Danh sách này giả định bạn đã có chìa khoá và còn dư một ít <Tip>Lucky Ticket</Tip> để dùng.</strong></p>
 
       <hr />
 
-      <h2 id="verdantglade">Verdantglade</h2>
-      <Tabs>
-        <Tab label="Damp Cliff">
-          <ol>
-            <li><Tip>Auroral Elemental Badge</Tip> rất đáng nếu lấy được</li>
-            <li><Tip>Mythic Auroral Badge</Tip></li>
-          </ol>
-          <p>Mình sẽ không quay thêm gì khác, vì nhắm huy hiệu tím/legendary quá phụ thuộc may rủi.</p>
-          <p><Img src="guides/damp-cliff.webp" alt="sword x staff wheel of destiny damp-cliff" /></p>
-        </Tab>
-        <Tab label="Jungle Camp">
-          <ol>
-            <li><Tip>Skill Shard Voucher</Tip>. Chỉ vậy thôi, lấy được cả ba thì quá tuyệt</li>
-          </ol>
-          <p><Img src="guides/jungle-camp.webp" alt="sword x staff wheel of destiny jungle-camp" /></p>
-        </Tab>
-      </Tabs>
+      <h2 id="tickets">Lucky Ticket từ đâu</h2>
+      <ul>
+        <li><strong>Shop vương quốc:</strong> cấp 2, 3 và 4 mỗi cấp bán 1 vé, giá 3,000 tiền của vương quốc đó (xem <Link to="/guides/sword-x-staff-season-primostar">bài Season & Primostar</Link> phần Kingdom Shop).</li>
+        <li><strong>Sự kiện:</strong> quà đăng nhập và gói $0.99 (kèm 60 Luminium và 2 <Tip>Destiny Fruit</Tip>).</li>
+        <li><strong>Molly</strong> (thương nhân từ Destiny Fruit) đôi khi bán vé giá 90 <Tip>Dawnium</Tip>, giảm 70%.</li>
+        <li><strong>Mốc nạp tích luỹ</strong> ($75 và $300).</li>
+      </ul>
 
       <hr />
 
-      <h2 id="cinder-ridge">Cinder Ridge</h2>
-      <Tabs>
-        <Tab label="Mount Chestnut">
-          <p><strong>Mọi tài nguyên Fantomon đều sẽ được dùng tới</strong> trong game, vì có rất nhiều pet cần lên cấp (mỗi con lại có 7 trang Aptitude).</p>
-          <p>Theo mình đây là vòng quay tốt để đổ tài nguyên vào lúc đầu game, vì chắc chắn tăng lực chiến.</p>
-          <p><Img src="guides/mount-chestnut.webp" alt="sword x staff wheel of destiny mount-chestnut" /></p>
-        </Tab>
-        <Tab label="Stormcliff">
-          <ol>
-            <li><Tip>Skill Shard Voucher</Tip>. Chỉ vậy thôi, lấy được cả ba thì quá tuyệt</li>
-          </ol>
-          <p><Img src="guides/stormcliff.webp" alt="sword x staff wheel of destiny stormcliff" /></p>
-        </Tab>
-        <Tab label="Boulder Settlement">
-          <p>Tỉ lệ may rủi để có được nhiều <Tip>Dawnium</Tip> là quá lớn.</p>
-          <p><strong>NẾU BẠN ĐÃ LẤY HẾT ĐỒ NGON Ở CÁC CHỖ KHÁC</strong>, thì đây là cách tốt để kiếm thêm <Tip>Dawnium</Tip>, nhưng cá nhân mình sẽ bỏ qua, trừ khi bạn muốn thử vận may với phần thưởng 2.88k.</p>
-          <p><Img src="guides/boulder-settlement.webp" alt="sword x staff wheel of destiny boulder-settlement" /></p>
-        </Tab>
-      </Tabs>
+      <h2 id="wheels">Đã có chìa: quay gì ở từng vòng</h2>
+      <table className="data-table">
+        <thead>
+          <tr><th>Vương quốc</th><th>Vòng</th><th>Nên lấy</th></tr>
+        </thead>
+        <tbody>
+          {WHEELS.map((r) => <tr key={r[1]}><td>{r[0]}</td><td><strong>{r[1]}</strong></td><td>{r[2]}</td></tr>)}
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Huy hiệu Auroral</strong> dùng rút cổ vật. Auroral Elemental Badge ×10 có giá gốc 450 Dawnium ở chỗ Molly, Mythic Auroral Badge ×5 giá 500, nên lấy được từ vòng quay là rất lời.</li>
+        <li><strong>Skill Shard Voucher</strong> hiếm và đổi được mảnh skill bạn cần, nên ở vòng có nó thì chỉ nhắm nó.</li>
+        <li><strong>Mount Chestnut</strong>: nguyên liệu Aptitude không bao giờ thừa (mỗi pet có 10 trang Aptitude, xem <Link to="/guides/sword-x-staff-fantomon-guide">bài Fantomon</Link>). Hợp để đổ vé đầu game.</li>
+        <li><strong>Vòng Dawnium</strong> (Boulder Settlement, Vine Jungle): phần lớn là giải nhỏ, giải lớn 2,880 rất khó trúng. Chỉ quay khi đã lấy hết thứ đáng giá ở các vòng khác.</li>
+      </ul>
+      <p>Các vương quốc sau (Loong Haven trở đi) cũng có vòng quay riêng. Nguyên tắc giữ nguyên: chìa trước, rồi huy hiệu Auroral và Skill Shard Voucher, Dawnium sau cùng.</p>
 
-      <hr />
-
-      <h2 id="aqualis">Aqualis</h2>
-      <Tabs>
-        <Tab label="Coral Settlement">
-          <ol>
-            <li><Tip>Auroral Elemental Badge</Tip> rất đáng nếu lấy được</li>
-            <li><Tip>Mythic Auroral Badge</Tip></li>
-          </ol>
-          <p>Mình sẽ không quay thêm gì khác, vì nhắm huy hiệu tím/legendary quá phụ thuộc may rủi.</p>
-          <p><Img src="guides/coral-settlement.webp" alt="sword x staff wheel of destiny mount-chestnut" /></p>
-        </Tab>
-        <Tab label="Vine Jungle">
-          <p>Tỉ lệ may rủi để có được nhiều <Tip>Dawnium</Tip> là quá lớn.</p>
-          <p><strong>NẾU BẠN ĐÃ LẤY HẾT ĐỒ NGON Ở CÁC CHỖ KHÁC</strong>, thì đây là cách tốt để kiếm thêm <Tip>Dawnium</Tip>, nhưng cá nhân mình sẽ bỏ qua, trừ khi bạn muốn thử vận may với phần thưởng 2.88k.</p>
-          <p><Img src="guides/vine-jungle.webp" alt="sword x staff wheel of destiny stormcliff" /></p>
-        </Tab>
-      </Tabs>
+      <p className="muted">Nguồn: số key vault, Lost Goddess Statue và nguồn chìa đọc từ dữ liệu bản đồ và shop qua Purrwikimania (Maps, Kingdom Shops, Destiny Exploration, Top-up ladder).</p>
     </>
   );
 }
