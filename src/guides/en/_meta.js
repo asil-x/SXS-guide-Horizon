@@ -9,7 +9,7 @@ export default {
   'sword-x-staff-destiny-fruits': { title: 'Destiny Fruit: how to spend it well', desc: 'Where Destiny Fruit is worth spending, and why to save it for the Lucky Bingo event.' },
   'sword-x-staff-fantomon-guide': { title: 'Fantomon guide', desc: 'Picking, raising and upgrading Fantomons for each role.' },
   'sword-x-staff-food-guide': { title: 'Why food matters', desc: 'Dishes that give temporary and permanent stats.' },
-  'sword-x-staff-gems': { title: 'Gems: which ones, where to socket, how to merge', desc: '8 gem types, socket slots and a T1 → T15 merge table to save resources.', short: 'Gems' },
+  'sword-x-staff-gems': { title: 'Gems: which ones, where to socket, how to merge', desc: 'The 8 gems scale with base stats, sockets, sockets per season, combining T6+ with Forge Energy, where gems come from.', short: 'Gems' },
   'sword-x-staff-grand-treasure-hunt': { title: 'Grand Treasure Hunt event', desc: 'How the event works, what to buy, and a weekly schedule of which weeks to take or skip.' },
   'sword-x-staff-how-to-play-duelist': { title: 'How to play Duelist', desc: 'The melee DPS branch: class path by season, stats to stack, builds per tier, Season 2 sets, gems, Fantomon.' },
   'sword-x-staff-how-to-play-knight': { title: 'How to play Knight', desc: 'The tank branch: Block, DEF-based shields, counters. Class path, stats, builds per tier, Season 2 sets, gems, Fantomon.' },

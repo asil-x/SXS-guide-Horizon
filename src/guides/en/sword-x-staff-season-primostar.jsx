@@ -85,7 +85,7 @@ export default function Page() {
             <li>Light the new statue, claim Bed EXP and level as far as you can before using Speed-Ups.</li>
             <li>Only now buy the new Monthly Pass and Battle Pass.</li>
             <li>Use Speed-Ups only to reach unlocks: Lv 106 class tier IV, Lv 108 Fantomon evolution, Lv 116 Split Mirage.</li>
-            <li>Recycle old-season gems into <Tip>Rolla</Tip> and move the kept lines onto new gear.</li>
+            <li>Move the kept lines onto new gear and move your gems from old gear to new (gems work in every season).</li>
             <li>Keep some Auroral Badges: the Ethereal Oracle relic gacha opens on day 32.</li>
           </ol>
         </Tab>
@@ -104,7 +104,7 @@ export default function Page() {
             <tr><td>Gear lines you paid Divinecraft Stones to carry over</td><td>Dungeon and Fantasia Ascent records</td></tr>
             <tr><td>Grand Treasure Hunt energy</td><td>EXP and Stamina waiting in Reward Retrieval</td></tr>
             <tr><td>Bed EXP (the excess over the cap becomes Primostar)</td><td>Trading old-season gear shards at the Trading House</td></tr>
-            <tr><td>Each gear slot's base enhancement (up to the rank's cap; the part above the cap is Season Level)</td><td>Guild Clash points (guilds move to a new League); old-season gems should be recycled into Rolla</td></tr>
+            <tr><td>Each gear slot's base enhancement (up to the rank's cap; the part above the cap is Season Level)</td><td>Guild Clash points (guilds move to a new League)</td></tr>
           </tbody>
         </table>
       </div>

@@ -96,7 +96,7 @@ export default function Page() {
             <li>Thắp tượng mới, nhận EXP Giường, đẩy level hết mức trước khi dùng Speed-Up.</li>
             <li>Giờ mới mua Monthly Pass và Battle Pass mới.</li>
             <li>Chỉ dùng Speed-Up để chạm mốc mở khoá: Lv 106 thăng class tier IV, Lv 108 tiến hoá Fantomon, Lv 116 mở Split Mirage.</li>
-            <li>Tái chế gem mùa cũ thành <Tip>Rolla</Tip> và chuyển các dòng phụ đã giữ sang đồ mới.</li>
+            <li>Chuyển các dòng phụ đã giữ sang đồ mới, tháo gem từ đồ cũ lắp sang đồ mới (gem dùng chung mọi mùa).</li>
             <li>Giữ lại một ít Auroral Badge: gacha cổ vật Ethereal Oracle mở ngày 32.</li>
           </ol>
         </Tab>
@@ -115,7 +115,7 @@ export default function Page() {
             <tr><td>Dòng phụ trang bị đã trả Divinecraft Stone để mang theo</td><td>Kỷ lục dungeon và Fantasia Ascent</td></tr>
             <tr><td>Năng lượng Grand Treasure Hunt</td><td>EXP và Stamina đang chờ trong Reward Retrieval</td></tr>
             <tr><td>EXP trong Giường (phần vượt giới hạn quy ra Primostar)</td><td>Giao dịch mảnh trang bị mùa cũ ở Trading House</td></tr>
-            <tr><td>Mức cường hoá cơ bản của từng ô trang bị (tới cap của bậc; phần vượt cap là Season Level)</td><td>Điểm Guild Clash (guild chuyển sang League mới); gem mùa cũ nên tái chế thành Rolla</td></tr>
+            <tr><td>Mức cường hoá cơ bản của từng ô trang bị (tới cap của bậc; phần vượt cap là Season Level)</td><td>Điểm Guild Clash (guild chuyển sang League mới)</td></tr>
           </tbody>
         </table>
       </div>

@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom';
 import { Alert, Tip } from '../components/guide';
 
 export const meta = {
   title: 'Gem: loại nào, lắp ở đâu, ghép thế nào',
-  desc: '8 loại gem, ô lắp, bảng ghép T1 → T15 cho tiết kiệm.',
+  desc: '8 loại gem tính theo chỉ số gốc, ô lắp, số ô theo mùa, cách ghép T6 trở lên với Forge Energy, nguồn gem.',
   order: 4,
   short: 'Gem',
   category: 'guide',
@@ -11,137 +12,127 @@ export const meta = {
   topic: 'gear',
 };
 
-const Y = () => <td style={{ textAlign: 'center', color: 'var(--green)' }}>✓</td>;
-const N = () => <td style={{ textAlign: 'center' }} className="muted">–</td>;
-const row = (slots) => ['Main', 'Helmet', 'Armor', 'Boots', 'Off-Hand'].map((s) => (slots.includes(s) ? <Y key={s} /> : <N key={s} />));
+const SLOTS = ['Main', 'Off-Hand', 'Helmet', 'Armor', 'Boots'];
+const GEMS = [
+  ['T10 Ruby', 'ATK', '18%', '136.7%', ['Main', 'Off-Hand', 'Boots']],
+  ['T10 Sapphire', 'DEF', '18%', '136.7%', ['Off-Hand', 'Helmet', 'Armor']],
+  ['T10 Beryl', 'HP', '18%', '136.7%', ['Off-Hand', 'Helmet', 'Armor']],
+  ['T10 Citrine', 'SPD', '18%', '136.7%', ['Off-Hand', 'Helmet', 'Boots']],
+  ['T10 Obsidian', 'ATK + DMG Boost', '15.5% + 0.5%', '131.7% + 1%', ['Main', 'Off-Hand']],
+  ['T10 Moonstone', 'DEF + DMG RES', '15.5% + 0.5%', '131.7% + 1%', ['Off-Hand', 'Armor']],
+  ['T10 Amethyst', 'SPD + Crit Rate', '15.5% + 1%', '131.7% + 2%', ['Main', 'Off-Hand', 'Boots']],
+  ['T10 Amber', 'HP + Healing Boost', '15.5% + 2%', '131.7% + 4%', ['Off-Hand', 'Helmet', 'Boots']],
+];
+const COMBINE = [
+  ['T6', 'T5 + T5', '100%', '–'],
+  ['T7', 'T6 + T5', '36%', '2'],
+  ['T8', 'T7 + T5', '18%', '5'],
+  ['T9', 'T8 + T5', '8%', '11'],
+  ['T10', 'T9 + T5', '4%', '23'],
+  ['T11', 'T10 + T10', '100%', '–'],
+  ['T12', 'T11 + T10', '36%', '2'],
+  ['T13', 'T12 + T10', '32%', '3'],
+  ['T14', 'T13 + T10', '24%', '5'],
+  ['T15', 'T14 + T10', '15%', '8'],
+];
+const COST = [['T6', '2'], ['T7', '4'], ['T8', '8'], ['T9', '16'], ['T10', '31'], ['T11', '63'], ['T12', '127']];
 
 export default function Page() {
   return (
     <>
-      <p>Gem được khảm vào trang bị để cộng thêm chỉ số. Có <strong>8 loại gem</strong>, mỗi loại có <strong>15 bậc (T1 đến T15)</strong>. Bậc càng cao thì chỉ số càng lớn, và chỉ số thực tế của mỗi bậc còn tăng theo level của bạn.</p>
-      <p>Bài này tổng hợp gem nào làm gì, lắp được vào ô nào, cách ghép lên bậc cao cho tiết kiệm và nên dùng gem nào cho từng class.</p>
+      <p>Gem lắp vào ô trang bị để cộng thêm chỉ số. Điều quan trọng nhất cần biết: gem cộng <strong>% của chỉ số gốc</strong> (phần đến từ level, bậc và class, chưa tính trang bị), không phải % tổng chỉ số. Vì vậy gem mạnh dần khi bạn lên level, và cách so gem khác với so dòng trên đồ.</p>
+      <ul>
+        <li>Gem mở từ <strong>Lv 100</strong>.</li>
+        <li>Mỗi món có tối đa 5 ô, mở ở mức cường hoá +1, +130, +160, +190. <strong>Mùa quyết định bạn dùng được mấy ô</strong>: Season 1 dùng 1 ô, Season 2 dùng 2, Season 3 dùng 3, Season 4–6 dùng 4. Season 1–4 ghép được tới T12, Season 5–6 tới T13.</li>
+        <li>Gem dùng chung mọi mùa. Khi thay đồ, tháo gem từ đồ cũ lắp sang đồ mới.</li>
+      </ul>
 
       <hr />
 
       <h2 id="types">8 loại gem</h2>
-      <table className="data-table">
-        <thead><tr><th>Gem</th><th>Chỉ số</th><th>Dùng cho</th></tr></thead>
-        <tbody>
-          <tr><td><Tip>T10 Obsidian</Tip></td><td>ATK + DMG Boost</td><td>Mọi class, gem sát thương tốt nhất</td></tr>
-          <tr><td><Tip>T10 Amethyst</Tip></td><td>SPD + Crit Rate</td><td>Duelist, Sorcerer, build crit</td></tr>
-          <tr><td><Tip>T10 Ruby</Tip></td><td>ATK</td><td>Lấp chỗ trống cho DPS</td></tr>
-          <tr><td><Tip>T10 Citrine</Tip></td><td>SPD</td><td>Lấp chỗ trống, mọi class cần SPD</td></tr>
-          <tr><td><Tip>T10 Moonstone</Tip></td><td>DEF + DMG RES</td><td>Mọi class, gem sống sót tốt nhất</td></tr>
-          <tr><td><Tip>T10 Sapphire</Tip></td><td>DEF</td><td>Knight tank</td></tr>
-          <tr><td><Tip>T10 Beryl</Tip></td><td>HP</td><td>Knight tank, Sage healer</td></tr>
-          <tr><td><Tip>T10 Amber</Tip></td><td>HP + Healing Boost</td><td>Sage healer</td></tr>
-        </tbody>
-      </table>
-      <Alert type="blue" title="Gem 2 chỉ số luôn được ưu tiên">
-        <p>Obsidian, Amethyst, Moonstone và Amber cho <strong>2 chỉ số cùng lúc</strong>, nên ở cùng bậc chúng gần như luôn tốt hơn gem 1 chỉ số. Gem 1 chỉ số (Ruby, Citrine, Sapphire, Beryl) chủ yếu dùng để lấp những ô mà gem 2 chỉ số không lắp được.</p>
-      </Alert>
-
-      <hr />
-
-      <h2 id="slots">Gem nào lắp được vào ô nào</h2>
-      <p>Mỗi loại gem chỉ lắp được vào một số ô trang bị. Riêng <strong>Off-Hand nhận được mọi loại gem</strong>.</p>
       <div className="table-wrap">
         <table className="data-table">
-          <thead><tr><th>Gem</th><th>Main</th><th>Helmet</th><th>Armor</th><th>Boots</th><th>Off-Hand</th></tr></thead>
+          <thead><tr><th>Gem</th><th>Chỉ số</th><th className="num">T5</th><th className="num">T10</th>{SLOTS.map((s) => <th key={s} style={{ textAlign: 'center' }}>{s}</th>)}</tr></thead>
           <tbody>
-            <tr><td>Obsidian</td>{row(['Main', 'Off-Hand'])}</tr>
-            <tr><td>Amethyst</td>{row(['Main', 'Boots', 'Off-Hand'])}</tr>
-            <tr><td>Ruby</td>{row(['Main', 'Boots', 'Off-Hand'])}</tr>
-            <tr><td>Citrine</td>{row(['Armor', 'Boots', 'Off-Hand'])}</tr>
-            <tr><td>Moonstone</td>{row(['Helmet', 'Off-Hand'])}</tr>
-            <tr><td>Sapphire</td>{row(['Armor', 'Helmet', 'Off-Hand'])}</tr>
-            <tr><td>Beryl</td>{row(['Armor', 'Helmet', 'Off-Hand'])}</tr>
-            <tr><td>Amber</td>{row(['Armor', 'Boots', 'Off-Hand'])}</tr>
+            {GEMS.map(([name, stat, t5, t10, slots]) => (
+              <tr key={name}>
+                <td><Tip>{name}</Tip></td><td>{stat}</td><td className="num">{t5}</td><td className="num">{t10}</td>
+                {SLOTS.map((s) => <td key={s} style={{ textAlign: 'center' }} className={slots.includes(s) ? '' : 'muted'}>{slots.includes(s) ? '✓' : '–'}</td>)}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
-      <p>Từ bảng trên có thể rút ra vài điều:</p>
+      <p className="muted">Phần trăm đầu là % chỉ số gốc; phần sau của gem 2 chỉ số là % cộng thẳng (DMG Boost, Crit Rate…). Vũ khí phụ (Off-Hand) nhận mọi loại gem.</p>
+
+      <h3 id="single-or-dual">Gem 1 chỉ số hay 2 chỉ số</h3>
+      <p>Ở cùng bậc, gem 1 chỉ số cho nhiều hơn 5% chỉ số gốc (T10 Ruby 136.7% ATK gốc, T10 Obsidian 131.7% + 1% DMG Boost). Nghe thì gem 1 chỉ số lời, nhưng thực tế <strong>gem 2 chỉ số gần như luôn tốt hơn</strong>:</p>
       <ul>
-        <li><strong>Obsidian chỉ vào được Main và Off-Hand</strong>, và <strong>Moonstone chỉ vào được Helmet và Off-Hand</strong>. Đừng phí ô Off-Hand cho gem 1 chỉ số khi bạn còn thiếu hai loại này.</li>
-        <li><strong>Armor</strong> không nhận gem tấn công nào: DPS thường lắp Citrine (SPD) ở đây.</li>
-        <li><strong>Boots</strong> là chỗ tốt nhất cho Amethyst nếu bạn đã lắp Obsidian ở Main.</li>
+        <li>Chỉ số gốc chỉ là phần nhỏ trong tổng chỉ số khi đã có đồ. Một Templar top ở Lv 156 có 1.76 triệu ATK, trong khi ATK gốc theo level ở Lv 156 chỉ khoảng 36,000. Phần 5% chỉ số gốc chênh lệch chỉ đáng khoảng 0.1–0.3% tổng ATK.</li>
+        <li>Phần thứ hai của gem 2 chỉ số cộng thẳng: +1% DMG Boost là khoảng +0.6% sát thương, +2% Crit Rate là khoảng +1% sát thương, +1% DMG RES giảm thẳng sát thương nhận.</li>
+        <li>Gem 1 chỉ số chỉ đáng dùng ở ô mà gem 2 chỉ số phù hợp không lắp được, hoặc ở đầu game khi đồ còn yếu.</li>
       </ul>
 
-      <h3 id="layout">Gợi ý lắp theo vai trò</h3>
+      <h3 id="by-role">Gợi ý lắp theo vai trò</h3>
       <div className="table-wrap">
         <table className="data-table">
-          <thead><tr><th>Ô</th><th>DPS (Duelist, Sorcerer)</th><th>Tank (Knight)</th><th>Healer (Sage)</th></tr></thead>
+          <thead><tr><th>Ô</th><th>DPS (Duelist, Sorcerer, Sage Erosion)</th><th>Tank (Knight)</th><th>Healer (Sage)</th></tr></thead>
           <tbody>
-            <tr><td>Main</td><td>Obsidian</td><td>Obsidian</td><td>Obsidian</td></tr>
-            <tr><td>Helmet</td><td>Moonstone</td><td>Moonstone</td><td>Moonstone</td></tr>
-            <tr><td>Armor</td><td>Citrine</td><td>Sapphire hoặc Beryl</td><td>Amber</td></tr>
-            <tr><td>Boots</td><td>Amethyst</td><td>Citrine</td><td>Amber hoặc Citrine</td></tr>
+            <tr><td>Main</td><td>Obsidian</td><td>Amethyst (SPD để Taunt sớm) hoặc Obsidian</td><td>Obsidian hoặc Amethyst</td></tr>
             <tr><td>Off-Hand</td><td>Obsidian hoặc Amethyst</td><td>Moonstone</td><td>Amber</td></tr>
+            <tr><td>Helmet</td><td>Citrine</td><td>Beryl hoặc Sapphire</td><td>Amber</td></tr>
+            <tr><td>Armor</td><td>Moonstone (đỡ mỏng)</td><td>Moonstone</td><td>Beryl hoặc Moonstone</td></tr>
+            <tr><td>Boots</td><td>Amethyst</td><td>Citrine hoặc Amethyst</td><td>Amber</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Knight chơi lối glass cannon thì lắp như DPS (Ruby, Amethyst). Sage chơi Summoner hoặc Erosion thì dùng Obsidian và Ruby thay cho Amber. Chi tiết hơn có trong guide của từng class.</p>
+      <p>Mũ không nhận gem tấn công nào, nên DPS lắp Citrine (SPD) ở đó. Chi tiết theo build có trong bài từng class: <Link to="/guides/sword-x-staff-how-to-play-duelist">Duelist</Link>, <Link to="/guides/sword-x-staff-how-to-play-knight">Knight</Link>, <Link to="/guides/sword-x-staff-how-to-play-sorcerer">Sorcerer</Link>, <Link to="/guides/sword-x-staff-how-to-play-sage">Sage</Link>.</p>
 
       <hr />
 
-      <h2 id="merge">Ghép gem lên bậc cao</h2>
-      <p>Đây là phần nhiều người làm sai. Gem <strong>không ghép theo kiểu bậc này lên bậc kế tiếp</strong> suốt từ T1 tới T15. Thay vào đó:</p>
-      <ul>
-        <li><strong>T7, T8, T9 và T10 đều ghép thẳng từ T5.</strong></li>
-        <li><strong>T12, T13, T14 và T15 đều ghép thẳng từ T10.</strong></li>
-        <li>Các bước ghép có tỉ lệ: mỗi viên bỏ vào cộng thêm một phần trăm thành công. Bỏ đủ viên thì chắc chắn thành công.</li>
-      </ul>
+      <h2 id="combining">Ghép gem</h2>
+      <h3 id="t1-t5">T1 đến T5: Alchemy Pot, miễn phí, không bao giờ trượt</h3>
+      <p>3 T1 → T2, 3 T2 → T3, 2 T3 → T4, 2 T4 → T5. Một viên T5 tốn 36 viên T1.</p>
+
+      <h3 id="t6-up">T6 trở lên: Gem-Smith ở Cinder Ridge</h3>
+      <p>Mỗi lần ghép dùng <strong>1 viên bậc dưới cùng loại + 1 viên phụ</strong> (T5 cho tới T10, T10 từ T11 trở đi). <strong>Trượt chỉ mất viên phụ</strong>, viên chính được giữ.</p>
       <div className="table-wrap">
         <table className="data-table">
-          <thead><tr><th>Ghép ra</th><th>Nguyên liệu</th><th className="num">Tỉ lệ mỗi viên</th><th className="num">Tối thiểu</th><th className="num">Chắc chắn với</th></tr></thead>
-          <tbody>
-            <tr><td>T2</td><td>T1</td><td className="num">100%</td><td className="num">2</td><td className="num">2</td></tr>
-            <tr><td>T3</td><td>T2</td><td className="num">100%</td><td className="num">2</td><td className="num">2</td></tr>
-            <tr><td>T4</td><td>T3</td><td className="num">100%</td><td className="num">1</td><td className="num">1</td></tr>
-            <tr><td>T5</td><td>T4</td><td className="num">100%</td><td className="num">1</td><td className="num">1</td></tr>
-            <tr><td>T6</td><td>T5</td><td className="num">100%</td><td className="num">1</td><td className="num">1</td></tr>
-            <tr><td>T7</td><td><strong>T5</strong></td><td className="num">36%</td><td className="num">2</td><td className="num">3</td></tr>
-            <tr><td>T8</td><td><strong>T5</strong></td><td className="num">18%</td><td className="num">5</td><td className="num">6</td></tr>
-            <tr><td>T9</td><td><strong>T5</strong></td><td className="num">8%</td><td className="num">11</td><td className="num">13</td></tr>
-            <tr><td>T10</td><td><strong>T5</strong></td><td className="num">4%</td><td className="num">23</td><td className="num">25</td></tr>
-            <tr><td>T11</td><td>T10</td><td className="num">100%</td><td className="num">1</td><td className="num">1</td></tr>
-            <tr><td>T12</td><td><strong>T10</strong></td><td className="num">36%</td><td className="num">2</td><td className="num">3</td></tr>
-            <tr><td>T13</td><td><strong>T10</strong></td><td className="num">32%</td><td className="num">3</td><td className="num">4</td></tr>
-            <tr><td>T14</td><td><strong>T10</strong></td><td className="num">24%</td><td className="num">5</td><td className="num">5</td></tr>
-            <tr><td>T15</td><td><strong>T10</strong></td><td className="num">15%</td><td className="num">8</td><td className="num">8</td></tr>
-          </tbody>
+          <thead><tr><th>Ra</th><th>Công thức</th><th className="num">Tỉ lệ</th><th className="num">Chắc chắn sau số lần trượt</th></tr></thead>
+          <tbody>{COMBINE.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td className="num">{r[2]}</td><td className="num">{r[3]}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="muted">“Tối thiểu” là số viên ít nhất game cho phép bỏ vào. “Chắc chắn với” là số viên để tổng tỉ lệ đạt 100%. Bảng chỉ tính số gem tiêu hao; phí khác (nếu có) hiển thị trên màn hình ghép trong game.</p>
-
-      <Alert type="red" title="Đừng ghép T5 thành T6 nếu bạn đang nhắm T10">
-        <p>T6 không dùng để ghép tiếp được (T7 làm từ T5, không phải từ T6). Mỗi viên T5 bạn biến thành T6 là bớt đi một viên cho T10. Tương tự, <strong>T11 là ngõ cụt</strong> nếu bạn đang gom T10 để lên T12 trở lên.</p>
+      <Alert type="blue" title="Forge Energy">
+        <p>Mỗi lần trượt ở một bậc cộng 1 nấc Forge Energy cho bậc đó (dùng chung cho mọi loại gem). Đầy năng lượng thì lần ghép sau chắc chắn thành công, thành công thì năng lượng về 0. Vì năng lượng dùng chung, khi đang có năng lượng gần đầy ở một bậc, hãy ghép đúng loại gem bạn cần nhất.</p>
+        <p className="muted"><small>Game có một đoạn kịch bản riêng cho 3 lần đầu một tài khoản trượt khi năng lượng đầy (kèm gem đền bù), nên vài lần đầu có thể chưa chắc chắn như mô tả.</small></p>
       </Alert>
-
-      <h3 id="merge-cost">Quy đổi chi phí</h3>
+      <p>Số viên T5 cần trung bình để có một viên mỗi bậc (bắt đầu từ 1 viên T5, đã tính bảo đảm của Forge Energy):</p>
+      <div className="table-wrap">
+        <table className="data-table">
+          <thead><tr>{COST.map((c) => <th key={c[0]} className="num">{c[0]}</th>)}</tr></thead>
+          <tbody><tr>{COST.map((c) => <td key={c[0]} className="num">{c[1]} T5</td>)}</tr></tbody>
+        </table>
+      </div>
       <ul>
-        <li>1 viên T5 = 4 viên T1.</li>
-        <li>1 viên T10 chắc chắn = 25 viên T5 = <strong>100 viên T1</strong>.</li>
-        <li>1 viên T15 chắc chắn = 8 viên T10 = 200 viên T5 = <strong>800 viên T1</strong>.</li>
+        <li>T10 tốn khoảng <strong>31 viên T5</strong> (khoảng 1,130 viên T1). Mục tiêu hợp lý: T10 cho các ô quan trọng nhất trước (Obsidian ở vũ khí chính, Amethyst ở giày).</li>
+        <li>T11 tốn khoảng 63 T5, T12 khoảng 127 T5. Chỉ đẩy lên T11–T12 cho gem đáng nhất khi các ô khác đã có T10.</li>
+        <li>Ghép nhiều T5 trước rồi mới lên bậc cao: T5 không bao giờ trượt và là nguyên liệu cho mọi bậc từ T6 đến T10.</li>
       </ul>
-      <p>Nghĩa là từ T10 trở lên, mỗi bậc đắt hơn rất nhiều. Với đa số người chơi, mục tiêu hợp lý là <strong>T10 cho mọi ô trước</strong>, rồi mới dồn T10 dư lên T12 đến T15 cho gem quan trọng nhất (thường là Obsidian ở Main).</p>
-
-      <h3 id="gamble">Có nên ghép với số viên tối thiểu?</h3>
-      <p>Ví dụ T7: bỏ 2 viên T5 được 72% thành công, bỏ 3 viên thì chắc chắn. Nếu thất bại bị mất hết gem đã bỏ vào, thì tính trung bình ghép 2 viên vẫn tốn ít T5 hơn một chút (khoảng 2,8 viên cho mỗi lần thành công so với 3). T8, T9, T12, T13 cũng tương tự.</p>
-      <p>Tuy vậy, chênh lệch rất nhỏ mà rủi ro trắng tay thì lớn. Mình khuyên: <strong>T7 đến T9 có thể liều</strong> nếu bạn có nhiều T5, còn <strong>T10 trở lên luôn bỏ đủ để chắc chắn</strong>. Riêng T10 với số tối thiểu (23 viên, 92%) thì tính trung bình cũng không rẻ hơn bỏ đủ 25 viên, nên không có lý do để liều.</p>
 
       <hr />
 
       <h2 id="sources">Kiếm gem ở đâu</h2>
       <ul>
-        <li><strong>Mỏ gem trên bản đồ thế giới</strong> của từng kingdom. Nhớ đi khai thác đều đặn khi khám phá bản đồ.</li>
-        <li><strong>Astral Pact</strong>: cứ mỗi chu kỳ 8 mốc lại có một mốc <strong>+5% Gem Drop</strong>. Xem thêm bài Season, Primostar &amp; Astral Pact.</li>
-        <li>Phần thưởng sự kiện và gói nạp.</li>
+        <li><strong>Mỏ gem</strong> trên bản đồ các kingdom: T1 và T2, có giới hạn mỗi ngày. Nhớ khai thác đều.</li>
+        <li><strong>Split Mirage</strong> (mở ở Lv 116): mỗi ngày thưởng gem theo wave cao nhất bạn qua được.</li>
+        <li><strong>Random Gem Box</strong> T1–T5: Beryl, Citrine, Ruby, Sapphire mỗi loại 17.5%; Amber, Amethyst, Moonstone, Obsidian mỗi loại 7.5%. Gem 2 chỉ số hiếm hơn hẳn, nên đừng phí chúng ở ô chỉ cần gem 1 chỉ số.</li>
+        <li><strong>Dungeon, màn chơi, nhiệm vụ</strong>: chỉ số Gem Drop có tác dụng ở đây. <strong>Astral Pact</strong> cho +5% Gem Drop mỗi chu kỳ 8 mốc (xem <Link to="/guides/sword-x-staff-season-primostar">Season & Primostar</Link>).</li>
+        <li>Gói gem trong shop.</li>
       </ul>
-      <Alert title="Gem khi sang mùa mới">
-        <p>Khi sang mùa, gem của mùa cũ nên được <strong>tái chế thành <Tip>Rolla</Tip></strong> và thay bằng gem mùa mới. Vì vậy cuối mùa đừng dồn quá nhiều tài nguyên vào việc ghép gem bậc cao.</p>
-      </Alert>
 
+      <hr />
+
+      <p className="muted"><small>Nguồn số liệu: chỉ số từng bậc, ô lắp, số ô theo mùa, công thức ghép, tỉ lệ, Forge Energy và tỉ lệ hộp gem từ dữ liệu game trên Purrwikimania; ví dụ ATK lấy từ bảng xếp hạng Holy Radiance. Cập nhật 12/2026.</small></p>
     </>
   );
 }
