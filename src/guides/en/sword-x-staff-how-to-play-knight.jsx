@@ -73,20 +73,6 @@ export default function Page() {
                 <p>Horizon's own builds for each mode: dungeons, guild boss, map and tower, Tournament, Arena. Pick a mode below:</p>
                 <BuildSet groups={GUARDIAN} />
               </Tab>
-              <Tab label="Meta (top players)">
-                <Build techniques={['Valor Surge', 'Swirling Blade', 'Light Sword Array', 'Star Shattering Slash']} charms={['Block Awareness', 'Holy Aegis', 'Rebound', 'Soul Protection']} />
-                <p>The most common set among top Jade Tide Guardians; <Tip>Valor Surge</Tip> is in 10 of 14. Shields come from <Tip>Swirling Blade</Tip> and <Tip>Soul Protection</Tip> (50% HP into a shield before battle), counters from <Tip>Light Sword Array</Tip> and <Tip>Rebound</Tip>.</p>
-                <p>The rank 13 player's variant swaps <Tip>Holy Aegis</Tip> and <Tip>Rebound</Tip> for <Tip>Block Mastery</Tip> and <Tip>Reflective Armor</Tip> (reflects damage while shielded). <strong>Pet: <Tip>Aegiswing</Tip></strong> (10 of 14 use it).</p>
-              </Tab>
-              <Tab label="Team tank / PvP 4v4">
-                <Build techniques={['Valor Surge', 'Heart of Challenge', 'Lunarwater Threads', 'Hamper Strike']} charms={['Iron Will', 'Oath of Vigil', 'Block Awareness', 'Soul Protection']} />
-                <p>The community's standard 4v4 tank set, close to the rank 28 Guardian's (who takes <Tip>Holy Aegis</Tip> instead of <Tip>Block Awareness</Tip>). <Tip>Heart of Challenge</Tip> taunts before battle, <Tip>Hamper Strike</Tip> re-taunts a group from range, <Tip>Iron Will</Tip> cuts damage from taunted enemies and <Tip>Oath of Vigil</Tip> covers your DPS and healer.</p>
-                <p>If you need to outspeed the enemy tank, add <Tip>Feline Dance</Tip>. If the enemy has no dispel, <Tip>Luminous Shield</Tip> can replace <Tip>Valor Surge</Tip>.</p>
-              </Tab>
-              <Tab label="Water AoE">
-                <Build techniques={['Lunarwater Threads', 'Seismic Tide', 'Raging Maelstrom', 'Swirling Blade']} charms={['Frigid Glint', 'Frigid Aura', 'Pursuit of Victory', 'Defensive Assault']} />
-                <p>For crowded stages and Chaos Invasion. <Tip>Lunarwater Threads</Tip> pulls every enemy within 5 grids, then <Tip>Seismic Tide</Tip> and <Tip>Raging Maelstrom</Tip> hit the pack. <Tip>Frigid Glint</Tip> inflicts Cold on every Water hit, so <Tip>Pursuit of Victory</Tip> (more damage to debuffed enemies) is always on. <Tip>Defensive Assault</Tip> adds ATK while the <Tip>Swirling Blade</Tip> shield is up.</p>
-              </Tab>
             </Tabs>
           </Tab>
 

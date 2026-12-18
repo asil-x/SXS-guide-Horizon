@@ -83,28 +83,6 @@ export default function Page() {
                 <p>The multi-hit style with <Tip>Eclipse Slash</Tip>, <Tip>Sunset Sword</Tip> and <Tip>Blade of Judgment</Tip>, built by Horizon for each mode:</p>
                 <BuildSet groups={CONQUEROR_PHYS} />
               </Tab>
-              <Tab label="Meta (top players)">
-                <Build techniques={['Flickering Blade', 'Blade Storm', 'Flash Fire', 'Darkness Descends']} charms={['Piercing Assault', 'Tactical Adaptation', 'Indomitable Will', 'Insightful Eye']} />
-                <p>4 players in the Jade Tide top 100 run exactly this, and almost every top Conqueror has <Tip>Flickering Blade</Tip>, <Tip>Blade Storm</Tip>, <Tip>Piercing Assault</Tip>, <Tip>Tactical Adaptation</Tip> and <Tip>Indomitable Will</Tip>.</p>
-                <p><Tip>Flickering Blade</Tip> has a 60% chance to recast (up to 2 more times a turn) if the target survives. <Tip>Flash Fire</Tip> has zero initial cooldown and leaps onto a target 2 grids away. Once your Crit Rate is high enough, swap <Tip>Insightful Eye</Tip> for <Tip>Crit Mastery</Tip>.</p>
-                <p><strong>Pet: <Tip>Nyxarchon</Tip></strong> (19 of 21 top Conquerors use it).</p>
-              </Tab>
-              <Tab label="Dark">
-                <Build techniques={['Flash Fire', 'Doom Blade', 'Soul Piercer', 'Flickering Blade']} charms={['Piercing Assault', 'Tactical Adaptation', 'Crit Mastery', 'Soul Splash']} />
-                <p>A variant with <Tip>Doom Blade</Tip> (armor break) and <Tip>Soul Piercer</Tip> (10% Lifesteal). Top players on this set take <Tip>Crit Mastery</Tip> and <Tip>Soul Splash</Tip> instead of a life-saver: more damage, no second life. If you die a lot, put <Tip>Indomitable Will</Tip> back in place of <Tip>Soul Splash</Tip>.</p>
-              </Tab>
-              <Tab label="Physical (Blade of Judgment)">
-                <Build techniques={['Blade Storm', 'Flickering Blade', 'Eclipse Slash', 'Sunset Sword']} charms={['Blade of Judgment', 'Piercing Assault', 'Blade Siphon', 'Indomitable Will']} />
-                <p>For players who want to keep the multi-hit Berserker style. Top players on it have swapped <Tip>Whirlwind Slash</Tip> for <Tip>Flickering Blade</Tip>.</p>
-              </Tab>
-              <Tab label="Boss">
-                <Build techniques={['Flame Aura', 'Doom Blade', 'Flickering Blade', 'Darkness Descends']} charms={['Crit Mastery', 'Blazing Clash', 'Tactical Adaptation', 'Piercing Assault']} />
-                <p>Against a lone boss <Tip>Tactical Adaptation</Tip> is almost always on. <Tip>Flame Aura</Tip> gives you one more buff, which means <Tip>Piercing Assault</Tip> ignores another 10% DEF.</p>
-              </Tab>
-              <Tab label="PvP Arena">
-                <Build techniques={['Gale Dance', 'Flash Fire', 'Flickering Blade', 'Blade Storm']} charms={['Piercing Assault', 'Tactical Adaptation', 'Crit Mastery', 'Indomitable Will']} />
-                <p>The set of the rank 15 Conqueror on Jade Tide. <Tip>Gale Dance</Tip> is cast before battle and raises SPD and Movement so you act first. If your SPD already beats the opponent, swap it for <Tip>Darkness Descends</Tip> to strip a buff.</p>
-              </Tab>
             </Tabs>
           </Tab>
 

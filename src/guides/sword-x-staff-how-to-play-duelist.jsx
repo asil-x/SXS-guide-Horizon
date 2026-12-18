@@ -93,28 +93,6 @@ export default function Page() {
                 <p>Lối nhiều hit với <Tip>Eclipse Slash</Tip>, <Tip>Sunset Sword</Tip> và <Tip>Blade of Judgment</Tip>, Horizon tự build cho từng chế độ:</p>
                 <BuildSet groups={CONQUEROR_PHYS} />
               </Tab>
-              <Tab label="Meta (top server)">
-                <Build techniques={['Flickering Blade', 'Blade Storm', 'Flash Fire', 'Darkness Descends']} charms={['Piercing Assault', 'Tactical Adaptation', 'Indomitable Will', 'Insightful Eye']} />
-                <p>4 người trong top 100 Jade Tide dùng y hệt bộ này, và gần như mọi Conqueror top đều có <Tip>Flickering Blade</Tip>, <Tip>Blade Storm</Tip>, <Tip>Piercing Assault</Tip>, <Tip>Tactical Adaptation</Tip>, <Tip>Indomitable Will</Tip>.</p>
-                <p><Tip>Flickering Blade</Tip> có 60% tự dùng lại (tối đa 2 lần mỗi lượt) nếu mục tiêu chưa chết. <Tip>Flash Fire</Tip> không có hồi chiêu đầu trận, nhảy vào mục tiêu cách 2 ô. Khi Crit Rate đã đủ, đổi <Tip>Insightful Eye</Tip> sang <Tip>Crit Mastery</Tip>.</p>
-                <p><strong>Pet: <Tip>Nyxarchon</Tip></strong> (19/21 Conqueror top dùng).</p>
-              </Tab>
-              <Tab label="Bóng tối">
-                <Build techniques={['Flash Fire', 'Doom Blade', 'Soul Piercer', 'Flickering Blade']} charms={['Piercing Assault', 'Tactical Adaptation', 'Crit Mastery', 'Soul Splash']} />
-                <p>Biến thể có <Tip>Doom Blade</Tip> (phá giáp) và <Tip>Soul Piercer</Tip> (hút máu 10%). Người chơi top dùng bộ này lấy <Tip>Crit Mastery</Tip> và <Tip>Soul Splash</Tip> thay cho charm cứu mạng: sát thương cao hơn nhưng không có mạng thứ hai. Nếu hay chết, đổi <Tip>Soul Splash</Tip> lại thành <Tip>Indomitable Will</Tip>.</p>
-              </Tab>
-              <Tab label="Vật lý (Blade of Judgment)">
-                <Build techniques={['Blade Storm', 'Flickering Blade', 'Eclipse Slash', 'Sunset Sword']} charms={['Blade of Judgment', 'Piercing Assault', 'Blade Siphon', 'Indomitable Will']} />
-                <p>Cho ai vẫn muốn giữ lối nhiều hit của Berserker. Người chơi top dùng lối này đã thay <Tip>Whirlwind Slash</Tip> bằng <Tip>Flickering Blade</Tip>.</p>
-              </Tab>
-              <Tab label="Boss">
-                <Build techniques={['Flame Aura', 'Doom Blade', 'Flickering Blade', 'Darkness Descends']} charms={['Crit Mastery', 'Blazing Clash', 'Tactical Adaptation', 'Piercing Assault']} />
-                <p>Đánh boss đơn lẻ, <Tip>Tactical Adaptation</Tip> gần như luôn bật. <Tip>Flame Aura</Tip> cho bạn thêm một buff, nghĩa là <Tip>Piercing Assault</Tip> bỏ qua thêm 10% DEF.</p>
-              </Tab>
-              <Tab label="PvP Arena">
-                <Build techniques={['Gale Dance', 'Flash Fire', 'Flickering Blade', 'Blade Storm']} charms={['Piercing Assault', 'Tactical Adaptation', 'Crit Mastery', 'Indomitable Will']} />
-                <p>Bộ của Conqueror hạng 15 Jade Tide. <Tip>Gale Dance</Tip> thi triển trước trận, tăng SPD và tầm di chuyển để bạn ra đòn trước. Nếu SPD đã hơn đối thủ, đổi nó sang <Tip>Darkness Descends</Tip> để xoá buff.</p>
-              </Tab>
             </Tabs>
           </Tab>
 

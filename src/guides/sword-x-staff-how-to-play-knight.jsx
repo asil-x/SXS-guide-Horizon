@@ -83,20 +83,6 @@ export default function Page() {
                 <p>Bộ Horizon tự build cho từng chế độ: phó bản, boss guild, map và tháp, Tournament, Arena. Chọn chế độ bên dưới:</p>
                 <BuildSet groups={GUARDIAN} />
               </Tab>
-              <Tab label="Meta (top server)">
-                <Build techniques={['Valor Surge', 'Swirling Blade', 'Light Sword Array', 'Star Shattering Slash']} charms={['Block Awareness', 'Holy Aegis', 'Rebound', 'Soul Protection']} />
-                <p>Bộ phổ biến nhất của Guardian top Jade Tide; <Tip>Valor Surge</Tip> có ở 10/14 người. Khiên từ <Tip>Swirling Blade</Tip> và <Tip>Soul Protection</Tip> (50% HP thành khiên trước trận), phản đòn từ <Tip>Light Sword Array</Tip> và <Tip>Rebound</Tip>.</p>
-                <p>Biến thể của người chơi hạng 13: thay <Tip>Holy Aegis</Tip> và <Tip>Rebound</Tip> bằng <Tip>Block Mastery</Tip> và <Tip>Reflective Armor</Tip> (phản sát thương khi có khiên). <strong>Pet: <Tip>Aegiswing</Tip></strong> (10/14 người dùng).</p>
-              </Tab>
-              <Tab label="Tank đội / PvP 4v4">
-                <Build techniques={['Valor Surge', 'Heart of Challenge', 'Lunarwater Threads', 'Hamper Strike']} charms={['Iron Will', 'Oath of Vigil', 'Block Awareness', 'Soul Protection']} />
-                <p>Bộ tank 4v4 chuẩn của cộng đồng, gần giống bộ của Guardian hạng 28 (người này dùng <Tip>Holy Aegis</Tip> thay <Tip>Block Awareness</Tip>). <Tip>Heart of Challenge</Tip> Taunt trước trận, <Tip>Hamper Strike</Tip> Taunt lại cả cụm từ xa, <Tip>Iron Will</Tip> giảm sát thương từ những kẻ đang bị Taunt, <Tip>Oath of Vigil</Tip> che cho DPS và healer.</p>
-                <p>Nếu cần nhanh hơn tank đối thủ, thêm <Tip>Feline Dance</Tip>. Nếu đối thủ không có giải buff, <Tip>Luminous Shield</Tip> thay được <Tip>Valor Surge</Tip>.</p>
-              </Tab>
-              <Tab label="Nước diện rộng">
-                <Build techniques={['Lunarwater Threads', 'Seismic Tide', 'Raging Maelstrom', 'Swirling Blade']} charms={['Frigid Glint', 'Frigid Aura', 'Pursuit of Victory', 'Defensive Assault']} />
-                <p>Cho màn đông quái và Chaos Invasion. <Tip>Lunarwater Threads</Tip> kéo mọi địch trong 5 ô về, <Tip>Seismic Tide</Tip> và <Tip>Raging Maelstrom</Tip> đánh cả cụm. <Tip>Frigid Glint</Tip> gây Cold mỗi lần đánh Nước, nên <Tip>Pursuit of Victory</Tip> (tăng sát thương lên địch có debuff) luôn bật. <Tip>Defensive Assault</Tip> tăng ATK khi có khiên từ <Tip>Swirling Blade</Tip>.</p>
-              </Tab>
             </Tabs>
           </Tab>
 
