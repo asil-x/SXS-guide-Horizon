@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { DESTROYER } from '../../components/guide/horizonBuilds.js';
 
 export default function Page() {
   return (
@@ -70,26 +71,9 @@ export default function Page() {
           <Tab label="Destroyer" icon="skills/classes/destroyer.png">
             <p>Destroyer (Season 2) has <Tip>Formation Breaker</Tip>, <Tip>Thunder of Judgment</Tip> (3 Light hits on one target, the strongest at this tier) and <Tip>Wind Blade Spiral</Tip> (Wind AoE with Laceration). This is the tier where the meta moves from four elements to <strong>Light as the main element</strong>, exactly as the Affinity rules above predict.</p>
             <Tabs>
-              <Tab label="Meta (top players)">
-                <Build techniques={['Formation Breaker', 'Divine Wrath', 'Thunder of Judgment', "Wind's Delight"]} charms={['Rapid Cast', 'Radiant Sear', 'Mana Surge', 'Incarnation of Light']} />
-                <p>The most common set among top Jade Tide Destroyers: <Tip>Formation Breaker</Tip> in 19 of 27, <Tip>Rapid Cast</Tip> in 25 of 27. The two Light spells carry the damage, and <Tip>Incarnation of Light</Tip> boosts Light damage in place of <Tip>Elemental Harmony</Tip>.</p>
-                <p>Variants: <Tip>Lightning Mystery</Tip> instead of <Tip>Mana Surge</Tip>, or <Tip>Starlight Burst</Tip> instead of <Tip>Wind's Delight</Tip> to go all-in on Light. <strong>Pet: <Tip>Nyxarchon</Tip></strong> (22 of 27 use it).</p>
-              </Tab>
-              <Tab label="Wind (clearing)">
-                <Build techniques={['Tempest Sphere', 'Wind Blade Spiral', "Wind's Delight", 'Howling Hurricane']} charms={['Cyclone Lament', 'Repelling Wind', "Wind's Shadow", 'Unstable Aura']} />
-                <p>The Wind style revolves around Laceration: a lacerated enemy takes damage whenever it moves or is pushed. <Tip>Cyclone Lament</Tip> boosts Wind and spreads Laceration, while <Tip>Unstable Aura</Tip> and <Tip>Howling Hurricane</Tip> push and knock airborne to trigger it. Drop <Tip>Repelling Wind</Tip> if the boss is immune to knockback.</p>
-              </Tab>
-              <Tab label="Fire burn">
-                <Build techniques={['Fireball', 'Fiery Star Trail', 'Meteoric Flames', 'Blazing Fire Ring']} charms={['Explosive Spirit', 'Fiery Burst', 'Raging Wildfire', 'Fiery Rejuvenation']} />
-                <p>All Fire, for long fights and crowded stages. <Tip>Explosive Spirit</Tip> stacks Crit Rate with every Fire spell, and <Tip>Fiery Burst</Tip> adds Fire AoE on every crit. Needs high Crit Rate.</p>
-              </Tab>
-              <Tab label="PvP Arena (Wind)">
-                <Build techniques={['Formation Breaker', 'Wind Blade Spiral', 'Howling Hurricane', "Wind's Delight"]} charms={['Rapid Cast', 'Radiant Sear', 'Cyclone Lament', 'Overload Protection']} />
-                <p>The highest-voted PvP loadout of any class (11 votes). Three multi-hit Wind spells keep Laceration up, and <Tip>Overload Protection</Tip> shields you whenever you lose more than 15% HP in one turn.</p>
-              </Tab>
-              <Tab label="PvP 4v4">
-                <Build techniques={['Formation Breaker', 'Wind Blade Spiral', 'Howling Hurricane', "Wind's Delight"]} charms={['Rapid Cast', 'Cyclone Lament', "Wind's Shadow", 'Unstable Aura']} />
-                <p>Close to the rank 3 Destroyer's set on Jade Tide. Every knockback triggers Laceration, and <Tip>Wind's Shadow</Tip> can delay the enemy's turn.</p>
+              <Tab label="Horizon build">
+                <p>Horizon's own builds for each mode. Pick a mode below:</p>
+                <BuildSet groups={DESTROYER} />
               </Tab>
             </Tabs>
           </Tab>

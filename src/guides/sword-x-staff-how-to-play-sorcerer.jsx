@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { DESTROYER } from '../components/guide/horizonBuilds.js';
 
 export const meta = {
   title: 'Hướng dẫn chơi Sorcerer',
@@ -80,26 +81,9 @@ export default function Page() {
           <Tab label="Destroyer" icon="skills/classes/destroyer.png">
             <p>Destroyer (Season 2) có <Tip>Formation Breaker</Tip>, <Tip>Thunder of Judgment</Tip> (3 hit Ánh sáng đơn mục tiêu, mạnh nhất tier) và <Tip>Wind Blade Spiral</Tip> (Gió vùng, gây Laceration). Đây là tier mà meta chuyển từ 4 hệ sang <strong>Ánh sáng làm chủ lực</strong>, đúng với cơ chế Affinity ở trên.</p>
             <Tabs>
-              <Tab label="Meta (top server)">
-                <Build techniques={['Formation Breaker', 'Divine Wrath', 'Thunder of Judgment', "Wind's Delight"]} charms={['Rapid Cast', 'Radiant Sear', 'Mana Surge', 'Incarnation of Light']} />
-                <p>Bộ phổ biến nhất của Destroyer top Jade Tide: <Tip>Formation Breaker</Tip> có ở 19/27 người, <Tip>Rapid Cast</Tip> ở 25/27. Hai phép Ánh sáng là nguồn sát thương chính, <Tip>Incarnation of Light</Tip> tăng sát thương Ánh sáng thay cho <Tip>Elemental Harmony</Tip>.</p>
-                <p>Biến thể: <Tip>Lightning Mystery</Tip> thay <Tip>Mana Surge</Tip>, hoặc <Tip>Starlight Burst</Tip> thay <Tip>Wind's Delight</Tip> để dồn hẳn vào Ánh sáng. <strong>Pet: <Tip>Nyxarchon</Tip></strong> (22/27 người dùng).</p>
-              </Tab>
-              <Tab label="Gió (đi màn)">
-                <Build techniques={['Tempest Sphere', 'Wind Blade Spiral', "Wind's Delight", 'Howling Hurricane']} charms={['Cyclone Lament', 'Repelling Wind', "Wind's Shadow", 'Unstable Aura']} />
-                <p>Lối Gió xoay quanh Laceration: kẻ địch bị Laceration ăn sát thương mỗi khi di chuyển hoặc bị đẩy. <Tip>Cyclone Lament</Tip> tăng sát thương Gió và rải Laceration, <Tip>Unstable Aura</Tip> và <Tip>Howling Hurricane</Tip> đẩy và hất tung để kích hoạt nó. Bỏ <Tip>Repelling Wind</Tip> nếu boss miễn đẩy.</p>
-              </Tab>
-              <Tab label="Lửa đốt">
-                <Build techniques={['Fireball', 'Fiery Star Trail', 'Meteoric Flames', 'Blazing Fire Ring']} charms={['Explosive Spirit', 'Fiery Burst', 'Raging Wildfire', 'Fiery Rejuvenation']} />
-                <p>Toàn phép Lửa cho trận dài và màn đông quái. <Tip>Explosive Spirit</Tip> tăng Crit Rate theo mỗi phép Lửa, <Tip>Fiery Burst</Tip> nổ thêm Lửa vùng mỗi lần crit. Cần Crit Rate cao.</p>
-              </Tab>
-              <Tab label="PvP Arena (Gió)">
-                <Build techniques={['Formation Breaker', 'Wind Blade Spiral', 'Howling Hurricane', "Wind's Delight"]} charms={['Rapid Cast', 'Radiant Sear', 'Cyclone Lament', 'Overload Protection']} />
-                <p>Loadout PvP được bình chọn cao nhất trong mọi class (11 phiếu). Ba phép Gió nhiều hit rải Laceration liên tục, <Tip>Overload Protection</Tip> cho khiên mỗi khi mất hơn 15% HP trong một lượt.</p>
-              </Tab>
-              <Tab label="PvP 4v4">
-                <Build techniques={['Formation Breaker', 'Wind Blade Spiral', 'Howling Hurricane', "Wind's Delight"]} charms={['Rapid Cast', 'Cyclone Lament', "Wind's Shadow", 'Unstable Aura']} />
-                <p>Gần giống bộ của Destroyer hạng 3 Jade Tide. Mỗi lần kẻ địch bị đẩy là một lần ăn Laceration, <Tip>Wind's Shadow</Tip> còn có thể làm chậm lượt của chúng.</p>
+              <Tab label="Horizon build">
+                <p>Bộ Horizon tự build cho từng chế độ. Chọn chế độ bên dưới:</p>
+                <BuildSet groups={DESTROYER} />
               </Tab>
             </Tabs>
           </Tab>
