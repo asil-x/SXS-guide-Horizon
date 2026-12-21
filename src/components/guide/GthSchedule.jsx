@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { GTH_EXP, GTH_ITEMS, GTH_LEVELS, GTH_PRICE, GTH_WEEKLY, GTH_WEEKS } from '../../lib/gth.js';
 import { asset, onImgError } from '../../lib/img.js';
-import { useT } from '../../i18n/index.jsx';
+import { useLang } from '../../i18n/index.jsx';
 
 const fmt = (n) => Number(n).toLocaleString('en-US');
 const short = (n) => {
@@ -21,8 +21,8 @@ const REC_KEYS = REC.map((gi, li) => key(li, gi));
 const TO_REWARD = GTH_PRICE.reduce((a, b) => a + b, 0);
 const ALL = GTH_PRICE.reduce((a, p, li) => a + p * GTH_LEVELS[li].length, 0);
 
-// Giống mặc định của planner: tuần Special Relic thì lấy, còn lại skip.
-const recommend = (wk) => (wk.kind === 'special-relic' ? 'reward' : 'skip');
+// Khuyến nghị của Horizon (wk.rec) nếu có; mặc định: tuần Special Relic thì lấy, còn lại skip.
+const recommend = (wk) => wk.rec || (wk.kind === 'special-relic' ? 'reward' : 'skip');
 
 /** Mọi món của một tuần, theo level. */
 function listings(wk) {
@@ -75,7 +75,7 @@ function Num({ label, value, onChange }) {
 
 /** Lịch Grand Treasure Hunt: chọn tuần đang chạy, năng lượng đang có, xem tuần nào nên lấy hay skip và nên mua món nào. */
 export function GthSchedule() {
-  const t = useT();
+  const { t, lang } = useLang();
   const [held, setHeld] = useState(0);
   const [weekly, setWeekly] = useState(GTH_WEEKLY);
   const [from, setFrom] = useState(0);
@@ -147,6 +147,7 @@ export function GthSchedule() {
                 </div>
                 <div className='gth-name'>{it.name}{wk.n ? ' x' + fmt(wk.n) : ''}</div>
                 <div className='gth-kind'>{t('gth.kind.' + wk.kind)}</div>
+                {wk.note && <div className='gth-note-wk'>{wk.note[lang] || wk.note.en}</div>}
                 {wk.opts && (
                   <div className='gth-opts'>
                     <span>{t('gth.choose')}</span>

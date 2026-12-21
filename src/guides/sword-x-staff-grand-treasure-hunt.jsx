@@ -48,8 +48,8 @@ export default function Page() {
       <h2 id="what-to-buy">Nên mua gì</h2>
       <p>Phần thưởng nổi bật ở Level 5 đổi mỗi tuần, gồm 3 loại:</p>
       <ul>
-        <li><strong>Special Relic</strong>: cổ vật tiện ích như <Tip>Lucky Statue</Tip> hay <Tip>Primal Gem</Tip>. Từ Season 3 là rương chọn 1 cổ vật, và cứ 2 tuần lại có 1 tuần như vậy. <strong>Nên lấy</strong>, vì mấy cổ vật này giúp farm hằng ngày dễ hơn hẳn. Mình 100% khuyên lấy <Tip>Lucky Statue</Tip>.</li>
-        <li><strong>Rương Cổ vật Mythic</strong>: chọn 1 cổ vật Mythic thuộc bộ của kingdom trong season. <strong>Nên skip</strong>, trừ khi bạn đang thiếu đúng món đó.</li>
+        <li><strong>Special Relic</strong>: cổ vật tiện ích. Từ Season 3 là rương chọn 1 cổ vật. <strong>Nên lấy mọi tuần <Tip>Lucky Statue</Tip></strong> (lên 3 sao: 22% nhân đôi phần thưởng rương trong dungeon, 26.4% khi cộng hưởng). Tuần <Tip>Primal Gem</Tip> thì <strong>skip</strong>; riêng tuần đầu Season 3 lấy <Tip>Philosopher's Stone</Tip> (+10% sản lượng Home Stone), và lấy <Tip>Golden Divine Tree</Tip> (+10% Home Wood) một lần.</li>
+        <li><strong>Rương Cổ vật Mythic</strong>: chọn 1 cổ vật Mythic của kingdom trong season. <strong>Nên lấy</strong> từ Season 2: mỗi rương cho thêm khoảng 5% Block Rate, 5% Accuracy, cùng Crit Rate hoặc 7.5% Crit DMG.</li>
         <li><strong>Rương mảnh skill x180</strong>: mảnh skill của class tier mới. <strong>Nên skip</strong>, trừ khi bạn dư năng lượng và cần skill của tier đó.</li>
       </ul>
       <p>Ở Level 1 đến 4, mỗi level chỉ cần mua 1 món để mở level kế tiếp. Các món nên mua (đánh dấu ★ trong lịch):</p>

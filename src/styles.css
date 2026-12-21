@@ -1287,3 +1287,4 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .bs-name { min-width: 92px; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .bs-group .tab-list { margin: 0; }
 .bs-group .tab-list button { padding: .3rem .75rem; font-size: .85rem; }
+.gth-note-wk { margin-top: .2rem; color: var(--gold2); font-size: .82rem; }

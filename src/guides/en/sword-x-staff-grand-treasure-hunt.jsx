@@ -38,8 +38,8 @@ export default function Page() {
       <h2 id="what-to-buy">What to buy</h2>
       <p>The Level 5 featured reward changes every week and comes in 3 kinds:</p>
       <ul>
-        <li><strong>Special Relic</strong>: utility relics such as <Tip>Lucky Statue</Tip> or <Tip>Primal Gem</Tip>. From Season 3 it is a chest where you choose 1 relic, and it shows up every other week. <strong>Take it</strong>, these relics make daily farming much easier. I 100% recommend getting the <Tip>Lucky Statue</Tip>.</li>
-        <li><strong>Mythic Relic Chest</strong>: choose 1 Mythic relic from the set of that season's kingdom. <strong>Skip</strong> unless you are missing exactly that piece.</li>
+        <li><strong>Special Relic</strong>: utility relics. From Season 3 it is a chest where you choose 1 relic. <strong>Take every <Tip>Lucky Statue</Tip> week</strong> (at 3 stars: 22% chance to double chest rewards in dungeons, 26.4% with resonance). <strong>Skip</strong> the <Tip>Primal Gem</Tip> weeks; the exception is the first week of Season 3, where you take <Tip>Philosopher's Stone</Tip> (+10% Home Stone yield), and take <Tip>Golden Divine Tree</Tip> (+10% Home Wood) once.</li>
+        <li><strong>Mythic Relic Chest</strong>: choose 1 Mythic relic from that season's kingdom. <strong>Take it</strong> from Season 2: each chest adds about 5% Block Rate, 5% Accuracy, plus Crit Rate or 7.5% Crit DMG.</li>
         <li><strong>Skill Shard Chest x180</strong>: skill shards for the newest class tier. <strong>Skip</strong> unless you have spare energy and need that tier's skills.</li>
       </ul>
       <p>In Levels 1 to 4 you only need 1 item per level to open the next. The recommended items (marked ★ in the schedule):</p>
