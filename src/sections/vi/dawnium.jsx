@@ -1,15 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Tip } from '../components/guide';
-
-export const meta = {
-  title: 'Tiêu Dawnium vào đâu cho đáng',
-  desc: 'Dawnium mua ba loại thứ với độ bền khác nhau. Giá công cụ Realm, Rolla, quyên góp Guild, thương nhân và thứ tự tiêu mỗi ngày.',
-  order: 6,
-  category: 'guide',
-  cover: 'guides/where-to-spend-dawnium.webp',
-  icon: 'tooltips/Money_2.png',
-  topic: 'economy',
-};
+import { Alert, Tip } from '../../components/guide';
 
 const LADDER = [
   ['1–2', '60', '12'],
@@ -121,7 +111,7 @@ export default function Page() {
 
       <h2 id="dungeon">Dungeon và trang bị</h2>
       <ul>
-        <li><strong>Lượt dungeon thêm:</strong> 2 lượt mỗi ngày, giá 100 và 150. Chi tiết ở <Link to="/guides/sword-x-staff-daily-dungeon">bài Daily Dungeon</Link>.</li>
+        <li><strong>Lượt dungeon thêm:</strong> 2 lượt mỗi ngày, giá 100 và 150. Chi tiết ở <Link to="/guides/sword-x-staff-resources?tab=dungeon">tab Daily Dungeon</Link>.</li>
         <li><strong>Trading House:</strong> một mảnh Mythic có giá 10–300 Dawnium, mảnh Divine 10–500 (bộ Divine cuối của mỗi vương quốc tới 1,500). 100 mảnh đổi 1 món tuỳ chọn. Bạn cũng có thể bán mảnh dungeon của mình ở đây để lấy Dawnium.</li>
       </ul>
       <p>Đồ Legendary rơi ra lấy Season Level theo Season Character Level của bạn hôm nó rơi (khoảng 2 Season Level cho mỗi cấp của bạn). Đồ Mythic và Divine của dungeon có Season Level cố định theo dungeon. Nên khi bạn lên cấp, đồ Legendary dần đuổi kịp chỉ số chính của đồ dungeon cũ, chỉ còn thua ở chất lượng (Legendary +42%, Mythic +62%, Divine +80% chỉ số).</p>
@@ -148,7 +138,7 @@ export default function Page() {
         </tbody>
       </table>
       <p>Shop guild bán <Tip>Bond Trinket</Tip> giá 800 Guild Token (giới hạn mỗi tuần). Lần 2 và 3 cho 600 token với 70 Dawnium, rẻ hơn nhiều so với mua Bond Trinket thẳng (160). Lần 5 thì 200 Dawnium chỉ được 300 token, chỉ đáng khi guild cần tài nguyên.</p>
-      <p>Shop guild còn bán con giống cho trang trại guild (<Tip>Stone Sheep</Tip>, <Tip>Steely Chicken</Tip>, <Tip>Resilient Sprout</Tip> và bản cao hơn). Thu hoạch ra <Tip>Basic Treats</Tip> và nguyên liệu Aptitude cho Fantomon, nên chọn loại hợp với cây Aptitude bạn đang thiếu (xem <Link to="/guides/sword-x-staff-fantomon-guide">bài Fantomon</Link>).</p>
+      <p>Shop guild còn bán con giống cho trang trại guild (<Tip>Stone Sheep</Tip>, <Tip>Steely Chicken</Tip>, <Tip>Resilient Sprout</Tip> và bản cao hơn). Thu hoạch ra <Tip>Basic Treats</Tip> và nguyên liệu Aptitude cho Fantomon, nên chọn loại hợp với cây Aptitude bạn đang thiếu (xem <Link to="/guides/sword-x-staff-resources?tab=fantomon">tab Fantomon</Link>).</p>
 
       <hr />
 

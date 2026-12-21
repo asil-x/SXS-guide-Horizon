@@ -1,16 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Tip } from '../components/guide';
-
-export const meta = {
-  title: 'Gem: loại nào, lắp ở đâu, ghép thế nào',
-  desc: '8 loại gem tính theo chỉ số gốc, ô lắp, số ô theo mùa, cách ghép T6 trở lên với Forge Energy, nguồn gem.',
-  order: 4,
-  short: 'Gem',
-  category: 'guide',
-  cover: 'tooltips/item_529.png',
-  icon: 'tooltips/item_529.png',
-  topic: 'gear',
-};
+import { Alert, Tip } from '../../components/guide';
 
 const SLOTS = ['Main', 'Off-Hand', 'Helmet', 'Armor', 'Boots'];
 const GEMS = [

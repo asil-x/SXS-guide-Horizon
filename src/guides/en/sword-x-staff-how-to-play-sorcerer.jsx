@@ -227,7 +227,7 @@ export default function Page() {
           <li><strong>Boots:</strong> <Tip>T10 Amethyst</Tip> (SPD + 2% Crit Rate at T10, which never decays with rank).</li>
           <li><strong>Armor:</strong> <Tip>T10 Moonstone</Tip> (DEF + DMG RES) to be less fragile. A dead Sorcerer deals no damage, so a little DMG RES is well worth it.</li>
         </ul>
-        <p>Combining details are in the <Link to="/guides/sword-x-staff-gems">Gems</Link> guide.</p>
+        <p>Combining details are in the <Link to="/guides/sword-x-staff-resources?tab=gems">Gems</Link> guide.</p>
       </Part>
       <Part id="fantomons" title="Fantomon" desc="Pets worth using" icon="pets/nyxarchon.png">
         <ul>

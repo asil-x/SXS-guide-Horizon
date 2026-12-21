@@ -147,7 +147,7 @@ export default function Page() {
         <tbody>{PACT.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td className="num">{r[2]}</td></tr>)}</tbody>
       </table>
       <ul>
-        <li>Hai chỉ số dungeon đáng giá nhất: 2× Rating Reward +50% ở mốc 200, tối đa +70% ở mốc 278; Ascension +75% ở mốc 200, tối đa +255% ở mốc 518. Xem <Link to="/guides/sword-x-staff-daily-dungeon">Daily Dungeon</Link> để biết vì sao 2× quan trọng hơn.</li>
+        <li>Hai chỉ số dungeon đáng giá nhất: 2× Rating Reward +50% ở mốc 200, tối đa +70% ở mốc 278; Ascension +75% ở mốc 200, tối đa +255% ở mốc 518. Xem <Link to="/guides/sword-x-staff-resources?tab=dungeon">Daily Dungeon</Link> để biết vì sao 2× quan trọng hơn.</li>
         <li>Từ mốc 204 (16.280 Primostar), Astral Pact còn tăng sản lượng Material Realms, tới +50% mỗi Realm.</li>
       </ul>
 

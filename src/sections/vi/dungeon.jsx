@@ -1,15 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Img, Tip } from '../components/guide';
-
-export const meta = {
-  title: 'Daily Dungeon (hầm ngục hằng ngày)',
-  desc: 'Lịch mở dungeon Season 2, Power cần cho từng độ khó, hạng S, rương xếp hạng và vì sao 2× Rating Reward thắng Ascension.',
-  order: 3,
-  category: 'guide',
-  cover: 'guides/dungeon-guide.webp',
-  icon: 'treasures/treasure_61003.png',
-  topic: 'farm',
-};
+import { Alert, Img, Tip } from '../../components/guide';
 
 export default function Page() {
   return (

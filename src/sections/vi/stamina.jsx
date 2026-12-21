@@ -1,15 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Tip } from '../components/guide';
-
-export const meta = {
-  title: 'Dùng Stamina vào đâu',
-  desc: 'Mỗi ngày có bao nhiêu Stamina, mỗi node cho gì, quy ra công cụ Realm, nên đào gì theo giai đoạn, Grand Ore Mine và giới hạn thu thập.',
-  order: 7,
-  category: 'guide',
-  cover: 'guides/stamina-usage.webp',
-  icon: 'tooltips/Money_57_Tili.png',
-  topic: 'economy',
-};
+import { Alert, Tip } from '../../components/guide';
 
 const NODES = [
   ['Raw Ore', '12 × (8–12) ≈ 120', '1,200', '2,280', '~1.35 nhát Iron Hammer'],
@@ -44,7 +34,7 @@ export default function Page() {
           {NODES.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{i === 0 ? <strong>{c}</strong> : c}</td>)}</tr>)}
         </tbody>
       </table>
-      <p>Một node 5 Stamina bằng khoảng 1.3–1.4 nhát công cụ cùng loại, và tỉ lệ này gần như nhau cho cả bốn loại. 34 node một ngày xấp xỉ 45 công cụ, nhiều hơn cả việc mua 2 lượt rẻ của cả 4 loại công cụ (40 công cụ, 480 <Tip>Dawnium</Tip>; xem <Link to="/guides/sword-x-staff-where-to-spend-dawnium">bài Dawnium</Link>).</p>
+      <p>Một node 5 Stamina bằng khoảng 1.3–1.4 nhát công cụ cùng loại, và tỉ lệ này gần như nhau cho cả bốn loại. 34 node một ngày xấp xỉ 45 công cụ, nhiều hơn cả việc mua 2 lượt rẻ của cả 4 loại công cụ (40 công cụ, 480 <Tip>Dawnium</Tip>; xem <Link to="/guides/sword-x-staff-resources?tab=dawnium">tab Dawnium</Link>).</p>
 
       <Alert type="gold" title="Hệ quả">
         <p>Vì node loại nào cũng đáng giá như nhau tính theo công cụ, câu hỏi chỉ còn là <strong>bạn đang thiếu thứ gì nhất</strong>. Dùng Stamina vá chỗ thiếu, còn Dawnium mua công cụ đều cả bốn loại.</p>
@@ -86,7 +76,7 @@ export default function Page() {
           <tr><td>Nguyên liệu Legendary</td><td>5</td><td>Món ăn tăng chỉ số vĩnh viễn</td></tr>
         </tbody>
       </table>
-      <p>Gem không theo mùa (xem <Link to="/guides/sword-x-staff-gems">bài Gem</Link>), còn nguyên liệu Epic và Legendary cho chỉ số vĩnh viễn, nên lấy đủ giới hạn mỗi ngày nếu có thời gian. Thứ không dùng thì bán ở nhà đấu giá lấy Dawnium.</p>
+      <p>Gem không theo mùa (xem <Link to="/guides/sword-x-staff-resources?tab=gems">tab Gem</Link>), còn nguyên liệu Epic và Legendary cho chỉ số vĩnh viễn, nên lấy đủ giới hạn mỗi ngày nếu có thời gian. Thứ không dùng thì bán ở nhà đấu giá lấy Dawnium.</p>
 
       <hr />
 

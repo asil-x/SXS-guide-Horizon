@@ -83,6 +83,14 @@ export default function App() {
             <Route path='/' element={<Home />} />
             <Route path='/guides' element={<Navigate to='/' replace />} />
             <Route path='/guides/sword-x-staff-destiny-fruit-drop-rates' element={<Navigate to='/db/destiny-fruit' replace />} />
+            {/* Các bài đã gộp vào trang Tài nguyên & đầu tư */}
+            <Route path='/guides/sword-x-staff-daily-dungeon' element={<Navigate to='/guides/sword-x-staff-resources?tab=dungeon' replace />} />
+            <Route path='/guides/sword-x-staff-where-to-use-stamina' element={<Navigate to='/guides/sword-x-staff-resources?tab=stamina' replace />} />
+            <Route path='/guides/sword-x-staff-fantomon-guide' element={<Navigate to='/guides/sword-x-staff-resources?tab=fantomon' replace />} />
+            <Route path='/guides/sword-x-staff-gems' element={<Navigate to='/guides/sword-x-staff-resources?tab=gems' replace />} />
+            <Route path='/guides/sword-x-staff-wheel-of-destiny-priority' element={<Navigate to='/guides/sword-x-staff-resources?tab=wheel' replace />} />
+            <Route path='/guides/sword-x-staff-where-to-spend-dawnium' element={<Navigate to='/guides/sword-x-staff-resources?tab=dawnium' replace />} />
+            <Route path='/guides/sword-x-staff-destiny-fruits' element={<Navigate to='/guides/sword-x-staff-resources?tab=fruit' replace />} />
             <Route path='/guides/:slug' element={<Guide />} />
             <Route path='/db/:kind' element={<Database />} />
             <Route path='/about' element={<About />} />

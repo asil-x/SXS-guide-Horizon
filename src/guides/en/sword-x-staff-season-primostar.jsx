@@ -136,7 +136,7 @@ export default function Page() {
         <tbody>{PACT.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td className="num">{r[2]}</td></tr>)}</tbody>
       </table>
       <ul>
-        <li>The two most valuable dungeon stats: 2× Rating Reward +50% at level 200, up to +70% at level 278; Ascension +75% at level 200, up to +255% at level 518. See <Link to="/guides/sword-x-staff-daily-dungeon">Daily Dungeon</Link> for why 2× matters more.</li>
+        <li>The two most valuable dungeon stats: 2× Rating Reward +50% at level 200, up to +70% at level 278; Ascension +75% at level 200, up to +255% at level 518. See <Link to="/guides/sword-x-staff-resources?tab=dungeon">Daily Dungeon</Link> for why 2× matters more.</li>
         <li>From level 204 (16,280 Primostar), the Pact also boosts Material Realm yield, up to +50% per Realm.</li>
       </ul>
 

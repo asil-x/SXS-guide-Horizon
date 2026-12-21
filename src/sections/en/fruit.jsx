@@ -35,7 +35,7 @@ export default function Page() {
           {PER200.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td></tr>)}
         </tbody>
       </table>
-      <p>The real value isn't the materials but the <strong>merchants</strong> (1.5% each, about 3 per 200 fruits) and the <strong>relics</strong>. Everything a merchant sells is 20–90% off (see the <Link to="/guides/sword-x-staff-where-to-spend-dawnium">Dawnium guide</Link>), so using fruit while you're out of Dawnium is a waste.</p>
+      <p>The real value isn't the materials but the <strong>merchants</strong> (1.5% each, about 3 per 200 fruits) and the <strong>relics</strong>. Everything a merchant sells is 20–90% off (see the <Link to="/guides/sword-x-staff-resources?tab=dawnium">Dawnium tab</Link>), so using fruit while you're out of Dawnium is a waste.</p>
 
       <h3 id="pity">Guarantees</h3>
       <table className="data-table">

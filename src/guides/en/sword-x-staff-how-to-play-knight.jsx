@@ -231,7 +231,7 @@ export default function Page() {
           <li><strong>Helmet:</strong> <Tip>T10 Beryl</Tip> (HP) or <Tip>T10 Sapphire</Tip> (DEF). Shields and counters scale with DEF, while HP helps survive crits.</li>
           <li><strong>Main weapon</strong> only takes Ruby, Obsidian and Amethyst: a damage Templar uses <Tip>T10 Obsidian</Tip>, a pure tank uses <Tip>T10 Amethyst</Tip> for SPD (act early to taunt and buff the team).</li>
         </ul>
-        <p>Combining details are in the <Link to="/guides/sword-x-staff-gems">Gems</Link> guide.</p>
+        <p>Combining details are in the <Link to="/guides/sword-x-staff-resources?tab=gems">Gems</Link> guide.</p>
       </Part>
       <Part id="fantomons" title="Fantomon" desc="Pets worth using" icon="pets/aegiswing.png">
         <ul>

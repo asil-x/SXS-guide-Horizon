@@ -238,7 +238,7 @@ export default function Page() {
         <ul>
           <li><strong>Healer:</strong> <Tip>T10 Amber</Tip> (HP + Healing Boost) ở mũ, giày; <Tip>T10 Beryl</Tip> (HP) ở áo nếu chưa cần thủ. Cả hai đều tăng lượng hồi.</li>
           <li><strong>Erosion:</strong> <Tip>T10 Obsidian</Tip> ở vũ khí chính, <Tip>T10 Moonstone</Tip> ở áo cho đỡ mỏng.</li>
-          <li>Season 1 dùng 1 ô mỗi món, Season 2 dùng 2 ô. Chi tiết ghép gem xem bài <Link to="/guides/sword-x-staff-gems">Gem</Link>.</li>
+          <li>Season 1 dùng 1 ô mỗi món, Season 2 dùng 2 ô. Chi tiết ghép gem xem bài <Link to="/guides/sword-x-staff-resources?tab=gems">Gem</Link>.</li>
         </ul>
       </Part>
       <Part id="fantomons" title="Fantomon" desc="Pet nên dùng" icon="pets/pandarial.png">

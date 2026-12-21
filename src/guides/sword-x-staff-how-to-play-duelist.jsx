@@ -267,7 +267,7 @@ export default function Page() {
           <li><strong>Vũ khí phụ:</strong> nhận mọi loại gem, dùng Obsidian hoặc Amethyst tuỳ bạn thiếu sát thương hay crit.</li>
           <li><Tip>T10 Ruby</Tip> cho nhiều ATK gốc nhất (cao hơn Obsidian 5% ATK gốc ở cùng bậc), dùng khi đã đủ DMG Boost.</li>
         </ul>
-        <p>Chi tiết bảng ghép và tỉ lệ xem bài <Link to="/guides/sword-x-staff-gems">Gem</Link>.</p>
+        <p>Chi tiết bảng ghép và tỉ lệ xem bài <Link to="/guides/sword-x-staff-resources?tab=gems">Gem</Link>.</p>
       </Part>
       <Part id="fantomons" title="Fantomon" desc="Pet nên dùng" icon="pets/nyxarchon.png">
         <ul>

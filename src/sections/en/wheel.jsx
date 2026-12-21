@@ -69,7 +69,7 @@ export default function Page() {
       <ul>
         <li><strong>Auroral badges</strong> are relic draws. Auroral Elemental Badge ×10 lists at 450 Dawnium at Molly's and Mythic Auroral Badge ×5 at 500, so getting them from a wheel is a great deal.</li>
         <li><strong>Skill Shard Voucher</strong> is rare and trades for the skill shards you need, so on wheels that have it, aim for nothing else.</li>
-        <li><strong>Mount Chestnut</strong>: Aptitude materials never go to waste (every pet has 10 Aptitude pages, see the <Link to="/guides/sword-x-staff-fantomon-guide">Fantomon guide</Link>). A good place for tickets early on.</li>
+        <li><strong>Mount Chestnut</strong>: Aptitude materials never go to waste (every pet has 10 Aptitude pages, see the <Link to="/guides/sword-x-staff-resources?tab=fantomon">Fantomon tab</Link>). A good place for tickets early on.</li>
         <li><strong>Dawnium wheels</strong> (Boulder Settlement, Vine Jungle): mostly small prizes, and the 2,880 top prize is hard to hit. Only spin them once you've taken everything worthwhile from the other wheels.</li>
       </ul>
       <p>Later kingdoms (Loong Haven onward) have their own wheels. The rule stays the same: keys first, then Auroral badges and Skill Shard Vouchers, Dawnium last.</p>

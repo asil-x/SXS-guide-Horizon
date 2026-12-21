@@ -111,7 +111,7 @@ export default function Page() {
 
       <h2 id="dungeon">Dungeons and gear</h2>
       <ul>
-        <li><strong>Extra dungeon runs:</strong> 2 a day, at 100 and 150. Details in the <Link to="/guides/sword-x-staff-daily-dungeon">Daily Dungeon guide</Link>.</li>
+        <li><strong>Extra dungeon runs:</strong> 2 a day, at 100 and 150. Details in the <Link to="/guides/sword-x-staff-resources?tab=dungeon">Daily Dungeon tab</Link>.</li>
         <li><strong>Trading House:</strong> one Mythic shard trades for 10–300 Dawnium, one Divine shard for 10–500 (up to 1,500 for a kingdom's last Divine set). 100 shards make a piece of your choice. You can also sell your own dungeon shards here for Dawnium.</li>
       </ul>
       <p>A Legendary drop takes its Season Level from your Season Character Level on the day it drops (about 2 Season Levels per level of yours). Dungeon Mythic and Divine pieces have a fixed Season Level per dungeon. So as you level, Legendary drops catch up with the main stat of older dungeon gear and only trail on quality (Legendary +42%, Mythic +62%, Divine +80% stats).</p>
@@ -138,7 +138,7 @@ export default function Page() {
         </tbody>
       </table>
       <p>The guild shop sells <Tip>Bond Trinket</Tip> for 800 Guild Tokens (weekly limit). Donations 2 and 3 give 600 tokens for 70 Dawnium, far cheaper than buying a Bond Trinket outright (160). Donation 5 is 200 Dawnium for 300 tokens and only worth it when your guild needs the resources.</p>
-      <p>The guild shop also sells livestock for the guild farms (<Tip>Stone Sheep</Tip>, <Tip>Steely Chicken</Tip>, <Tip>Resilient Sprout</Tip> and their higher tiers). The harvest is <Tip>Basic Treats</Tip> and Fantomon Aptitude materials, so pick the kind that matches the Aptitude tree you're short on (see the <Link to="/guides/sword-x-staff-fantomon-guide">Fantomon guide</Link>).</p>
+      <p>The guild shop also sells livestock for the guild farms (<Tip>Stone Sheep</Tip>, <Tip>Steely Chicken</Tip>, <Tip>Resilient Sprout</Tip> and their higher tiers). The harvest is <Tip>Basic Treats</Tip> and Fantomon Aptitude materials, so pick the kind that matches the Aptitude tree you're short on (see the <Link to="/guides/sword-x-staff-resources?tab=fantomon">Fantomon tab</Link>).</p>
 
       <hr />
 

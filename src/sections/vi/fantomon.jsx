@@ -1,15 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Tip } from '../components/guide';
-
-export const meta = {
-  title: 'Hướng dẫn Fantomon',
-  desc: 'Pet nào cho class nào, chỉ số pet cộng vào nhân vật ra sao, thứ tự nâng Aptitude, tiến hoá và Synchro.',
-  order: 8,
-  category: 'guide',
-  cover: 'guides/fantomon-guide.webp',
-  icon: 'pets/aegiswing.png',
-  topic: 'pet',
-};
+import { Alert, Tip } from '../../components/guide';
 
 const QUALITY = [
   ['Mythic', 'Nyxarchon, Hexitty', 'Aegiswing', 'Pandarial, Prismora', '120', '100%'],

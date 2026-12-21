@@ -11,7 +11,7 @@ export default function FruitRates() {
   return (
     <article className='guide-body'>
       <Page />
-      <p className='muted'>{t('fr.guide')} <Link to='/guides/sword-x-staff-destiny-fruits'>{t('fr.guideLink')}</Link>.</p>
+      <p className='muted'>{t('fr.guide')} <Link to='/guides/sword-x-staff-resources?tab=fruit'>{t('fr.guideLink')}</Link>.</p>
     </article>
   );
 }

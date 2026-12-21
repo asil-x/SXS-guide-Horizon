@@ -34,7 +34,7 @@ export default function Page() {
           {NODES.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{i === 0 ? <strong>{c}</strong> : c}</td>)}</tr>)}
         </tbody>
       </table>
-      <p>A 5-Stamina node is worth about 1.3–1.4 swings of the matching tool, and that ratio is nearly the same for all four. 34 nodes a day come to roughly 45 tools, more than buying the 2 cheap purchases of all four tools (40 tools, 480 <Tip>Dawnium</Tip>; see the <Link to="/guides/sword-x-staff-where-to-spend-dawnium">Dawnium guide</Link>).</p>
+      <p>A 5-Stamina node is worth about 1.3–1.4 swings of the matching tool, and that ratio is nearly the same for all four. 34 nodes a day come to roughly 45 tools, more than buying the 2 cheap purchases of all four tools (40 tools, 480 <Tip>Dawnium</Tip>; see the <Link to="/guides/sword-x-staff-resources?tab=dawnium">Dawnium tab</Link>).</p>
 
       <Alert type="gold" title="What that means">
         <p>Since every node type is worth the same in tools, the only question is <strong>what you're shortest on</strong>. Use Stamina to patch that gap, and spend Dawnium on tools evenly across all four.</p>
@@ -76,7 +76,7 @@ export default function Page() {
           <tr><td>Legendary ingredients</td><td>5</td><td>Dishes with permanent stats</td></tr>
         </tbody>
       </table>
-      <p>Gems aren't season-bound (see the <Link to="/guides/sword-x-staff-gems">Gems guide</Link>), and Epic and Legendary ingredients give permanent stats, so take the full daily limit when you have time. Sell whatever you don't use at the Auction House for Dawnium.</p>
+      <p>Gems aren't season-bound (see the <Link to="/guides/sword-x-staff-resources?tab=gems">Gems tab</Link>), and Epic and Legendary ingredients give permanent stats, so take the full daily limit when you have time. Sell whatever you don't use at the Auction House for Dawnium.</p>
 
       <hr />
 

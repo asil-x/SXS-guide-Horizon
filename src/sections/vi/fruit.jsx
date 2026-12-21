@@ -1,15 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Tip } from '../components/guide';
-
-export const meta = {
-  title: 'Destiny Fruit: dùng sao cho đáng',
-  desc: 'Mỗi quả ra gì, bảo hiểm sau bao nhiêu lần, 200 quả kỳ vọng được gì, đứng ở đâu để lấy cổ vật, token, và vì sao để dành cho Lucky Bingo.',
-  order: 10,
-  category: 'guide',
-  cover: 'guides/destiny-exploration.webp',
-  icon: 'tooltips/item_115.png',
-  topic: 'explore',
-};
+import { Alert, Tip } from '../../components/guide';
 
 const PER200 = [
   ['Nguyên liệu thường (Wood, Stone, Rolla, Raw Ore, Chrono Sand, Basic Treats)', '146'],
@@ -45,7 +35,7 @@ export default function Page() {
           {PER200.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td></tr>)}
         </tbody>
       </table>
-      <p>Phần đáng giá nhất không nằm ở nguyên liệu mà ở <strong>thương nhân</strong> (mỗi người 1.5%, khoảng 3 lần mỗi 200 quả) và <strong>cổ vật</strong>. Mọi món của thương nhân đều giảm giá 20–90% (xem <Link to="/guides/sword-x-staff-where-to-spend-dawnium">bài Dawnium</Link>), nên dùng quả khi đang hết Dawnium là phí.</p>
+      <p>Phần đáng giá nhất không nằm ở nguyên liệu mà ở <strong>thương nhân</strong> (mỗi người 1.5%, khoảng 3 lần mỗi 200 quả) và <strong>cổ vật</strong>. Mọi món của thương nhân đều giảm giá 20–90% (xem <Link to="/guides/sword-x-staff-resources?tab=dawnium">tab Dawnium</Link>), nên dùng quả khi đang hết Dawnium là phí.</p>
 
       <h3 id="pity">Bảo hiểm</h3>
       <table className="data-table">

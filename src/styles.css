@@ -1294,3 +1294,34 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .gear-prio .gp-t0 th { color: #ff9b6a; }
 .gear-prio .gp-weak th, .gear-prio .gp-drop th { color: var(--muted); }
 .gear-prio .gp-weak td, .gear-prio .gp-drop td { color: var(--muted); }
+
+/* Trang gộp nhiều chủ đề (SectionTabs) + bảng ưu tiên (ResourcePriority) */
+.sec-tabs { margin: .4rem 0 1rem; }
+.sec-tab-list { position: sticky; top: var(--top, 64px); z-index: 5; display: flex; flex-wrap: wrap; gap: .45rem; padding: .6rem 0 .8rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); background: var(--bg); scrollbar-width: thin; scroll-margin-top: var(--top, 64px); }
+.sec-tab-list button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: .45rem; padding: .5rem 1rem .5rem .65rem; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-family: 'Playfair Display', Georgia, serif; font-size: .98rem; font-weight: 600; white-space: nowrap; }
+.sec-tab-list button:hover { color: var(--text); border-color: var(--line2); }
+.sec-tab-list button.on { color: var(--gold2); border-color: var(--gold); background: #2a2210; }
+.sec-tab-list img { width: 26px; height: 26px; object-fit: contain; }
+.sec-tab-panel { animation: tier-in .35s cubic-bezier(.2, .8, .2, 1); }
+.rk { display: inline-grid; place-items: center; min-width: 2rem; padding: .1rem .45rem; border-radius: 7px; border: 1px solid var(--line2); font-weight: 700; color: var(--text); background: var(--panel); }
+.rk-S { color: #1b1305; background: var(--gold2); border-color: var(--gold); }
+.rk-Ap { color: #ffd9a8; background: #4a2f10; border-color: #b8732b; }
+.rk-A { color: #ffd9a8; background: #3a2a14; border-color: #8a6030; }
+.rk-B { color: #b9d4ff; background: #1b2a44; border-color: #3a5a8a; }
+.rk-C, .rk-Cm { color: var(--muted); }
+.rk-D { color: #ff9b9b; background: #3a1616; border-color: #7a2c2c; }
+.rk-m { color: var(--muted); border-style: dashed; }
+.rk-set { display: inline-flex; gap: .3rem; }
+.rk.rk-c-duelist, .rk-dot.rk-c-duelist { --c: #ef7a35; }
+.rk.rk-c-knight, .rk-dot.rk-c-knight { --c: #e0b030; }
+.rk.rk-c-sorcerer, .rk-dot.rk-c-sorcerer { --c: #4d8ff0; }
+.rk.rk-c-sage, .rk-dot.rk-c-sage { --c: #46b866; }
+.rk[class*='rk-c-'] { color: #fff; background: color-mix(in srgb, var(--c) 30%, var(--panel)); border-color: var(--c); }
+.rk-who { margin-left: .6rem; color: var(--muted); font-size: .85rem; }
+.rk-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .8rem 1rem; margin: 1rem 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.rk-legend small { flex-basis: 100%; }
+.rk-colors { display: inline-flex; flex-wrap: wrap; gap: .4rem; }
+.rk-dot { display: inline-flex; align-items: center; gap: .35rem; font-size: .88rem; color: var(--text); }
+.rk-dot::before { content: ''; width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); }
+.rk-table td:last-child { white-space: nowrap; width: 1%; }
+@media (max-width: 700px) { .sec-tab-list { flex-wrap: nowrap; overflow-x: auto; } }

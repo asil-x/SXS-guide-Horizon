@@ -241,7 +241,7 @@ export default function Page() {
           <li><strong>Mũ:</strong> <Tip>T10 Beryl</Tip> (HP) hoặc <Tip>T10 Sapphire</Tip> (DEF). Khiên và phản đòn tính theo DEF, còn HP giúp sống qua đòn crit.</li>
           <li><strong>Vũ khí chính</strong> chỉ nhận Ruby, Obsidian và Amethyst: Templar thiên sát thương dùng <Tip>T10 Obsidian</Tip>, tank thuần dùng <Tip>T10 Amethyst</Tip> để có thêm SPD (đi trước để Taunt và buff đội sớm).</li>
         </ul>
-        <p>Chi tiết ghép gem xem bài <Link to="/guides/sword-x-staff-gems">Gem</Link>.</p>
+        <p>Chi tiết ghép gem xem bài <Link to="/guides/sword-x-staff-resources?tab=gems">Gem</Link>.</p>
       </Part>
       <Part id="fantomons" title="Fantomon" desc="Pet nên dùng" icon="pets/aegiswing.png">
         <ul>

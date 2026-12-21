@@ -1,7 +1,7 @@
-// Tier list class theo từng tier / kingdom, lấy từ Class Tier List của Sword x Staff Compass
+// Tier list class theo từng tier / kingdom, do Guild Horizon xếp
 // (swordxstaff-compass.com/class-tier-list). id = id class trong src/data/<lang>/classes.json.
-// ranked = false: Compass không xếp hạng tier này (mọi class ngang nhau). upcoming: chưa ra mắt.
-// avoid: Compass khuyên nên lên nhanh qua class này.
+// ranked = false: không xếp hạng tier này (mọi class ngang nhau). upcoming: chưa ra mắt.
+// avoid: nên lên nhanh qua class này.
 export const TIER_LIST_UPDATED = '2026-11-07';
 
 export const LINES = {

@@ -1,15 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Tip } from '../components/guide';
-
-export const meta = {
-  title: 'Ưu tiên Wheel of Destiny',
-  desc: 'Vì sao Gateway Key là thứ đầu tiên cần lấy, key vault ở mỗi vương quốc, Lucky Ticket từ đâu, và nên quay gì ở từng vòng.',
-  order: 9,
-  category: 'guide',
-  cover: 'guides/destiny-event-saving.webp',
-  icon: 'tooltips/item_112.png',
-  topic: 'event',
-};
+import { Alert, Tip } from '../../components/guide';
 
 const VAULTS = [
   ['Verdantglade', '3'],
@@ -79,7 +69,7 @@ export default function Page() {
       <ul>
         <li><strong>Huy hiệu Auroral</strong> dùng rút cổ vật. Auroral Elemental Badge ×10 có giá gốc 450 Dawnium ở chỗ Molly, Mythic Auroral Badge ×5 giá 500, nên lấy được từ vòng quay là rất lời.</li>
         <li><strong>Skill Shard Voucher</strong> hiếm và đổi được mảnh skill bạn cần, nên ở vòng có nó thì chỉ nhắm nó.</li>
-        <li><strong>Mount Chestnut</strong>: nguyên liệu Aptitude không bao giờ thừa (mỗi pet có 10 trang Aptitude, xem <Link to="/guides/sword-x-staff-fantomon-guide">bài Fantomon</Link>). Hợp để đổ vé đầu game.</li>
+        <li><strong>Mount Chestnut</strong>: nguyên liệu Aptitude không bao giờ thừa (mỗi pet có 10 trang Aptitude, xem <Link to="/guides/sword-x-staff-resources?tab=fantomon">tab Fantomon</Link>). Hợp để đổ vé đầu game.</li>
         <li><strong>Vòng Dawnium</strong> (Boulder Settlement, Vine Jungle): phần lớn là giải nhỏ, giải lớn 2,880 rất khó trúng. Chỉ quay khi đã lấy hết thứ đáng giá ở các vòng khác.</li>
       </ul>
       <p>Các vương quốc sau (Loong Haven trở đi) cũng có vòng quay riêng. Nguyên tắc giữ nguyên: chìa trước, rồi huy hiệu Auroral và Skill Shard Voucher, Dawnium sau cùng.</p>

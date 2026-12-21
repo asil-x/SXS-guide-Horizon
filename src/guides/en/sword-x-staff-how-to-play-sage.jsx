@@ -228,7 +228,7 @@ export default function Page() {
         <ul>
           <li><strong>Healer:</strong> <Tip>T10 Amber</Tip> (HP + Healing Boost) on helmet and boots; <Tip>T10 Beryl</Tip> (HP) on armor if you do not need defence yet. Both raise your heals.</li>
           <li><strong>Erosion:</strong> <Tip>T10 Obsidian</Tip> on the main weapon, <Tip>T10 Moonstone</Tip> on armor to be less fragile.</li>
-          <li>Season 1 allows 1 socket per piece, Season 2 allows 2. Combining details are in the <Link to="/guides/sword-x-staff-gems">Gems</Link> guide.</li>
+          <li>Season 1 allows 1 socket per piece, Season 2 allows 2. Combining details are in the <Link to="/guides/sword-x-staff-resources?tab=gems">Gems</Link> guide.</li>
         </ul>
       </Part>
       <Part id="fantomons" title="Fantomon" desc="Pets worth using" icon="pets/pandarial.png">

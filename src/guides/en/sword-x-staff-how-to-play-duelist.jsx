@@ -257,7 +257,7 @@ export default function Page() {
           <li><strong>Off-hand:</strong> takes any gem; use Obsidian or Amethyst depending on whether you lack damage or crit.</li>
           <li><Tip>T10 Ruby</Tip> gives the most base ATK (5% of base ATK more than Obsidian at the same tier); use it once your DMG Boost is covered.</li>
         </ul>
-        <p>Recipes and odds are in the <Link to="/guides/sword-x-staff-gems">Gems</Link> guide.</p>
+        <p>Recipes and odds are in the <Link to="/guides/sword-x-staff-resources?tab=gems">Gems</Link> guide.</p>
       </Part>
       <Part id="fantomons" title="Fantomon" desc="Pets worth using" icon="pets/nyxarchon.png">
         <ul>

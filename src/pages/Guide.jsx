@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import GuideCard, { classColor } from '../components/GuideCard.jsx';
 import { useGuides } from '../lib/site.js';
 import { asset, cssUrl, onImgError } from '../lib/img.js';
@@ -73,8 +73,10 @@ export default function Guide() {
   const g = getGuide(slug);
   const ref = useRef(null);
   const [ready, setReady] = useState('');
+  const { search } = useLocation();
   const key = lang + '/' + slug;
-  const { toc, active } = useToc(ref, ready === key ? key : '');
+  // search: trang gộp đổi tab qua ?tab=, mục lục dựng lại theo tab đang mở.
+  const { toc, active } = useToc(ref, ready === key ? key + search : '');
 
   // Tiêu đề tab riêng cho từng bài.
   useEffect(() => {

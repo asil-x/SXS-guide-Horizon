@@ -237,7 +237,7 @@ export default function Page() {
           <li><strong>Giày:</strong> <Tip>T10 Amethyst</Tip> (SPD + 2% Crit Rate ở T10, không bị giảm theo bậc).</li>
           <li><strong>Áo:</strong> <Tip>T10 Moonstone</Tip> (DEF + DMG RES) để bớt mỏng. Sorcerer chết là mất toàn bộ sát thương, một chút DMG RES rất đáng.</li>
         </ul>
-        <p>Chi tiết ghép gem xem bài <Link to="/guides/sword-x-staff-gems">Gem</Link>.</p>
+        <p>Chi tiết ghép gem xem bài <Link to="/guides/sword-x-staff-resources?tab=gems">Gem</Link>.</p>
       </Part>
       <Part id="fantomons" title="Fantomon" desc="Pet nên dùng" icon="pets/nyxarchon.png">
         <ul>
