@@ -85,7 +85,7 @@ export default function Page() {
           <ul>
             <li>Ngừng nhận EXP từ Giường và tắt Quick Claim. Sang mùa mới, sau khi thắp tượng mới, EXP này đáng giá hơn. Phần vượt giới hạn không mất mà được quy ra Primostar.</li>
             <li>Trước 1 ngày, ngừng nhận thưởng dungeon và giữ 4 lượt (mức tối đa). Reset ngày cộng thêm 2, nên bạn vào mùa mới với 6 lượt.</li>
-            <li>Giữ mọi Speed-Up và Temporal Crystal. Năng lượng Grand Treasure Hunt được giữ, không cần đốt.</li>
+            <li>Giữ mọi Speed-Up và Temporal Crystal. Năng lượng Đại chiến báu vật được giữ, không cần đốt.</li>
           </ul>
         </Tab>
         <Tab label="Ngày đầu mùa mới">
@@ -113,7 +113,7 @@ export default function Page() {
             <tr><td>Primostar và toàn bộ chỉ số Astral Pact</td><td>Season Level trên trang bị mùa cũ hết tác dụng</td></tr>
             <tr><td>Bonus Gear Rating, theo bộ đồ <strong>đang mặc</strong> lúc hết mùa</td><td>Nhiệm vụ Season Trial, huy hiệu mùa chưa xong, Battle Pass của mùa</td></tr>
             <tr><td>Dòng phụ trang bị đã trả Divinecraft Stone để mang theo</td><td>Kỷ lục dungeon và Fantasia Ascent</td></tr>
-            <tr><td>Năng lượng Grand Treasure Hunt</td><td>EXP và Stamina đang chờ trong Reward Retrieval</td></tr>
+            <tr><td>Năng lượng Đại chiến báu vật</td><td>EXP và Stamina đang chờ trong Reward Retrieval</td></tr>
             <tr><td>EXP trong Giường (phần vượt giới hạn quy ra Primostar)</td><td>Giao dịch mảnh trang bị mùa cũ ở Trading House</td></tr>
             <tr><td>Mức cường hoá cơ bản của từng ô trang bị (tới cap của bậc; phần vượt cap là Season Level)</td><td>Điểm Guild Clash (guild chuyển sang League mới)</td></tr>
           </tbody>

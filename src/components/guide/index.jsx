@@ -343,3 +343,4 @@ export { Parts, Part } from './Parts.jsx';
 export { SeasonStats } from './SeasonStats.jsx';
 export { SeasonSets } from './SeasonSets.jsx';
 export { BuildSet } from './BuildSet.jsx';
+export { GearPriority } from './GearPriority.jsx';

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, BuildSet, Con, GearPriority, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 import { CONQUEROR_FIRE, CONQUEROR_PHYS } from '../../components/guide/horizonBuilds.js';
 
 export default function Page() {
@@ -241,12 +241,9 @@ export default function Page() {
           <li>Mastery is divided by a hidden enemy value, so it falls off as you stack it. Past a point ATK is worth more. Purrwikimania's <a href="https://www.purrwikimania.com/combat/next-point" target="_blank" rel="noreferrer">Where your next point goes</a> finds the exact crossover for your sheet.</li>
         </ul>
 
-        <h3 id="lines">Gear lines to keep</h3>
-        <ul>
-          <li><strong>ATK %</strong> (up to +40%), <strong>Crit Rate %</strong> (up to +16%), <strong>Crit DMG %</strong>, <strong>DMG Boost %</strong>.</li>
-          <li><em>Gains X% of SPD as ATK</em>: Duelist has high base SPD, so this line turns into a lot of ATK.</li>
-          <li>The right Mastery (Physical for tiers 1–3, Elemental from tier 4).</li>
-        </ul>
+        <h3 id="lines">Gear substat priority</h3>
+        <p>Horizon's ranking of gear substats and special effects, best first:</p>
+        <GearPriority cls="duelist" />
       </Part>
       <Part id="sets" title="Gear sets by season" desc="Which sets to farm each season" icon="tooltips/item_2216.png">
         <p>Last season's gear loses its <strong>Season Level</strong> when the server moves on, so it falls behind even the plain drops of the new season's first dungeon. Swap piece by piece as each dungeon opens. Pick a season:</p>

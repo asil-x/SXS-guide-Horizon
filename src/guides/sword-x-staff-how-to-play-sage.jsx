@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, BuildSet, Con, GearPriority, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 import { DOMINATOR } from '../components/guide/horizonBuilds.js';
 
 export const meta = {
@@ -226,12 +226,9 @@ export default function Page() {
           <li><Tip>Shadow of Termination</Tip> kích nổ toàn bộ Erosion trên mục tiêu, luôn đặt ở ô cuối để nó dùng sau khi đã rải đủ Erosion.</li>
         </ul>
 
-        <h3 id="lines">Dòng phụ trang bị nên giữ</h3>
-        <ul>
-          <li><strong>Healer:</strong> HP %, Healing Boost %, DEF %, DMG RES %, Crit RES %.</li>
-          <li><strong>Erosion:</strong> ATK %, DMG Boost %, Effect Hit Rate, dòng <em>Gains X% of Effect Hit as ATK</em> (vừa trúng debuff vừa ra ATK).</li>
-          <li>Dòng số cố định (Crit Rate, Crit RES, Bonus Healing không có %): quy ra % bằng bảng ở trên, chỉ giữ khi vẫn cao hơn dòng % cùng ô.</li>
-        </ul>
+        <h3 id="lines">Ưu tiên dòng phụ trang bị</h3>
+        <p>Bảng xếp hạng dòng phụ và hiệu ứng trang bị của Horizon, tốt nhất ở trên:</p>
+        <GearPriority cls="sage" />
       </Part>
       <Part id="sets" title="Set đồ theo mùa" desc="Set nên săn ở từng mùa" icon="tooltips/item_2216.png">
         <p>Đồ mùa trước mất <strong>Season Level</strong> khi server sang mùa mới, nên yếu hơn cả đồ thường của dungeon đầu mùa sau. Thay dần theo thứ tự dungeon mở. Chọn mùa:</p>

@@ -100,7 +100,7 @@ export default function Page() {
 
       <h3 id="other-sources">Nguồn 2× khác</h3>
       <ul>
-        <li><strong><Tip>Lucky Statue</Tip></strong> (cổ vật từ Grand Treasure Hunt): +10% 2× Rating Reward ở 0 sao, tới +40% ở 6 sao. Đeo trước khi đánh, đánh xong tháo ra.</li>
+        <li><strong><Tip>Lucky Statue</Tip></strong> (cổ vật từ Đại chiến báu vật): +10% 2× Rating Reward ở 0 sao, tới +40% ở 6 sao. Đeo trước khi đánh, đánh xong tháo ra.</li>
         <li><strong>Astral Pact</strong> (mở bằng Primostar, giữ qua các mùa): 2× Rating Reward +2% ở mốc 6, +50% ở mốc 200, tối đa +70% ở mốc 278. Ascension +3% ở mốc 2, +75% ở mốc 200, tối đa +255% ở mốc 518. Có tác dụng ở mọi dungeon.</li>
       </ul>
       <p><Img src="guides/lucky-statue.webp" alt="sword x staff lucky statue" /></p>

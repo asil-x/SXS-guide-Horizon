@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, BuildSet, Con, GearPriority, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 import { CONQUEROR_FIRE, CONQUEROR_PHYS } from '../components/guide/horizonBuilds.js';
 
 export const meta = {
@@ -251,12 +251,9 @@ export default function Page() {
           <li>Mastery bị chia cho một hệ số ẩn của địch nên càng cao càng giảm hiệu quả. Khi Mastery đã nhiều, ATK lại lời hơn. Trang <a href="https://www.purrwikimania.com/combat/next-point" target="_blank" rel="noreferrer">Where your next point goes</a> của Purrwikimania tính đúng điểm giao nhau theo chỉ số của bạn.</li>
         </ul>
 
-        <h3 id="lines">Dòng phụ trang bị nên giữ</h3>
-        <ul>
-          <li><strong>ATK %</strong> (tối đa +40%), <strong>Crit Rate %</strong> (tối đa +16%), <strong>Crit DMG %</strong>, <strong>DMG Boost %</strong>.</li>
-          <li>Dòng <em>Gains X% of SPD as ATK</em>: Duelist có SPD gốc cao nên dòng này đổi ra rất nhiều ATK.</li>
-          <li>Mastery đúng loại (Physical ở tier 1–3, Elemental từ tier 4).</li>
-        </ul>
+        <h3 id="lines">Ưu tiên dòng phụ trang bị</h3>
+        <p>Bảng xếp hạng dòng phụ và hiệu ứng trang bị của Horizon, tốt nhất ở trên:</p>
+        <GearPriority cls="duelist" />
       </Part>
       <Part id="sets" title="Set đồ theo mùa" desc="Set nên săn ở từng mùa" icon="tooltips/item_2216.png">
         <p>Đồ mùa trước mất <strong>Season Level</strong> khi server sang mùa mới, nên yếu hơn cả đồ thường của dungeon đầu mùa sau. Thay dần theo thứ tự dungeon mở. Chọn mùa:</p>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, BuildSet, Con, GearPriority, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 import { GUARDIAN } from '../../components/guide/horizonBuilds.js';
 
 export default function Page() {
@@ -216,11 +216,9 @@ export default function Page() {
           </ul>
         </Alert>
 
-        <h3 id="lines">Gear lines to keep</h3>
-        <ul>
-          <li><strong>Pure tank:</strong> DEF %, HP %, Block Rate %, Crit RES %, DMG RES %. The <em>Gains X% of Effect RES as DEF</em> line is also worth keeping.</li>
-          <li><strong>Damage Knight</strong> (Templar meta, PvP): add ATK %, DMG Boost % and <em>Gains X% of DEF as ATK</em> to turn DEF into damage.</li>
-        </ul>
+        <h3 id="lines">Gear substat priority</h3>
+        <p>Horizon's ranking of gear substats and special effects, best first:</p>
+        <GearPriority cls="knight" />
       </Part>
       <Part id="sets" title="Gear sets by season" desc="Which sets to farm each season" icon="tooltips/item_2216.png">
         <p>Last season's gear loses its <strong>Season Level</strong> when the server moves on, so it falls behind even the plain drops of the new season's first dungeon. Swap piece by piece as each dungeon opens. Pick a season:</p>

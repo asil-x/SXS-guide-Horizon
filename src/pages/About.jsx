@@ -18,7 +18,7 @@ const LETTER = {
     body: [
       <>Chúng tôi là <b>Guild Horizon</b>, một guild nhỏ ở server Setting Off. Gửi tới mọi người cẩm nang cho những người muốn tìm hiểu game.</>,
       <>Những đêm dài cày Daily Dungeon và chờ Primostar, chúng tôi nhận ra người chơi Việt thiếu một cuốn sổ tay đầy đủ bằng tiếng mẹ đẻ. Thế là cuốn sổ này ra đời.</>,
-      <>Mọi con số trong sổ được chúng tôi tổng hợp từ hai kho tri thức lớn của cộng đồng: {PURR} và {COMPASS}, cùng số liệu game từ {GTH} (Grand Treasure Hunt, Primostar, relic, Fantomon, skill). Xin gửi lời cảm ơn chân thành tới những người giữ thư viện ấy, nếu không có họ, cuốn sổ này chỉ là vài trang giấy trắng.</>,
+      <>Mọi con số trong sổ được chúng tôi tổng hợp từ hai kho tri thức lớn của cộng đồng: {PURR} và {COMPASS}, cùng số liệu game từ {GTH} (Đại chiến báu vật, Primostar, relic, Fantomon, skill). Xin gửi lời cảm ơn chân thành tới những người giữ thư viện ấy, nếu không có họ, cuốn sổ này chỉ là vài trang giấy trắng.</>,
       <>Phần còn lại là của Horizon: dịch sang tiếng Việt, viết thêm phân tích, xếp build theo từng tier, tính toán đường đi cho Gem, Dungeon, Season, và thử nghiệm ngay trong guild trước khi ghi vào sổ.</>,
       <>Nếu bạn thấy code đã hết hạn, một con số sai lệch, hay có build hay hơn, hãy gửi lời nhắn cho guild. Cuốn sổ này sẽ còn được viết tiếp sau mỗi mùa.</>,
     ],

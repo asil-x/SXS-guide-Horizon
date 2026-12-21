@@ -1288,3 +1288,9 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .bs-group .tab-list { margin: 0; }
 .bs-group .tab-list button { padding: .3rem .75rem; font-size: .85rem; }
 .gth-note-wk { margin-top: .2rem; color: var(--gold2); font-size: .82rem; }
+
+/* GearPriority: ưu tiên dòng phụ trang bị */
+.gear-prio th { width: 96px; white-space: nowrap; text-align: center; color: var(--gold2); }
+.gear-prio .gp-t0 th { color: #ff9b6a; }
+.gear-prio .gp-weak th, .gear-prio .gp-drop th { color: var(--muted); }
+.gear-prio .gp-weak td, .gear-prio .gp-drop td { color: var(--muted); }

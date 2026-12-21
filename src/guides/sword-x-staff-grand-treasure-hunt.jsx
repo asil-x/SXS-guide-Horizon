@@ -1,7 +1,7 @@
 import { Alert, GthSchedule, Img, Tip } from '../components/guide';
 
 export const meta = {
-  title: 'Sự kiện Grand Treasure Hunt',
+  title: 'Đại chiến báu vật (Grand Treasure Hunt)',
   desc: 'Cách chơi sự kiện, nên mua gì và lịch từng tuần: tuần nào nên lấy, tuần nào nên skip.',
   order: 11,
   category: 'guide',
@@ -13,7 +13,7 @@ export const meta = {
 export default function Page() {
   return (
     <>
-      <p>Grand Treasure Hunt là <strong>sự kiện lặp lại hằng tuần</strong>, nơi bạn tiêu <Tip>Auroradrasil Energy</Tip> để mua vật phẩm qua 5 level, và level cuối có một <strong>phần thưởng nổi bật đổi mỗi tuần</strong>.</p>
+      <p>Đại chiến báu vật (Grand Treasure Hunt) là <strong>sự kiện lặp lại hằng tuần</strong>, nơi bạn tiêu <Tip>Auroradrasil Energy</Tip> để mua vật phẩm qua 5 level, và level cuối có một <strong>phần thưởng nổi bật đổi mỗi tuần</strong>.</p>
       <p>Cơ chế quan trọng nhất là <strong>năng lượng được giữ lại sang sự kiện sau</strong>, nên bạn không cần tiêu hết mỗi tuần.</p>
 
       <hr />

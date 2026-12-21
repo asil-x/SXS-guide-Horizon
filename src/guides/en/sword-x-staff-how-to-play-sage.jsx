@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
+import { Alert, Build, BuildSet, Con, GearPriority, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
 import { DOMINATOR } from '../../components/guide/horizonBuilds.js';
 
 export default function Page() {
@@ -216,12 +216,9 @@ export default function Page() {
           <li><Tip>Shadow of Termination</Tip> detonates every Erosion stack on the target; always put it in the last slot so it fires after the stacks are up.</li>
         </ul>
 
-        <h3 id="lines">Gear lines to keep</h3>
-        <ul>
-          <li><strong>Healer:</strong> HP %, Healing Boost %, DEF %, DMG RES %, Crit RES %.</li>
-          <li><strong>Erosion:</strong> ATK %, DMG Boost %, Effect Hit Rate, and <em>Gains X% of Effect Hit as ATK</em> (land debuffs and gain ATK at once).</li>
-          <li>Flat lines (Crit Rate, Crit RES, Bonus Healing without %): convert them to % with the table above and keep them only if they beat the % line in the same slot.</li>
-        </ul>
+        <h3 id="lines">Gear substat priority</h3>
+        <p>Horizon's ranking of gear substats and special effects, best first:</p>
+        <GearPriority cls="sage" />
       </Part>
       <Part id="sets" title="Gear sets by season" desc="Which sets to farm each season" icon="tooltips/item_2216.png">
         <p>Last season's gear loses its <strong>Season Level</strong> when the server moves on, so it falls behind even the plain drops of the new season's first dungeon. Swap piece by piece as each dungeon opens. Pick a season:</p>

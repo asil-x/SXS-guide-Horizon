@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Alert, Build, BuildSet, Con, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
+import { Alert, Build, BuildSet, Con, GearPriority, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
 import { DESTROYER } from '../components/guide/horizonBuilds.js';
 
 export const meta = {
@@ -222,12 +222,9 @@ export default function Page() {
           <li><strong>SPD:</strong> số lượt tăng theo căn bậc hai của SPD, gấp đôi SPD chỉ được khoảng 1.4 lần số lượt. Với pháp sư, <Tip>Rapid Cast</Tip> (giảm 1 lượt hồi chiêu trước trận) thường đáng hơn cố đẩy SPD.</li>
         </ul>
 
-        <h3 id="lines">Dòng phụ trang bị nên giữ</h3>
-        <ul>
-          <li><strong>ATK %</strong>, <strong>DMG Boost %</strong>, <strong>Crit Rate %</strong>, <strong>Crit DMG %</strong>.</li>
-          <li><strong>Elemental Mastery</strong> ngang Affinity ở S1; từ S2 trở đi xếp sau các dòng trên (xem bảng Affinity và Mastery).</li>
-          <li>Một dòng thủ (HP % hoặc DMG RES %) cho trang bị nào chưa có dòng tốt, vì Sorcerer rất mỏng.</li>
-        </ul>
+        <h3 id="lines">Ưu tiên dòng phụ trang bị</h3>
+        <p>Bảng xếp hạng dòng phụ và hiệu ứng trang bị của Horizon, tốt nhất ở trên:</p>
+        <GearPriority cls="sorcerer" />
       </Part>
       <Part id="sets" title="Set đồ theo mùa" desc="Set nên săn ở từng mùa" icon="tooltips/item_2216.png">
         <p>Đồ mùa trước mất <strong>Season Level</strong> khi server sang mùa mới, nên yếu hơn cả đồ thường của dungeon đầu mùa sau. Thay dần theo thứ tự dungeon mở. Chọn mùa:</p>
