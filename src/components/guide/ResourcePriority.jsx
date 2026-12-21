@@ -1,10 +1,8 @@
 // Bảng ưu tiên của Guild Horizon: chơi gì, đào gì, mua gì. Chép từ bảng tính của guild.
 // Hạng: S (ưu tiên hàng đầu) > A > B (có thể đầu tư) > C (không quan trọng) > D (không đụng vào).
 // Hạng theo class ghi dạng [['S', 'duelist'], ['S', 'sorcerer']]; chuỗi đơn = mọi class.
-import { Link } from 'react-router-dom';
 import { useLang } from '../../i18n/index.jsx';
 
-const TAB = '/guides/sword-x-staff-resources?tab=';
 const CLS = {
   duelist: { vi: 'Duelist', en: 'Duelist' },
   knight: { vi: 'Knight', en: 'Knight' },
@@ -14,27 +12,22 @@ const CLS = {
 
 const L = {
   vi: {
-    intro: 'Bảng ưu tiên Guild Horizon dùng trong guild: mỗi ngày nên làm gì trước, đào gì, mua gì, đầu tư Fantomon và Aptitude thế nào. Các tab sau đi vào chi tiết từng phần.',
-    legend: 'Cách đọc',
+    legend: 'Bảng ưu tiên Horizon',
     ranks: [['S', 'Ưu tiên hàng đầu'], ['A', 'Ưu tiên hàng 2'], ['B', 'Có thể đầu tư'], ['C', 'Không quan trọng'], ['D', 'Không đụng vào']],
     colors: 'Hạng có màu là riêng cho class đó; hạng không màu là cho mọi class.',
     col: ['Mục', 'Hạng'],
-    more: 'Chi tiết:',
   },
   en: {
-    intro: 'The priority sheet Guild Horizon uses: what to do first each day, what to gather, what to buy, and how to invest in Fantomon and Aptitude. The following tabs go into each part in detail.',
-    legend: 'How to read it',
+    legend: 'Horizon priority sheet',
     ranks: [['S', 'Top priority'], ['A', 'Second priority'], ['B', 'Worth investing'], ['C', 'Not important'], ['D', 'Do not touch']],
     colors: 'A coloured rank applies to that class only; an uncoloured rank applies to every class.',
     col: ['Item', 'Rank'],
-    more: 'Details:',
   },
 };
 
 const GROUPS = [
   {
     id: 'activities', vi: 'Hoạt động chính', en: 'Main activities',
-    link: ['dungeon', 'Daily Dungeon'],
     rows: [
       ['PB Hàng Ngày (Daily Dungeon)', 'Daily Dungeon', 'S'],
       ['Bậc Thang Ảo Ảnh (Fantasia Ascent)', 'Fantasia Ascent', 'C'],
@@ -47,7 +40,6 @@ const GROUPS = [
   },
   {
     id: 'realms', vi: 'Bí Cảnh Nguyên Liệu (Material Realms)', en: 'Material Realms',
-    link: ['dawnium', 'Dawnium'],
     rows: [
       ['Mỏ Sắt (Ironvein Pit)', 'Ironvein Pit', 'S'],
       ['Mỏ Vàng (Gilded Depths)', 'Gilded Depths', 'A'],
@@ -58,7 +50,6 @@ const GROUPS = [
   },
   {
     id: 'stamina', vi: 'Thu thập bằng Thể lực (Stamina)', en: 'Gathering with Stamina',
-    link: ['stamina', 'Stamina'],
     rows: [
       ['Vàng (Rolla): không nạp 1 xu thì nên đào vàng', 'Gold (Rolla): free-to-play players should mine gold', 'A'],
       ['Sắt (Raw Ore): hướng tới tổng kết mùa', 'Iron (Raw Ore): aim for the season-end summary', 'S'],
@@ -109,7 +100,6 @@ const GROUPS = [
   },
   {
     id: 'fantomon', vi: 'Fantomon', en: 'Fantomon',
-    link: ['fantomon', 'Fantomon'],
     rows: [
       ['Fantomon chính (BUFF cơ bản 100%)', 'Main Fantomon (100% base buff)', 'S'],
       ['Fantomon phụ (BUFF cơ bản 50%)', 'Support Fantomons (50% base buff)', 'B'],
@@ -122,7 +112,6 @@ const GROUPS = [
   },
   {
     id: 'aptitude', vi: 'Thiên Phú (Aptitude)', en: 'Aptitude',
-    link: ['fantomon', 'Fantomon'],
     rows: [
       ['Chỉ số hiếm', 'Rare stat', 'S'],
       ['HP', 'HP', [['S', 'sage']]],
@@ -144,7 +133,6 @@ const GROUPS = [
   },
   {
     id: 'gem-shop', vi: 'Ngọc', en: 'Gems',
-    link: ['gems', 'Gem'],
     rows: [
       ['Ngọc đỏ (Ruby): ATK', 'Ruby: ATK', [['A', 'sorcerer'], ['A', 'duelist']]],
       ['Ngọc đen (Obsidian): DMG Boost, nạp nhiều thì lấy', 'Obsidian: DMG Boost, for heavy spenders', 'S'],
@@ -180,13 +168,13 @@ function ClassNames({ r, lang }) {
   return <span className='rk-who'>{r.map(([, c]) => CLS[c][lang]).join(', ')}</span>;
 }
 
-export default function ResourcePriority() {
+/** Bảng ưu tiên của Horizon đặt ở đầu tab liên quan. groups: danh sách id nhóm trong GROUPS. */
+export default function ResourcePriority({ groups }) {
   const { lang } = useLang();
   const l = L[lang] || L.vi;
   const k = lang === 'vi' ? 'vi' : 'en';
   return (
-    <>
-      <p>{l.intro}</p>
+    <div className='rk-block'>
       <div className='rk-legend'>
         <strong>{l.legend}:</strong>
         {l.ranks.map(([r, d]) => <span key={r}><Rank r={r} /> {d}</span>)}
@@ -196,9 +184,10 @@ export default function ResourcePriority() {
         <small className='muted'>{l.colors}</small>
       </div>
 
-      {GROUPS.map((g) => (
+      {GROUPS.filter((g) => groups.includes(g.id)).map((g) => (
         <section key={g.id}>
           <h2 id={g.id}>{g[k]}</h2>
+          {g.text && <p>{g.text[k]}</p>}
           {g.rows && (
             <table className='data-table rk-table'>
               <thead><tr><th>{l.col[0]}</th><th>{l.col[1]}</th></tr></thead>
@@ -230,11 +219,9 @@ export default function ResourcePriority() {
               </table>
             </>
           )}
-          {g.text && <p>{g.text[k]}</p>}
           {g.note && <p className='muted'>{g.note[k]}</p>}
-          {g.link && <p className='muted'>{l.more} <Link to={TAB + g.link[0]}>{k === 'vi' ? 'tab ' + g.link[1] : 'the ' + g.link[1] + ' tab'}</Link>.</p>}
         </section>
       ))}
-    </>
+    </div>
   );
 }

@@ -8,7 +8,7 @@ import Wheel from '../../sections/en/wheel.jsx';
 import Dawnium from '../../sections/en/dawnium.jsx';
 import Fruit from '../../sections/en/fruit.jsx';
 
-const EN = TABS({ priority: 'Priority sheet', stamina: 'Stamina', Dungeon, Stamina, Fantomon, Gems, Wheel, Dawnium, Fruit });
+const EN = TABS({ activities: 'Activities', stamina: 'Stamina', cart: 'Cart', shops: 'Shops', Dungeon, Stamina, Fantomon, Gems, Wheel, Dawnium, Fruit });
 
 export default function Page() {
   return <SectionTabs tabs={EN} />;

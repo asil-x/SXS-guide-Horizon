@@ -6,7 +6,7 @@ export default {
   'sword-x-staff-companions': { title: 'Companions', desc: 'Every companion by class line, their stats at key levels, favorite gifts and combat skills.' },
   'sword-x-staff-food-guide': { title: 'Food: permanent stats and buffs', desc: 'Over 60 dishes add permanent stats per meal. The fade per meal, why to eat many different dishes, Season 2 dishes, mode buffs and healing food.' },
   'sword-x-staff-grand-treasure-hunt': { title: 'Grand Treasure Hunt event', desc: 'How the event works, what to buy, and a weekly schedule of which weeks to take or skip.' },
-  'sword-x-staff-resources': { title: 'Resources & investment: what to play, gather and buy', desc: 'Guild Horizon priority sheet plus Daily Dungeon, Stamina, Fantomon, Gems, Wheel of Destiny, Dawnium and Destiny Fruit, one tab each.', short: 'Resources & investment' },
+  'sword-x-staff-resources': { title: 'Resources & investment: what to play, gather and buy', desc: 'Guild Horizon priority sheet split by tab: activities, Daily Dungeon, Stamina, Cart, Dawnium, Shops, Fantomon, Gems, Wheel of Destiny and Destiny Fruit.', short: 'Resources & investment' },
   'sword-x-staff-how-to-play-duelist': { title: 'How to play Duelist', desc: 'The melee DPS branch: class path by season, stats to stack, builds per tier, gear sets by season, gems, Fantomon.' },
   'sword-x-staff-how-to-play-knight': { title: 'How to play Knight', desc: 'The tank branch: Block, DEF-based shields, counters. Class path, stats, builds per tier, gear sets by season, gems, Fantomon.' },
   'sword-x-staff-how-to-play-sage': { title: 'How to play Sage', desc: 'The healing and Erosion branch: how heals scale, DoT, summons, class path, builds per tier, gear sets by season, gems, Fantomon.' },
