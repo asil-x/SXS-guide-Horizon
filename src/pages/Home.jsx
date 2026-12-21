@@ -25,10 +25,6 @@ export default function Home() {
   // Công cụ nổi bật đầu trang (máy tính dùng nhiều trong mùa).
   const FEATURED = ['sword-x-staff-primostar-calculator', 'sword-x-staff-exp-calculator'];
   const featured = MAINTENANCE ? guidesIn('tool') : FEATURED.map((slug) => GUIDES.find((g) => g.slug === slug)).filter(Boolean);
-  // Hướng dẫn: mọi thẻ cùng cỡ, lọc nhanh theo chủ đề.
-  const [topic, setTopic] = useState('');
-  const topics = [...new Set(guides.map((g) => g.topic).filter(Boolean))];
-  const shownGuides = topic ? guides.filter((g) => g.topic === topic) : guides;
 
   return (
     <>
@@ -103,11 +99,7 @@ export default function Home() {
 
           <section className='block'>
             <div className='block-head'><h2>{t('cat.' + CATEGORIES[1].key)}</h2><span className='muted'>{t('cat.' + CATEGORIES[1].key + '.desc')}</span></div>
-            <div className='chips topic-chips'>
-              <button type='button' className={'chip' + (!topic ? ' on' : '')} onClick={() => setTopic('')}>{t('home.allTopics')} ({guides.length})</button>
-              {topics.map((x) => <button key={x} type='button' className={'chip' + (topic === x ? ' on' : '')} onClick={() => setTopic(x)}>{t('topic.' + x)} ({guides.filter((g) => g.topic === x).length})</button>)}
-            </div>
-            <div className='quest-grid even'>{shownGuides.map((g, i) => <GuideCard key={g.slug} g={g} index={i + 1} />)}</div>
+            <div className='quest-grid even'>{guides.map((g, i) => <GuideCard key={g.slug} g={g} index={i + 1} />)}</div>
           </section>
           </>}
 
