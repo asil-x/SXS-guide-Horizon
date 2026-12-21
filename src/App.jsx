@@ -83,6 +83,7 @@ export default function App() {
             <Route path='/' element={<Home />} />
             <Route path='/guides' element={<Navigate to='/' replace />} />
             <Route path='/guides/sword-x-staff-destiny-fruit-drop-rates' element={<Navigate to='/db/destiny-fruit' replace />} />
+            <Route path='/guides/sword-x-staff-crucible-of-hieromon' element={<Navigate to='/' replace />} />
             {/* Các bài đã gộp vào trang Tài nguyên & đầu tư */}
             <Route path='/guides/sword-x-staff-daily-dungeon' element={<Navigate to='/guides/sword-x-staff-resources?tab=dungeon' replace />} />
             <Route path='/guides/sword-x-staff-where-to-use-stamina' element={<Navigate to='/guides/sword-x-staff-resources?tab=stamina' replace />} />

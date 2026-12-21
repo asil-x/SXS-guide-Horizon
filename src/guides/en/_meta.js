@@ -3,7 +3,6 @@ export default {
   'sword-x-staff-class-change': { title: 'Class change: where do your skills go?', desc: 'How skills are matched when you change class, plus a lookup tool.', short: 'Class change' },
   'sword-x-staff-class-tier-list': { title: 'Sword x Staff class tier list by tier', desc: 'The strongest classes at every tier, from Verdantglade to Aeperis, and which line to pick.', short: 'Tier list' },
   'sword-x-staff-codes': { title: 'Sword x Staff free codes', desc: 'All working gift codes, tap to copy.' },
-  'sword-x-staff-crucible-of-hieromon': { title: 'Crucible of Hieromon: the 6 Hieromons and how to counter them', desc: 'Skills, weaknesses and mechanics of every Hieromon, and how to fight each one.', short: 'Crucible of Hieromon' },
   'sword-x-staff-companions': { title: 'Companions', desc: 'Every companion by class line, their stats at key levels, favorite gifts and combat skills.' },
   'sword-x-staff-food-guide': { title: 'Food: permanent stats and buffs', desc: 'Over 60 dishes add permanent stats per meal. The fade per meal, why to eat many different dishes, Season 2 dishes, mode buffs and healing food.' },
   'sword-x-staff-grand-treasure-hunt': { title: 'Grand Treasure Hunt event', desc: 'How the event works, what to buy, and a weekly schedule of which weeks to take or skip.' },
