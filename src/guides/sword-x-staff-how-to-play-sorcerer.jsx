@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Alert, Build, BuildSet, Con, GearPriority, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../components/guide';
-import { DESTROYER } from '../components/guide/horizonBuilds.js';
+import { DESTROYER, DESTROYER_EARLY } from '../components/guide/horizonBuilds.js';
 
 export const meta = {
   title: 'Hướng dẫn chơi Sorcerer',
@@ -81,8 +81,12 @@ export default function Page() {
           <Tab label="Destroyer" icon="skills/classes/destroyer.png">
             <p>Destroyer (Season 2) có <Tip>Formation Breaker</Tip>, <Tip>Thunder of Judgment</Tip> (3 hit Ánh sáng đơn mục tiêu, mạnh nhất tier) và <Tip>Wind Blade Spiral</Tip> (Gió vùng, gây Laceration). Đây là tier mà meta chuyển từ 4 hệ sang <strong>Ánh sáng làm chủ lực</strong>, đúng với cơ chế Affinity ở trên.</p>
             <Tabs>
-              <Tab label="Horizon build">
-                <p>Bộ Horizon tự build cho từng chế độ. Chọn chế độ bên dưới:</p>
+              <Tab label="Horizon: Early game">
+                <p>Bộ Horizon dùng early game. Chọn chế độ bên dưới:</p>
+                <BuildSet groups={DESTROYER_EARLY} />
+              </Tab>
+              <Tab label="Horizon: Late game">
+                <p>Bộ Horizon dùng late game. Chọn chế độ bên dưới:</p>
                 <Alert type="gold" title="Có Pandarial thì bỏ Rapid Cast"><p>Fantomon chính là <Tip>Pandarial</Tip> (con gấu trúc) thì không dùng <Tip>Rapid Cast</Tip>; thay bằng charm khác.</p></Alert>
                 <BuildSet groups={DESTROYER} />
               </Tab>

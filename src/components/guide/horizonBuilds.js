@@ -87,6 +87,24 @@ export const DOMINATOR = [
 const FB = 'Formation Breaker', SLB = 'Starlight Burst', DW = 'Divine Wrath', TJ = 'Thunder of Judgment', LMy = 'Lightning Mystery', RS = 'Radiant Sear', RC = 'Rapid Cast', MS = 'Mana Surge';
 
 // T4 Destroyer
+// Early game: bộ Horizon trước đó.
+const WIND_T = [FB, 'Howling Hurricane', 'Wind Blade Spiral', "Wind's Delight"];
+export const DESTROYER_EARLY = [
+  { name: 'PvE', sets: [
+    { label: { vi: 'Map & Tháp', en: 'Map & Tower' }, techniques: [FB, SLB, DW, 'Lightning Chain'], charms: [LMy, RS, 'Overload Protection', MS] },
+    { label: { vi: 'Phó bản', en: 'Dungeon' }, techniques: [FB, SLB, TJ, DW], charms: [LMy, RS, RC, MS] },
+    { label: 'Gem Tower', techniques: [FB, 'Fiery Star Trail', 'Meteoric Flames', SLB], charms: ['Fiery Burst', 'Fiery Rejuvenation', RC, MS] },
+    { label: { vi: 'Thánh thú', en: 'Sacred Beast' }, techniques: [FB, 'Meteoric Flames', TJ, DW], charms: [LMy, RS, RC, MS] },
+  ] },
+  { name: 'PvP', sets: [
+    { label: { vi: '1v1 Ánh sáng', en: '1v1 Light' }, techniques: [FB, SLB, TJ, DW], charms: [LMy, RS, RC, MS] },
+    { label: { vi: '1v1 Gió', en: '1v1 Wind' }, techniques: WIND_T, charms: ['Cyclone Lament', 'Repelling Wind', RC, 'Overload Protection'] },
+    { label: { vi: '4v4 Nước', en: '4v4 Water' }, techniques: [FB, 'Aqua Vortex', 'Frosty Nova', 'Flowing Doom'], charms: ['Water to Ice', 'Shattering Ice', RC, MS] },
+    { label: { vi: '4v4 Gió', en: '4v4 Wind' }, techniques: WIND_T, charms: ['Cyclone Lament', 'Repelling Wind', RC, RS] },
+  ] },
+];
+
+// Late game.
 const MF = 'Meteoric Flames', VB = 'Void Bubble', OP = 'Overload Protection', IoL = 'Incarnation of Light';
 const MAIN_T = [FB, MF, TJ, DW];
 const PANDA = { vi: 'Fantomon: Pandarial.', en: 'Fantomon: Pandarial.' };

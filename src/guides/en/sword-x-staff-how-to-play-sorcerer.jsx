@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Alert, Build, BuildSet, Con, GearPriority, Part, Parts, Pro, ProsCons, SeasonSets, SeasonStats, Tab, Tabs, Tip } from '../../components/guide';
-import { DESTROYER } from '../../components/guide/horizonBuilds.js';
+import { DESTROYER, DESTROYER_EARLY } from '../../components/guide/horizonBuilds.js';
 
 export default function Page() {
   return (
@@ -71,8 +71,12 @@ export default function Page() {
           <Tab label="Destroyer" icon="skills/classes/destroyer.png">
             <p>Destroyer (Season 2) has <Tip>Formation Breaker</Tip>, <Tip>Thunder of Judgment</Tip> (3 Light hits on one target, the strongest at this tier) and <Tip>Wind Blade Spiral</Tip> (Wind AoE with Laceration). This is the tier where the meta moves from four elements to <strong>Light as the main element</strong>, exactly as the Affinity rules above predict.</p>
             <Tabs>
-              <Tab label="Horizon build">
-                <p>Horizon's own builds for each mode. Pick a mode below:</p>
+              <Tab label="Horizon: Early game">
+                <p>Horizon's early-game builds. Pick a mode below:</p>
+                <BuildSet groups={DESTROYER_EARLY} />
+              </Tab>
+              <Tab label="Horizon: Late game">
+                <p>Horizon's late-game builds. Pick a mode below:</p>
                 <Alert type="gold" title="With Pandarial, skip Rapid Cast"><p>If your main Fantomon is <Tip>Pandarial</Tip> (the panda), do not use <Tip>Rapid Cast</Tip>; take another charm instead.</p></Alert>
                 <BuildSet groups={DESTROYER} />
               </Tab>
