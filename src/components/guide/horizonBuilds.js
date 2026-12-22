@@ -85,20 +85,24 @@ export const DOMINATOR = [
 ];
 
 const FB = 'Formation Breaker', SLB = 'Starlight Burst', DW = 'Divine Wrath', TJ = 'Thunder of Judgment', LMy = 'Lightning Mystery', RS = 'Radiant Sear', RC = 'Rapid Cast', MS = 'Mana Surge';
-const WIND_T = [FB, 'Howling Hurricane', 'Wind Blade Spiral', "Wind's Delight"];
 
 // T4 Destroyer
+const MF = 'Meteoric Flames', VB = 'Void Bubble', OP = 'Overload Protection', IoL = 'Incarnation of Light';
+const MAIN_T = [FB, MF, TJ, DW];
+const PANDA = { vi: 'Fantomon: Pandarial.', en: 'Fantomon: Pandarial.' };
+const NYX = { vi: 'Fantomon: Nyxarchon.', en: 'Fantomon: Nyxarchon.' };
 export const DESTROYER = [
   { name: 'PvE', sets: [
-    { label: { vi: 'Map & Tháp', en: 'Map & Tower' }, techniques: [FB, SLB, DW, 'Lightning Chain'], charms: [LMy, RS, 'Overload Protection', MS] },
-    { label: { vi: 'Phó bản', en: 'Dungeon' }, techniques: [FB, SLB, TJ, DW], charms: [LMy, RS, RC, MS] },
-    { label: 'Gem Tower', techniques: [FB, 'Fiery Star Trail', 'Meteoric Flames', SLB], charms: ['Fiery Burst', 'Fiery Rejuvenation', RC, MS] },
-    { label: { vi: 'Thánh thú', en: 'Sacred Beast' }, techniques: [FB, 'Meteoric Flames', TJ, DW], charms: [LMy, RS, RC, MS] },
+    { label: { vi: 'Phó bản (Pandarial)', en: 'Dungeon (Pandarial)' }, techniques: MAIN_T, charms: [RS, VB, LMy, IoL], note: PANDA },
+    { label: { vi: 'Phó bản (Nyxarchon)', en: 'Dungeon (Nyxarchon)' }, techniques: MAIN_T, charms: [RS, RC, VB, MS], note: NYX },
+    { label: { vi: '15 lượt', en: '15 turns' }, techniques: MAIN_T, charms: [RS, RC, 'Curse Resonance', MS], note: NYX },
+    { label: 'Boss', techniques: MAIN_T, charms: [IoL, MS, RS, LMy], note: PANDA },
+    { label: 'Gem Tower', techniques: [FB, 'Fiery Star Trail', 'Blazing Fire Ring', MF], charms: [RS, RC, 'Fiery Burst', MS], note: PANDA },
+    { label: { vi: 'PvE khó', en: 'Hard PvE' }, techniques: ['Protective Rune', 'Crimson Whirl', 'Fiery Star Trail', MF], charms: [VB, OP, 'Fiery Burst', 'Frost Guard'], note: PANDA },
   ] },
   { name: 'PvP', sets: [
-    { label: { vi: '1v1 Ánh sáng', en: '1v1 Light' }, techniques: [FB, SLB, TJ, DW], charms: [LMy, RS, RC, MS] },
-    { label: { vi: '1v1 Gió', en: '1v1 Wind' }, techniques: WIND_T, charms: ['Cyclone Lament', 'Repelling Wind', RC, 'Overload Protection'] },
-    { label: { vi: '4v4 Nước', en: '4v4 Water' }, techniques: [FB, 'Aqua Vortex', 'Frosty Nova', 'Flowing Doom'], charms: ['Water to Ice', 'Shattering Ice', RC, MS] },
-    { label: { vi: '4v4 Gió', en: '4v4 Wind' }, techniques: WIND_T, charms: ['Cyclone Lament', 'Repelling Wind', RC, RS] },
+    { label: { vi: 'Thủ (Pandarial)', en: 'Defense (Pandarial)' }, techniques: MAIN_T, charms: [VB, OP, IoL, RS], note: PANDA },
+    { label: { vi: 'Thủ (Nyxarchon)', en: 'Defense (Nyxarchon)' }, techniques: MAIN_T, charms: [VB, OP, RC, RS], note: NYX },
+    { label: { vi: 'Công', en: 'Attack' }, techniques: MAIN_T, charms: [VB, OP, 'Repelling Wind', RS], note: PANDA },
   ] },
 ];

@@ -73,6 +73,7 @@ export default function Page() {
             <Tabs>
               <Tab label="Horizon build">
                 <p>Horizon's own builds for each mode. Pick a mode below:</p>
+                <Alert type="gold" title="With Pandarial, skip Rapid Cast"><p>If your main Fantomon is <Tip>Pandarial</Tip> (the panda), do not use <Tip>Rapid Cast</Tip>; take another charm instead.</p></Alert>
                 <BuildSet groups={DESTROYER} />
               </Tab>
             </Tabs>

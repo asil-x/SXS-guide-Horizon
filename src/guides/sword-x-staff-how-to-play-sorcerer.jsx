@@ -83,6 +83,7 @@ export default function Page() {
             <Tabs>
               <Tab label="Horizon build">
                 <p>Bộ Horizon tự build cho từng chế độ. Chọn chế độ bên dưới:</p>
+                <Alert type="gold" title="Có Pandarial thì bỏ Rapid Cast"><p>Fantomon chính là <Tip>Pandarial</Tip> (con gấu trúc) thì không dùng <Tip>Rapid Cast</Tip>; thay bằng charm khác.</p></Alert>
                 <BuildSet groups={DESTROYER} />
               </Tab>
             </Tabs>
